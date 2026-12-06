@@ -272,3 +272,14 @@ input[type="range"] { margin: 10px 0; }
 .workflow-tab-btn.active .workflow-step-num { background: var(--bg-surface-hover); color: var(--text-primary); }
 .workflow-process-connector { display: none !important; }
 .workflow-step-title { text-transform: none; letter-spacing: 0; }
+
+@media (max-width: 640px) {
+  .app-header-inner { padding: 0.6rem 1rem; }
+  .header-nav { width: 100%; margin-left: 0; gap: 0.4rem; }
+  .header-nav-btn { padding: 0.35rem 0.6rem; font-size: 0.75rem; }
+  .app-container { padding: 0.75rem 1rem 2rem; }
+  .workflow-tab-bar { flex-direction: row !important; gap: 0.9rem !important; overflow-x: auto; scrollbar-width: none; }
+  .workflow-tab-btn { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; padding: 0.5rem 0 !important; font-size: 0.78rem !important; }
+  .workflow-step-icon { display: none; }
+  .workflow-step-num { min-width: 20px; height: 20px; font-size: 0.68rem; }
+}

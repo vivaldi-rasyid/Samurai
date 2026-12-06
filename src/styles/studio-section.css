@@ -17,18 +17,7 @@
   overflow: visible;
 }
 
-/* Solid magenta top accent line */
-.clip-studio-page-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #d8402f;
-  box-shadow: none;
-  border-radius: min(var(--radius-md), 4px);
-}
+.clip-studio-page-section::before { content: none; }
 
 .studio-section-header {
   display: flex;
