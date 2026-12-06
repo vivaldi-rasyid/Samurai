@@ -360,8 +360,8 @@ input[type="range"] { margin: 10px 0; }
   .scene-backdrop, .scene-backdrop-wipe { transition: none; }
 }
 
-/* Render bar stays reachable while settings scroll */
+/* Render bar: in flow below the workspace so it never covers the preview */
 #clip-studio-section > .studio-bottom-action-bar {
-  position: sticky; bottom: 1rem; z-index: 30; margin-top: 1.5rem;
+  position: static; margin-top: 1.5rem;
   background: var(--bg-surface); border: 1px solid var(--border-active); border-left-width: 1px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
