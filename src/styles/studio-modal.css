@@ -905,7 +905,7 @@
 
 .phone-wireframe-container {
   border: 3px solid rgba(255, 255, 255, 0.25);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(168, 85, 247, 0.15);
   overflow: hidden;
   position: relative;
@@ -928,7 +928,7 @@
   max-width: 320px;
   min-height: 180px;
   max-height: 180px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
 }
 
 .wireframe-bg {

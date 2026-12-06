@@ -473,7 +473,7 @@
 
 .real-preview-container {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 0 1px #262a38;
-  border-radius: var(--radius-md);
+  border-radius: 0;
 }
 
 .real-frame-bg-layer {

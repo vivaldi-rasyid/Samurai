@@ -24,6 +24,16 @@ button, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), se
 
 img, video, canvas { border-radius: var(--radius-md); }
 
+/* Video/preview content must match the rendered output: no rounded corners */
+.phone-wireframe-container img, .phone-wireframe-container video, .phone-wireframe-container canvas,
+.phone-wireframe-container iframe, .real-preview-container *, .studio-preview-pane video,
+.studio-preview-pane canvas, .studio-preview-pane img, .studio-preview-pane iframe,
+.wireframe-bg, .wireframe-content-box, .wireframe-content-inner, .wireframe-single-layout,
+.wireframe-pip-box, .wireframe-split-cam-box, .wireframe-title-overlay, .wireframe-caption-overlay,
+.studio-yt-embed-slot, .studio-yt-embed-slot iframe, .preview-real-frame-img, .real-frame-bg-layer,
+.ambient-blur-backdrop, .ambient-blur-img, .video-wrapper, .video-wrapper *,
+.sticky-player-panel video, .sticky-player-panel iframe { border-radius: 0 !important; }
+
 /* Calmer glow: drop the neon halos on common surfaces */
 [class*="btn"], [class*="Btn"], [class*="card"], [class*="Card"], [class*="panel"],
 .glowing-btn, .glass-panel, .workflow-tab-btn, .header-nav-btn {
@@ -97,8 +107,6 @@ input:focus, select:focus, textarea:focus, .form-input:focus {
 /* Small geometric shapes keep tight corners so they still read as their format */
 .aspect-icon-box { border-radius: 4px; }
 .aspect-icon-box::after { border-radius: 2px; }
-.wireframe-pip-box, .wireframe-split-cam-box, .wireframe-content-box,
-.wireframe-title-overlay, .wireframe-caption-overlay { border-radius: 4px; }
 
 /* Progress bars: pill-shaped */
 [class*="progress-track"], [class*="progress-fill"], [class*="mini-bar"],
