@@ -50,7 +50,7 @@ export const GlobalClearModal: React.FC<GlobalClearModalProps> = ({
             <span>✓</span>
             <strong>{t.studio.confirmModalNotice}</strong>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#71717a' }}>
             <span>[SEC]</span>
             <strong>{t.header.confirmModalCookieNotice}</strong>
           </div>

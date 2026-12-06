@@ -78,11 +78,11 @@ function cleanCaptionText(text: string): string {
 const CAPTION_STYLE_CONFIG: Record<CaptionStyle, { highlight: string; sample: [string, string] }> = {
   viral_pop: { highlight: '#f59e0b', sample: ['VIRAL', 'POP'] },
   beast_punch: { highlight: '#34d399', sample: ['UNREAL', 'HACK'] },
-  cyber_violet: { highlight: '#D946EF', sample: ['CYBER', 'PUNCH'] },
+  cyber_violet: { highlight: '#d4d4d8', sample: ['CYBER', 'PUNCH'] },
   fire_red: { highlight: '#f87171', sample: ['HOT', 'FIRE'] },
-  electric_cyan: { highlight: '#00F0FF', sample: ['ELECTRIC', 'CYAN'] },
+  electric_cyan: { highlight: '#71717a', sample: ['ELECTRIC', 'CYAN'] },
   golden_aura: { highlight: '#f59e0b', sample: ['GOLDEN', 'MOMENT'] },
-  clean_minimal: { highlight: '#38BDF8', sample: ['CLEAN', 'SUBTITLE'] },
+  clean_minimal: { highlight: '#71717a', sample: ['CLEAN', 'SUBTITLE'] },
   none: { highlight: '#FFFFFF', sample: ['', ''] },
 };
 
@@ -209,7 +209,7 @@ const ClipRenderErrorBox: React.FC<{ errorMessage: string; t: any; onRetry?: () 
               background: copied ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.08)',
               border: `1px solid ${copied ? 'rgba(16, 185, 129, 0.4)' : 'rgba(255, 255, 255, 0.15)'}`,
               borderRadius: 'var(--radius-md)',
-              color: copied ? '#34d399' : '#e2e8f0',
+              color: copied ? '#34d399' : '#d4d4d8',
               fontSize: '0.65rem',
               padding: '2px 7px',
               cursor: 'pointer',
@@ -2252,7 +2252,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                       {t.studio.manualCameraCentering || "Manual Camera Centering (Horizontal Crop):"}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      <span className="badge" style={{ fontSize: '0.70rem', padding: '0.12rem 0.45rem', background: isManualCropX ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255,255,255,0.08)', color: isManualCropX ? '#38bdf8' : 'var(--text-muted)' }}>
+                      <span className="badge" style={{ fontSize: '0.70rem', padding: '0.12rem 0.45rem', background: isManualCropX ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255,255,255,0.08)', color: isManualCropX ? '#71717a' : 'var(--text-muted)' }}>
                         {isManualCropX ? `${manualCropX}% ${manualCropX === 50 ? '(Center)' : manualCropX < 50 ? '(Left)' : '(Right)'}` : (t.studio.aiAutoMode || "⚡ AI Auto Track")}
                       </span>
                       {isManualCropX && (
@@ -2338,9 +2338,9 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                         fontSize: '0.7rem',
                         padding: '0.15rem 0.5rem',
                         borderRadius: '4px',
-                        background: faceBox.type === 'salient_object' ? 'rgba(56, 189, 248, 0.15)' : 'rgba(34, 197, 94, 0.15)',
-                        color: faceBox.type === 'salient_object' ? '#38bdf8' : '#34d399',
-                        border: `1px solid ${faceBox.type === 'salient_object' ? 'rgba(56, 189, 248, 0.3)' : 'rgba(34, 197, 94, 0.3)'}`,
+                        background: faceBox.type === 'salient_object' ? 'rgba(255, 255, 255, 0.06)' : 'rgba(34, 197, 94, 0.15)',
+                        color: faceBox.type === 'salient_object' ? '#71717a' : '#34d399',
+                        border: `1px solid ${faceBox.type === 'salient_object' ? 'rgba(255, 255, 255, 0.18)' : 'rgba(34, 197, 94, 0.3)'}`,
                         fontWeight: 600
                       }}>
                         {faceBox.type === 'salient_object' ? 'AI Object Focus' : 'AI Face Focus'}
@@ -2424,7 +2424,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                     {t.studio.facecamPositionLabel || 'Facecam Position in Source:'}
                   </span>
-                  <span style={{ fontSize: '0.72rem', color: '#38bdf8', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.25)', padding: '0.1rem 0.45rem', borderRadius: '4px' }}>
+                  <span style={{ fontSize: '0.72rem', color: '#71717a', background: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(255, 255, 255, 0.18)', padding: '0.1rem 0.45rem', borderRadius: '4px' }}>
                     {facecamPosition === 'auto' ? 'AI AUTO-DETECT' : facecamPosition.toUpperCase().replace('_', '-')}
                   </span>
                 </div>
@@ -2509,7 +2509,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: 'var(--primary, #38bdf8)',
+                          color: 'var(--primary, #71717a)',
                           fontSize: '0.74rem',
                           fontWeight: 500,
                           cursor: 'pointer',
@@ -2762,7 +2762,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                           fontSize: '0.78rem',
                           textAlign: 'center',
                           borderRadius: '6px',
-                          border: titleFontSize === 'custom' ? '1px solid var(--primary, #38bdf8)' : '1px solid rgba(255,255,255,0.15)',
+                          border: titleFontSize === 'custom' ? '1px solid var(--primary, #71717a)' : '1px solid rgba(255,255,255,0.15)',
                         }}
                         title="Enter custom title font size in pixels (px, 1 - 1000)"
                       />
@@ -3237,7 +3237,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                           fontSize: '0.78rem',
                           textAlign: 'center',
                           borderRadius: '6px',
-                          border: fontSize === 'custom' ? '1px solid var(--primary, #38bdf8)' : '1px solid rgba(255,255,255,0.15)',
+                          border: fontSize === 'custom' ? '1px solid var(--primary, #71717a)' : '1px solid rgba(255,255,255,0.15)',
                         }}
                         title="Enter custom subtitle font size in pixels (px, 1 - 1000)"
                       />
@@ -3435,7 +3435,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                       {t.studio.subtitleSyncLabel || "Subtitle Audio Sync Offset:"}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                      <span className="badge" style={{ fontSize: '0.74rem', padding: '0.15rem 0.45rem', background: subtitleOffsetSeconds !== 0 ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255,255,255,0.08)', color: subtitleOffsetSeconds !== 0 ? '#38bdf8' : 'var(--text-muted)' }}>
+                      <span className="badge" style={{ fontSize: '0.74rem', padding: '0.15rem 0.45rem', background: subtitleOffsetSeconds !== 0 ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255,255,255,0.08)', color: subtitleOffsetSeconds !== 0 ? '#71717a' : 'var(--text-muted)' }}>
                         {subtitleOffsetSeconds > 0 ? `+${subtitleOffsetSeconds.toFixed(2)}s (Later)` : subtitleOffsetSeconds < 0 ? `${subtitleOffsetSeconds.toFixed(2)}s (Earlier)` : 'Exact Sync (0.00s)'}
                       </span>
                       {subtitleOffsetSeconds !== 0 && (
@@ -3741,7 +3741,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     <span className="bgm-icon">*</span>
                     <div className="bgm-details">
                       <span className="bgm-filename" title={hookSfxFileName}>{hookSfxFileName}</span>
-                      <span className="bgm-status-tag" style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#f59e0b', borderColor: 'rgba(234, 179, 8, 0.3)' }}>
+                      <span className="bgm-status-tag" style={{ background: 'rgba(255, 255, 255, 0.06)', color: '#f59e0b', borderColor: 'rgba(255, 255, 255, 0.18)' }}>
                         {t.studio.hookSfxFirstFrameBadge}
                       </span>
                     </div>
@@ -4684,9 +4684,9 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 style={{
                   fontSize: '0.72rem',
                   fontWeight: 700,
-                  color: isPlaying ? '#10b981' : playerReady ? '#38bdf8' : '#94a3b8',
-                  background: isPlaying ? 'rgba(16, 185, 129, 0.15)' : playerReady ? 'rgba(56, 189, 248, 0.12)' : 'rgba(255, 255, 255, 0.08)',
-                  border: isPlaying ? '1px solid rgba(16, 185, 129, 0.35)' : playerReady ? '1px solid rgba(56, 189, 248, 0.3)' : '1px solid rgba(255, 255, 255, 0.15)',
+                  color: isPlaying ? '#10b981' : playerReady ? '#71717a' : '#94a3b8',
+                  background: isPlaying ? 'rgba(16, 185, 129, 0.15)' : playerReady ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.08)',
+                  border: isPlaying ? '1px solid rgba(16, 185, 129, 0.35)' : playerReady ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid rgba(255, 255, 255, 0.15)',
                   padding: '0.15rem 0.5rem',
                   borderRadius: '6px',
                 }}
@@ -5234,7 +5234,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               <div className="history-card-header">
                 <span className="history-card-title">{t.studio.renderSpecsTitle}</span>
                 <span className="history-badge-pill" style={{
-                  background: 'rgba(0, 229, 255, 0.15)',
+                  background: 'rgba(255, 255, 255, 0.06)',
                   border: '1px solid #d4d4d8',
                   color: '#d4d4d8',
                   boxShadow: 'none',
@@ -5563,12 +5563,12 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   ? 'rgba(16, 185, 129, 0.1)'
                   : sourcePrepProgress.status === 'error'
                   ? 'rgba(239, 68, 68, 0.1)'
-                  : 'rgba(59, 130, 246, 0.14)',
+                  : 'rgba(255, 255, 255, 0.06)',
                 border: sourcePrepProgress.status === 'ready'
                   ? '1px solid rgba(16, 185, 129, 0.4)'
                   : sourcePrepProgress.status === 'error'
                   ? '1px solid rgba(239, 68, 68, 0.5)'
-                  : '1px solid rgba(59, 130, 246, 0.45)',
+                  : '1px solid rgba(255, 255, 255, 0.18)',
                 boxShadow: (sourcePrepProgress.status === 'downloading' || sourcePrepProgress.status === 'checking')
                   ? 'none'
                   : 'none',
@@ -5588,8 +5588,8 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                       ? 'rgba(16, 185, 129, 0.2)'
                       : sourcePrepProgress.status === 'error'
                       ? 'rgba(239, 68, 68, 0.2)'
-                      : 'rgba(59, 130, 246, 0.2)',
-                    color: sourcePrepProgress.status === 'ready' ? '#10b981' : sourcePrepProgress.status === 'error' ? '#f87171' : '#60a5fa',
+                      : 'rgba(255, 255, 255, 0.06)',
+                    color: sourcePrepProgress.status === 'ready' ? '#10b981' : sourcePrepProgress.status === 'error' ? '#f87171' : '#d4d4d8',
                     flexShrink: 0
                   }}>
                     {sourcePrepProgress.status === 'ready' ? <Check size={16} /> : sourcePrepProgress.status === 'error' ? <AlertTriangle size={16} /> : <DownloadCloud size={16} />}
@@ -5600,8 +5600,8 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                         {t.studio?.sourcePrep?.stage1Title || "Tahap 1: Ambil Bahan Master (1080p)"}
                       </span>
                       {sourcePrepProgress.status === 'downloading' && (
-                        <span className="queue-generating-pill" style={{ borderColor: '#3b82f6', color: '#93c5fd' }}>
-                          <span className="queue-pulse-dot" style={{ background: '#3b82f6' }}></span> MENGUNDUH BAHAN...
+                        <span className="queue-generating-pill" style={{ borderColor: '#71717a', color: '#d4d4d8' }}>
+                          <span className="queue-pulse-dot" style={{ background: '#71717a' }}></span> MENGUNDUH BAHAN...
                         </span>
                       )}
                       {sourcePrepProgress.status === 'checking' && (
@@ -5637,13 +5637,13 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                       <span>📦 <strong>{sourcePrepProgress.downloaded}</strong>{sourcePrepProgress.total ? ` / ${sourcePrepProgress.total}` : ''}</span>
                     )}
                     {sourcePrepProgress.speed && (
-                      <span style={{ color: '#60a5fa' }}>⚡ {sourcePrepProgress.speed}</span>
+                      <span style={{ color: '#d4d4d8' }}>⚡ {sourcePrepProgress.speed}</span>
                     )}
                     {sourcePrepProgress.eta && (
                       <span style={{ color: '#f59e0b' }}>⏱ Sisa ~{sourcePrepProgress.eta}</span>
                     )}
                     {sourcePrepProgress.progress_percent > 0 && (
-                      <span style={{ fontWeight: 800, color: '#38bdf8', fontSize: '0.78rem' }}>
+                      <span style={{ fontWeight: 800, color: '#71717a', fontSize: '0.78rem' }}>
                         {Math.round(sourcePrepProgress.progress_percent)}%
                       </span>
                     )}
@@ -5684,7 +5684,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                       style={{
                         height: '100%',
                         width: `${Math.max(3, Math.min(100, Math.round(sourcePrepProgress.progress_percent)))}%`,
-                        background: '#3b82f6',
+                        background: '#71717a',
                         borderRadius: '3px',
                         transition: 'width 0.3s ease'
                       }}
@@ -5960,8 +5960,8 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     style={{
                       padding: '0.65rem 0.85rem',
                       borderRadius: '8px',
-                      background: isError ? 'rgba(239, 68, 68, 0.05)' : isRunning ? 'rgba(255, 94, 58, 0.04)' : 'rgba(255,255,255,0.03)',
-                      border: isError ? '1px solid rgba(239, 68, 68, 0.3)' : isRunning ? '1px solid rgba(255, 94, 58, 0.35)' : '1px solid rgba(255,255,255,0.06)',
+                      background: isError ? 'rgba(239, 68, 68, 0.05)' : isRunning ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255,255,255,0.03)',
+                      border: isError ? '1px solid rgba(239, 68, 68, 0.3)' : isRunning ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid rgba(255,255,255,0.06)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '0.4rem',
@@ -5971,14 +5971,14 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', maxWidth: '65%' }}>
-                        <span style={{ fontSize: '0.72rem', color: isError ? '#f87171' : isRunning ? '#ff7e5f' : 'var(--text-muted)', fontWeight: 700 }}>#{idx + 1}</span>
+                        <span style={{ fontSize: '0.72rem', color: isError ? '#f87171' : isRunning ? '#d4d4d8' : 'var(--text-muted)', fontWeight: 700 }}>#{idx + 1}</span>
                         <span style={{ fontSize: '0.78rem', color: '#fff', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{clip.title}</span>
                       </div>
                       <div>
                         {clip.status === 'pending' && <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t.studio.statusWaitingShort}</span>}
                         {isRunning && (
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#ff7e5f' }}>
+                            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#d4d4d8' }}>
                               {clip.step_name ? `${clip.step_name} (${overallPercent}%)` : `${overallPercent}%`}
                             </span>
                           </div>
@@ -6110,17 +6110,17 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                                 background: isStepDone
                                   ? 'rgba(16, 185, 129, 0.15)'
                                   : isStepActive
-                                    ? 'rgba(255, 94, 58, 0.18)'
+                                    ? 'rgba(255, 255, 255, 0.06)'
                                     : 'rgba(255, 255, 255, 0.04)',
                                 border: isStepDone
                                   ? '1px solid rgba(16, 185, 129, 0.45)'
                                   : isStepActive
-                                    ? '1px solid rgba(255, 94, 58, 0.65)'
+                                    ? '1px solid rgba(255, 255, 255, 0.18)'
                                     : '1px solid rgba(255, 255, 255, 0.08)',
                                 color: isStepDone
                                   ? '#34d399'
                                   : isStepActive
-                                    ? '#ff7e5f'
+                                    ? '#d4d4d8'
                                     : 'var(--text-muted)',
                                 transition: 'all 0.2s ease',
                               }}
@@ -6161,8 +6161,8 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                         {/* Live Activity Detail Ticker */}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.3rem', fontSize: '0.66rem', color: '#94a3b8' }}>
                           <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            <span style={{ color: '#ff7e5f', fontWeight: 800 }}>&gt;_</span>
-                            <span style={{ color: '#e2e8f0' }}>{clip.step_detail || clip.error_message || "Sedang memproses..."}</span>
+                            <span style={{ color: '#d4d4d8', fontWeight: 800 }}>&gt;_</span>
+                            <span style={{ color: '#d4d4d8' }}>{clip.step_detail || clip.error_message || "Sedang memproses..."}</span>
                           </span>
                           {clip.eta_sec !== undefined && clip.eta_sec > 0 && (
                             <span style={{ color: '#f59e0b', fontWeight: 600, flexShrink: 0, marginLeft: '0.5rem' }}>
@@ -6218,7 +6218,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 <span>✓</span>
                 <strong>{t.studio.confirmModalNotice}</strong>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#71717a' }}>
                 <span>[SEC]</span>
                 <strong>{t.studio.confirmModalCookieNotice}</strong>
               </div>

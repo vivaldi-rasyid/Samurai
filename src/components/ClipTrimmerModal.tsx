@@ -794,7 +794,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       alignItems: 'center',
                       gap: '0.6rem',
                       padding: '0.5rem 0.9rem',
-                      background: 'rgba(10, 15, 28, 0.85)',
+                      background: 'rgba(11, 11, 12, 0.85)',
                       borderRadius: 'var(--radius-md)',
                       border: '1px solid rgba(255, 255, 255, 0.12)',
                       fontSize: '0.78rem',
@@ -932,7 +932,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       type="button"
                       onClick={toggleMute}
                       style={{
-                        background: isMuted ? 'rgba(255, 30, 39, 0.15)' : '#0e0e14',
+                        background: isMuted ? 'rgba(255, 30, 39, 0.15)' : '#0e0e0f',
                         border: `1px solid ${isMuted ? '#f87171' : 'rgba(255, 255, 255, 0.15)'}`,
                         color: isMuted ? '#f87171' : '#fff',
                         borderRadius: 'var(--radius-md)',
@@ -984,7 +984,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   <button
                     type="button"
                     onClick={() => seekToTime(adjustedStart, true)}
-                    style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}
+                    style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}
                     title={t.trimmer.jumpToStart}
                   >
                     START
@@ -992,7 +992,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   <button
                     type="button"
                     onClick={() => seekToTime(origStart, true)}
-                    style={{ background: 'rgba(250, 204, 21, 0.15)', border: '1px solid #f59e0b', color: '#f59e0b', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontWeight: 700, fontFamily: 'var(--font-mono)' }}
+                    style={{ background: 'rgba(255, 255, 255, 0.06)', border: '1px solid #f59e0b', color: '#f59e0b', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontWeight: 700, fontFamily: 'var(--font-mono)' }}
                     title={t.trimmer.jumpToAiStart}
                   >
                     AI START
@@ -1000,7 +1000,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   <button
                     type="button"
                     onClick={() => seekToTime(origEnd, true)}
-                    style={{ background: 'rgba(250, 204, 21, 0.15)', border: '1px solid #f59e0b', color: '#f59e0b', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontWeight: 700, fontFamily: 'var(--font-mono)' }}
+                    style={{ background: 'rgba(255, 255, 255, 0.06)', border: '1px solid #f59e0b', color: '#f59e0b', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontWeight: 700, fontFamily: 'var(--font-mono)' }}
                     title={t.trimmer.jumpToAiEnd}
                   >
                     AI END [*]
@@ -1008,7 +1008,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   <button
                     type="button"
                     onClick={() => seekToTime(adjustedEnd, true)}
-                    style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}
+                    style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}
                     title={t.trimmer.jumpToEnd}
                   >
                     END
@@ -1016,7 +1016,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                 </div>
 
                 {/* Real-time Time / Length badge */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', background: '#0e0e14', padding: '0.25rem 0.6rem', borderRadius: 'var(--radius-md)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', background: '#0e0e0f', padding: '0.25rem 0.6rem', borderRadius: 'var(--radius-md)', border: '1px solid rgba(255,255,255,0.1)' }}>
                   <span style={{ color: '#d4d4d8', fontWeight: 800, fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
                     {formatSeconds(currentTime)}
                   </span>
@@ -1065,13 +1065,13 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
 
                 {/* Added context summary pills */}
                 <div style={{ gridColumn: 'span 2', display: 'flex', gap: '0.5rem', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '0.5rem' }}>
-                  <div style={{ flex: 1, background: frontAdded > 0 ? 'rgba(0, 255, 255, 0.08)' : '#0e0e14', padding: '0.35rem 0.6rem', borderRadius: 'var(--radius-md)', border: `1px solid ${frontAdded > 0 ? '#d4d4d8' : 'rgba(255,255,255,0.08)'}` }}>
+                  <div style={{ flex: 1, background: frontAdded > 0 ? 'rgba(255, 255, 255, 0.06)' : '#0e0e0f', padding: '0.35rem 0.6rem', borderRadius: 'var(--radius-md)', border: `1px solid ${frontAdded > 0 ? '#d4d4d8' : 'rgba(255,255,255,0.08)'}` }}>
                     <div style={{ fontSize: '0.64rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>{t.trimmer.addedIntro}</div>
                     <div style={{ fontSize: '0.82rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: frontAdded > 0 ? '#d4d4d8' : 'var(--text-secondary)' }}>
                       {frontAdded > 0 ? `+${frontAdded}s (${formatSeconds(frontAdded)})` : '0s'}
                     </div>
                   </div>
-                  <div style={{ flex: 1, background: endAdded > 0 ? 'rgba(255, 255, 255, 0.06)' : '#0e0e14', padding: '0.35rem 0.6rem', borderRadius: 'var(--radius-md)', border: `1px solid ${endAdded > 0 ? '#d8402f' : 'rgba(255,255,255,0.08)'}` }}>
+                  <div style={{ flex: 1, background: endAdded > 0 ? 'rgba(255, 255, 255, 0.06)' : '#0e0e0f', padding: '0.35rem 0.6rem', borderRadius: 'var(--radius-md)', border: `1px solid ${endAdded > 0 ? '#d8402f' : 'rgba(255,255,255,0.08)'}` }}>
                     <div style={{ fontSize: '0.64rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>{t.trimmer.addedOutro}</div>
                     <div style={{ fontSize: '0.82rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: endAdded > 0 ? '#d8402f' : 'var(--text-secondary)' }}>
                       {endAdded > 0 ? `+${endAdded}s (${formatSeconds(endAdded)})` : '0s'}
@@ -1095,7 +1095,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       seekToTime(origStart, false);
                     }}
                     style={{
-                      background: (adjustedStart === origStart && adjustedEnd === origEnd) ? 'rgba(250, 204, 21, 0.2)' : '#0e0e14',
+                      background: (adjustedStart === origStart && adjustedEnd === origEnd) ? 'rgba(255, 255, 255, 0.06)' : '#0e0e0f',
                       border: `1px solid ${(adjustedStart === origStart && adjustedEnd === origEnd) ? '#f59e0b' : 'rgba(255,255,255,0.12)'}`,
                       color: (adjustedStart === origStart && adjustedEnd === origEnd) ? '#f59e0b' : 'var(--text-secondary)',
                       borderRadius: 'var(--radius-md)',
@@ -1116,7 +1116,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       setAdjustedEnd(Math.min(maxTimelineEnd, origEnd + 15));
                       seekToTime(Math.max(minTimelineStart, origStart - 15), false);
                     }}
-                    style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-mono)' }}
+                    style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-mono)' }}
                   >
                     {t.trimmer.presetPlus15s}
                   </button>
@@ -1128,7 +1128,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       setAdjustedEnd(Math.min(maxTimelineEnd, origEnd + 30));
                       seekToTime(Math.max(minTimelineStart, origStart - 30), false);
                     }}
-                    style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-mono)' }}
+                    style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-mono)' }}
                   >
                     {t.trimmer.presetPlus30s}
                   </button>
@@ -1140,7 +1140,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       setAdjustedEnd(Math.min(maxTimelineEnd, origEnd + 60));
                       seekToTime(Math.max(minTimelineStart, origStart - 60), false);
                     }}
-                    style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-mono)' }}
+                    style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-mono)' }}
                   >
                     {t.trimmer.presetPlus1m}
                   </button>
@@ -1195,7 +1195,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
               style={{
                 position: 'relative',
                 height: '56px',
-                background: '#0e0e14',
+                background: '#0e0e0f',
                 borderRadius: 'var(--radius-md)',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
                 cursor: isDownloading ? 'not-allowed' : 'pointer',
@@ -1215,7 +1215,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   bottom: 0,
                   left: 0,
                   width: `${timeToPct(origStart)}%`,
-                  background: 'rgba(0, 255, 255, 0.05)',
+                  background: 'rgba(255, 255, 255, 0.06)',
                   borderRight: '1px solid rgba(255, 255, 255, 0.2)',
                   pointerEvents: 'none'
                 }}
@@ -1229,7 +1229,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   bottom: 0,
                   left: `${timeToPct(origStart)}%`,
                   width: `${timeToPct(origEnd) - timeToPct(origStart)}%`,
-                  background: 'rgba(250, 204, 21, 0.12)',
+                  background: 'rgba(255, 255, 255, 0.06)',
                   borderLeft: '2px solid #f59e0b',
                   borderRight: '2px solid #f59e0b',
                   display: 'flex',
@@ -1424,7 +1424,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
             {/* Stepper Buttons and Manual Inputs Grid */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '0.2rem' }}>
               {/* Left Column: Intro / Opening Steppers & Input */}
-              <div style={{ background: '#141415', border: '1px solid rgba(0, 255, 255, 0.25)', borderRadius: 'var(--radius-md)', padding: '0.65rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+              <div style={{ background: '#141415', border: '1px solid rgba(255, 255, 255, 0.18)', borderRadius: 'var(--radius-md)', padding: '0.65rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: '0.74rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#d4d4d8' }}>
                     {t.trimmer.introAdjustLabel}
@@ -1435,22 +1435,22 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                 </div>
                 {/* Stepper Buttons */}
                 <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(-30)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(-30)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     -30s
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(-15)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(-15)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     -15s
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(-5)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(-5)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     -5s
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => { setAdjustedStart(origStart); seekToTime(origStart, false); }} style={{ background: 'rgba(250, 204, 21, 0.15)', border: '1px solid #f59e0b', color: '#f59e0b', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => { setAdjustedStart(origStart); seekToTime(origStart, false); }} style={{ background: 'rgba(255, 255, 255, 0.06)', border: '1px solid #f59e0b', color: '#f59e0b', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
                     {t.trimmer.resetToAiStart}
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(+5)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(+5)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     +5s
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(+15)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeStart(+15)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     +15s
                   </button>
                 </div>
@@ -1473,7 +1473,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                         setStartInputVal(formatSeconds(adjustedStart));
                       }
                     }}
-                    style={{ width: '84px', padding: '0.25rem 0.45rem', fontSize: '0.78rem', fontFamily: 'var(--font-mono)', textAlign: 'center', borderRadius: 'var(--radius-md)', background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)' }}
+                    style={{ width: '84px', padding: '0.25rem 0.45rem', fontSize: '0.78rem', fontFamily: 'var(--font-mono)', textAlign: 'center', borderRadius: 'var(--radius-md)', background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)' }}
                   />
                 </div>
               </div>
@@ -1490,22 +1490,22 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                 </div>
                 {/* Stepper Buttons */}
                 <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(-15)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(-15)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     -15s
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(-5)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(-5)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     -5s
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => { setAdjustedEnd(origEnd); seekToTime(origEnd, false); }} style={{ background: 'rgba(250, 204, 21, 0.15)', border: '1px solid #f59e0b', color: '#f59e0b', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => { setAdjustedEnd(origEnd); seekToTime(origEnd, false); }} style={{ background: 'rgba(255, 255, 255, 0.06)', border: '1px solid #f59e0b', color: '#f59e0b', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
                     {t.trimmer.resetToAiEnd}
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(+5)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(+5)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     +5s
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(+15)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(+15)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     +15s
                   </button>
-                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(+30)} style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
+                  <button type="button" disabled={isDownloading} onClick={() => nudgeEnd(+30)} style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', fontSize: '0.7rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}>
                     +30s
                   </button>
                 </div>
@@ -1528,7 +1528,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                         setEndInputVal(formatSeconds(adjustedEnd));
                       }
                     }}
-                    style={{ width: '84px', padding: '0.25rem 0.45rem', fontSize: '0.78rem', fontFamily: 'var(--font-mono)', textAlign: 'center', borderRadius: 'var(--radius-md)', background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)' }}
+                    style={{ width: '84px', padding: '0.25rem 0.45rem', fontSize: '0.78rem', fontFamily: 'var(--font-mono)', textAlign: 'center', borderRadius: 'var(--radius-md)', background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)' }}
                   />
                 </div>
               </div>
@@ -1576,10 +1576,10 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                             padding: '0.35rem 0.55rem',
                             borderRadius: 'var(--radius-md)',
                             background: inAiPick
-                              ? 'rgba(250, 204, 21, 0.12)'
+                              ? 'rgba(255, 255, 255, 0.06)'
                               : inAdjusted
                               ? 'rgba(255, 255, 255, 0.06)'
-                              : '#0e0e14',
+                              : '#0e0e0f',
                             border: `1px solid ${inAiPick ? '#f59e0b' : inAdjusted ? '#d8402f' : 'rgba(255, 255, 255, 0.06)'}`,
                             fontSize: '0.74rem',
                             gap: '0.55rem'
@@ -1596,7 +1596,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
 
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', flexShrink: 0 }}>
                             {inAiPick ? (
-                              <span style={{ fontSize: '0.62rem', background: 'rgba(250, 204, 21, 0.25)', color: '#f59e0b', padding: '0.1rem 0.35rem', borderRadius: 'var(--radius-md)', border: '1px solid #f59e0b', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
+                              <span style={{ fontSize: '0.62rem', background: 'rgba(255, 255, 255, 0.18)', color: '#f59e0b', padding: '0.1rem 0.35rem', borderRadius: 'var(--radius-md)', border: '1px solid #f59e0b', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
                                 {t.trimmer.aiPickBadge}
                               </span>
                             ) : inAdjusted ? (
@@ -1612,7 +1612,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                                 setAdjustedStart(Math.floor(line.start));
                                 seekToTime(line.start, false);
                               }}
-                              style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.15rem 0.4rem', fontSize: '0.64rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}
+                              style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.15rem 0.4rem', fontSize: '0.64rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}
                               title={`${t.trimmer.setAsStart} (${formatSeconds(line.start)})`}
                             >
                               {t.trimmer.setAsStart}
@@ -1625,7 +1625,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                                 setAdjustedEnd(Math.ceil(line.end));
                                 seekToTime(line.end, false);
                               }}
-                              style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.15rem 0.4rem', fontSize: '0.64rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}
+                              style={{ background: '#0e0e0f', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.15rem 0.4rem', fontSize: '0.64rem', fontFamily: 'var(--font-mono)', cursor: isDownloading ? 'not-allowed' : 'pointer' }}
                               title={`${t.trimmer.setAsEnd} (${formatSeconds(line.end)})`}
                             >
                               {t.trimmer.setAsEnd}

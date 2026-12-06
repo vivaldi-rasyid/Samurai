@@ -50,7 +50,7 @@
 }
 
 .history-entry-card:hover {
-  background: #111018;
+  background: #131313;
   border-color: #5a5a62;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
 }
@@ -91,7 +91,7 @@
   background: var(--primary-hover);
   border: 1.5px solid #ffffff !important;
   color: #000000;
-  box-shadow: 0 0 24px rgba(255, 71, 255, 0.9), 0 0 10px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.18), 0 0 10px rgba(255, 255, 255, 0.6);
 }
 
 .glowing-btn:active:not(:disabled) {
@@ -180,7 +180,7 @@
 
 /* Skeleton Loading Animation */
 .skeleton-pulse {
-  background: rgba(22, 32, 59, 0.5);
+  background: rgba(11, 11, 12, 0.5);
   background-size: 200% 100%;
   animation: loading-pulse 1.5s infinite;
   border-radius: var(--radius-md);
@@ -235,7 +235,7 @@
 .step-item.completed .step-circle {
   border-color: var(--accent);
   background: var(--accent);
-  color: #080b14;
+  color: #0d0d0d;
 }
 
 .step-content {
@@ -311,7 +311,7 @@
 .ai-activity-card {
   margin-top: 0.75rem;
   padding: 1.25rem;
-  background: rgba(13, 19, 36, 0.75);
+  background: rgba(11, 11, 12, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -407,8 +407,8 @@
 }
 
 .ai-subphase-pill.active {
-  background: rgba(255, 94, 58, 0.15);
-  border-color: rgba(255, 94, 58, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
   color: var(--text-primary);
   box-shadow: none;
 }

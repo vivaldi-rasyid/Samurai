@@ -29,7 +29,7 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
           maxWidth: '520px',
           textAlign: 'left',
           alignItems: 'stretch',
-          background: '#0a0910',
+          background: '#0c0c0c',
           border: '1.5px solid #5a5a62',
           boxShadow: 'none',
         }}

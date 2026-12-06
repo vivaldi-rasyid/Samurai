@@ -20,7 +20,7 @@ export const ClipperMaintenanceModal: React.FC<ClipperMaintenanceModalProps> = (
         className="custom-confirm-modal-card"
         style={{
           maxWidth: '520px',
-          background: '#0a0910',
+          background: '#0c0c0c',
           border: '1.5px solid #5a5a62',
           boxShadow: 'none',
           textAlign: 'left',
@@ -77,7 +77,7 @@ export const ClipperMaintenanceModal: React.FC<ClipperMaintenanceModalProps> = (
             border: '1px solid rgba(255, 255, 255, 0.18)',
             marginBottom: '1.25rem',
             fontSize: '0.82rem',
-            color: '#f1f5f9',
+            color: '#d4d4d8',
             lineHeight: 1.5,
           }}
         >

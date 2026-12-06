@@ -81,7 +81,7 @@
   --status-error-bg: rgba(255, 30, 39, 0.15);
   --status-info: #d4d4d8;
   --status-info-glow: transparent;
-  --status-info-bg: rgba(230, 207, 159, 0.1);
+  --status-info-bg: rgba(255, 255, 255, 0.06);
 
   /* --- RADIUS TOKENS (Brutalist Sharp Default) --- */
   --radius-sharp: 0px;

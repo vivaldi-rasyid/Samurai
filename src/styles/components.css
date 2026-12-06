@@ -174,7 +174,7 @@
 
 .virality-mini-badge.score-mid {
   color: var(--neon-cyan);
-  background: rgba(230, 207, 159, 0.14);
+  background: rgba(255, 255, 255, 0.06);
   border: 1.5px solid var(--neon-cyan);
   box-shadow: none;
 }
@@ -199,7 +199,7 @@
 
 .virality-mini-ts:hover {
   color: var(--neon-cyan);
-  background: rgba(230, 207, 159, 0.1);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* Sidebar clip item layout */
@@ -233,14 +233,14 @@
 }
 
 .clip-dl-btn.state-idle {
-  background: rgba(0, 229, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid #d4d4d8;
   color: #d4d4d8;
   cursor: pointer;
 }
 
 .clip-dl-btn.state-idle:hover {
-  background: rgba(0, 229, 255, 0.28);
+  background: rgba(255, 255, 255, 0.18);
   box-shadow: none;
   cursor: pointer;
 }
@@ -253,7 +253,7 @@
 }
 
 .clip-dl-btn.state-downloading {
-  background: rgba(0, 229, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid #d4d4d8;
   color: #d4d4d8;
   cursor: wait;
@@ -273,7 +273,7 @@
   margin-top: 0.55rem;
   padding: 0.55rem 0.75rem;
   background: #141415;
-  border: 1px solid rgba(0, 229, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;

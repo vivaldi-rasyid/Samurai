@@ -324,7 +324,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                   padding: '0.55rem 1.1rem',
                   borderRadius: 'var(--radius-md)',
                   border: sourceMode === 'upload' ? '1px solid #d4d4d8' : '1px solid #26262a',
-                  background: sourceMode === 'upload' ? 'rgba(0, 229, 255, 0.15)' : '#0e0e0f',
+                  background: sourceMode === 'upload' ? 'rgba(255, 255, 255, 0.06)' : '#0e0e0f',
                   color: sourceMode === 'upload' ? '#ffffff' : 'var(--text-secondary)',
                   cursor: 'pointer',
                   fontWeight: 600,
@@ -767,8 +767,8 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       gap: '0.85rem',
                       padding: '2.5rem 1.5rem',
                       borderRadius: 'var(--radius-md)',
-                      border: isDragOverVideo ? '2px dashed #d4d4d8' : '1px dashed rgba(0, 229, 255, 0.45)',
-                      background: isDragOverVideo ? 'rgba(0, 229, 255, 0.15)' : 'rgba(0, 229, 255, 0.04)',
+                      border: isDragOverVideo ? '2px dashed #d4d4d8' : '1px dashed rgba(255, 255, 255, 0.18)',
+                      background: isDragOverVideo ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.06)',
                       boxShadow: isDragOverVideo ? 'none' : 'none',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease'
@@ -778,7 +778,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       width: '56px',
                       height: '56px',
                       borderRadius: 'var(--radius-md)',
-                      background: 'rgba(0, 229, 255, 0.12)',
+                      background: 'rgba(255, 255, 255, 0.06)',
                       border: '1px solid #d4d4d8',
                       display: 'flex',
                       alignItems: 'center',
@@ -792,7 +792,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       </svg>
                     </div>
                     <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '1rem', fontWeight: 600, color: '#f8fafc', marginBottom: '0.25rem' }}>
+                      <div style={{ fontSize: '1rem', fontWeight: 600, color: '#d4d4d8', marginBottom: '0.25rem' }}>
                         {t.form.dropVideoTitle}
                       </div>
                       <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -806,7 +806,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         marginTop: '0.25rem',
                         padding: '0.45rem 1.2rem',
                         borderRadius: 'var(--radius-md)',
-                        background: 'rgba(0, 229, 255, 0.15)',
+                        background: 'rgba(255, 255, 255, 0.06)',
                         border: '1px solid #d4d4d8',
                         color: '#d4d4d8',
                         fontSize: '0.82rem',
@@ -825,7 +825,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                     justifyContent: 'space-between',
                     padding: '1.25rem 1.5rem',
                     borderRadius: 'var(--radius-md)',
-                    background: 'rgba(0, 229, 255, 0.08)',
+                    background: 'rgba(255, 255, 255, 0.06)',
                     border: '1px solid #d4d4d8',
                     boxShadow: 'none',
                     flexWrap: 'wrap',
@@ -836,11 +836,11 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         width: '44px',
                         height: '44px',
                         borderRadius: 'var(--radius-md)',
-                        background: 'rgba(59, 130, 246, 0.2)',
+                        background: 'rgba(255, 255, 255, 0.06)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#60a5fa',
+                        color: '#d4d4d8',
                         flexShrink: 0
                       }}>
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1536,8 +1536,8 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       fontSize: '0.8rem',
                       fontWeight: 700,
                       color: 'var(--text-primary)',
-                      background: 'rgba(255, 94, 58, 0.12)',
-                      border: '1px solid rgba(255, 94, 58, 0.3)',
+                      background: 'rgba(255, 255, 255, 0.06)',
+                      border: '1px solid rgba(255, 255, 255, 0.18)',
                       borderRadius: 'var(--radius-md)',
                       padding: '0.1rem 0.5rem'
                     }}>

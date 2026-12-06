@@ -51,7 +51,7 @@ export class ErrorBoundary extends Component<Props, State> {
         >
           <div
             style={{
-              background: '#09080e',
+              background: '#0a0a0a',
               border: '1.5px solid #f87171',
               padding: '2.5rem 2rem',
               maxWidth: '680px',
@@ -90,7 +90,7 @@ export class ErrorBoundary extends Component<Props, State> {
             {this.state.error && (
               <div
                 style={{
-                  background: '#050408',
+                  background: '#090909',
                   border: '1px solid #27272a',
                   borderLeft: '3px solid #f87171',
                   padding: '0.85rem 1rem',

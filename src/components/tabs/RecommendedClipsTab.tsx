@@ -630,7 +630,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                   type="button"
                                   onClick={(e) => { e.stopPropagation(); loadFromHistory(entry); }}
                                   style={{
-                                    background: 'rgba(0, 229, 255, 0.15)',
+                                    background: 'rgba(255, 255, 255, 0.06)',
                                     border: '1px solid #d4d4d8',
                                     color: '#d4d4d8',
                                     borderRadius: 'var(--radius-md)',
@@ -793,11 +793,11 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                               alignItems: 'center',
                               gap: '0.4rem',
                               padding: '0.2rem 0.6rem',
-                              background: 'rgba(59, 130, 246, 0.12)',
-                              border: '1px solid rgba(59, 130, 246, 0.25)',
+                              background: 'rgba(255, 255, 255, 0.06)',
+                              border: '1px solid rgba(255, 255, 255, 0.18)',
                               borderRadius: 'var(--radius-md)',
                               fontSize: '0.75rem',
-                              color: '#60a5fa',
+                              color: '#d4d4d8',
                               fontWeight: 600,
                               width: 'fit-content'
                             }}>
@@ -897,7 +897,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                       style={{
                         background: 'rgba(255, 30, 39, 0.08)',
                         border: '1px solid rgba(255, 30, 39, 0.4)',
-                        color: '#ff6b6b',
+                        color: '#d4d4d8',
                         borderRadius: 'var(--radius-md)',
                         padding: '0.45rem 1.25rem',
                         fontSize: '0.8rem',
@@ -1048,7 +1048,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                             padding: '0.55rem 1rem',
                             borderRadius: 'var(--radius-md)',
                             cursor: isDownloadingRaw ? 'wait' : 'pointer',
-                            background: 'rgba(0, 229, 255, 0.15)',
+                            background: 'rgba(255, 255, 255, 0.06)',
                             border: '1px solid #d4d4d8',
                             color: '#d4d4d8',
                             textTransform: 'none',
@@ -1100,7 +1100,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                   style={{
                                     background: 'transparent',
                                     border: '1px solid rgba(255, 30, 39, 0.4)',
-                                    color: '#ff4d4d',
+                                    color: '#d4d4d8',
                                     padding: '0.15rem 0.45rem',
                                     fontSize: '0.7rem',
                                     cursor: 'pointer',
@@ -1197,16 +1197,16 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                 alignItems: 'center',
                                 gap: '0.25rem',
                                 borderRadius: 'var(--radius-md)',
-                                background: copyTimestampMenuTarget === 'overview' ? 'rgba(255, 94, 58, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                                border: `1px solid ${copyTimestampMenuTarget === 'overview' ? 'rgba(255, 94, 58, 0.5)' : 'var(--border-color)'}`,
+                                background: copyTimestampMenuTarget === 'overview' ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.05)',
+                                border: `1px solid ${copyTimestampMenuTarget === 'overview' ? 'rgba(255, 255, 255, 0.18)' : 'var(--border-color)'}`,
                                 color: copyTimestampMenuTarget === 'overview' ? 'var(--secondary)' : 'var(--text-secondary)',
                                 cursor: 'pointer',
                                 fontWeight: 600,
                                 transition: 'var(--transition-smooth)'
                               }}
                               onMouseEnter={(e) => {
-                                e.currentTarget.style.background = 'rgba(255, 94, 58, 0.12)';
-                                e.currentTarget.style.borderColor = 'rgba(255, 94, 58, 0.4)';
+                                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.18)';
                                 e.currentTarget.style.color = 'var(--secondary)';
                               }}
                               onMouseLeave={(e) => {
@@ -1239,7 +1239,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                   padding: '0.5rem',
                                   borderRadius: 'var(--radius-md)',
                                   background: isSelected
-                                    ? 'rgba(255, 94, 58, 0.1)'
+                                    ? 'rgba(255, 255, 255, 0.06)'
                                     : 'rgba(255, 255, 255, 0.02)',
                                   border: isSelected
                                     ? '1px solid var(--secondary)'
@@ -1325,7 +1325,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         gap: '1rem',
                         padding: '0.6rem 1rem',
                         borderRadius: 'var(--radius-md)',
-                        background: '#0e0e14',
+                        background: '#0e0e0f',
                         border: '1px solid #26262a',
                         fontSize: '0.8rem',
                         color: 'var(--text-secondary)',
@@ -1401,9 +1401,9 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                               onClick={() => toggleAllMarkedClips()}
                               title={(result.clips || []).every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]) ? t.results.unmarkAllClips : t.results.markAllClips}
                               style={{
-                                background: (result.clips || []).every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]) ? 'rgba(255, 51, 102, 0.12)' : 'rgba(176, 38, 255, 0.12)',
-                                border: result.clips.every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]) ? '1.5px solid #ff3366' : '1.5px solid #b026ff',
-                                color: result.clips.every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]) ? '#ff3366' : '#ec6a52',
+                                background: (result.clips || []).every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]) ? 'rgba(255, 51, 102, 0.12)' : 'rgba(255, 255, 255, 0.06)',
+                                border: result.clips.every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]) ? '1.5px solid #71717a' : '1.5px solid #71717a',
+                                color: result.clips.every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]) ? '#71717a' : '#ec6a52',
                                 borderRadius: 'var(--radius-md)',
                                 padding: '0.28rem 0.65rem',
                                 fontSize: '0.74rem',
@@ -1789,7 +1789,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                             style={{
                                               background: 'transparent',
                                               border: '1px solid rgba(255, 30, 39, 0.4)',
-                                              color: '#ff4d4d',
+                                              color: '#d4d4d8',
                                               padding: '0.15rem 0.45rem',
                                               fontSize: '0.7rem',
                                               cursor: 'pointer',

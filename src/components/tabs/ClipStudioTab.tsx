@@ -61,7 +61,7 @@ export const ClipStudioTab: React.FC<ClipStudioTabProps> = ({
           style={{
             padding: '2.5rem 2rem',
             textAlign: 'center',
-            background: 'rgba(20, 15, 30, 0.95)',
+            background: 'rgba(11, 11, 12, 0.95)',
             border: '1.5px solid rgba(255, 255, 255, 0.18)',
             boxShadow: 'none',
             maxWidth: '680px',
@@ -112,7 +112,7 @@ export const ClipStudioTab: React.FC<ClipStudioTabProps> = ({
               padding: '1rem',
               background: 'rgba(255, 255, 255, 0.06)',
               border: '1px solid rgba(255, 255, 255, 0.18)',
-              color: '#f8fafc',
+              color: '#d4d4d8',
               fontSize: '0.85rem',
               lineHeight: 1.5,
               maxWidth: '540px',

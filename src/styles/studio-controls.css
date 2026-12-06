@@ -285,7 +285,7 @@
 }
 
 .pfx-highlight {
-  color: #38bdf8;
+  color: #71717a;
   font-weight: 800;
 }
 
@@ -306,8 +306,8 @@
 
 /* Subtitles Visibility Disabled Styles */
 .subtitles-disabled-notice-box {
-  background: #130a0a;
-  border: 1px solid #451a1a;
+  background: #0e0e0e;
+  border: 1px solid #2d2d2d;
   border-radius: var(--radius-md);
   padding: 0.55rem 0.8rem;
   font-size: 0.76rem;
@@ -348,7 +348,7 @@
   font-weight: 700;
   text-transform: none;
   letter-spacing: 0.04em;
-  color: #38bdf8;
+  color: #71717a;
 }
 
 .filename-preview-tag {
@@ -357,7 +357,7 @@
   padding: 0.1rem 0.45rem;
   border-radius: var(--radius-md);
   background: #1b1b1d;
-  color: #38bdf8;
+  color: #71717a;
   border: 1px solid #2a2a2e;
 }
 

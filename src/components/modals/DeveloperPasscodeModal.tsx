@@ -37,7 +37,7 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
         className="custom-confirm-modal-card"
         style={{
           maxWidth: '440px',
-          background: '#0a0910',
+          background: '#0c0c0c',
           border: '1.5px solid #d4d4d8',
           boxShadow: 'none',
           textAlign: 'left',
@@ -99,8 +99,8 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
             style={{
               width: '100%',
               padding: '0.65rem 0.8rem',
-              background: '#12111a',
-              border: passcodeError ? '1px solid #f87171' : '1px solid #332d4a',
+              background: '#141414',
+              border: passcodeError ? '1px solid #f87171' : '1px solid #393939',
               color: '#fff',
               borderRadius: 4,
               marginBottom: '0.5rem',
@@ -120,7 +120,7 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
               onClick={handleClose}
               style={{
                 padding: '0.5rem 1rem',
-                background: '#1e1c2b',
+                background: '#222222',
                 border: 'none',
                 color: '#fff',
                 borderRadius: 4,

@@ -295,7 +295,7 @@ export const ClipStudioModal: React.FC<ClipStudioModalProps> = ({
                     <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
                       {t.studio.facecamPositionLabel || 'Facecam Position in Source:'}
                     </span>
-                    <span style={{ fontSize: '0.72rem', color: '#38bdf8', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.25)', padding: '0.1rem 0.45rem', borderRadius: '4px' }}>
+                    <span style={{ fontSize: '0.72rem', color: '#71717a', background: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(255, 255, 255, 0.18)', padding: '0.1rem 0.45rem', borderRadius: '4px' }}>
                       {facecamPosition === 'auto' ? 'AI AUTO-DETECT' : facecamPosition.toUpperCase().replace('_', '-')}
                     </span>
                   </div>
@@ -327,7 +327,7 @@ export const ClipStudioModal: React.FC<ClipStudioModalProps> = ({
             <div className="studio-section">
               <label className="studio-label">
                 <span>{t.studio.titleBannerTitle}</span>
-                <span className="studio-tag" style={{ background: 'rgba(59, 130, 246, 0.2)', color: '#60a5fa' }}>
+                <span className="studio-tag" style={{ background: 'rgba(255, 255, 255, 0.06)', color: '#d4d4d8' }}>
                   {aspectRatio === '9:16' ? 'Position: 4:3 Upper Edge' : 'On Top of Content'}
                 </span>
               </label>

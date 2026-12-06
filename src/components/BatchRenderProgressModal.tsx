@@ -81,7 +81,7 @@ export const BatchRenderProgressModal: React.FC<BatchRenderProgressModalProps> =
                 <span className={styles.itemNum}>#{idx + 1}</span>
                 <span className={styles.itemText}>{clip.title}</span>
                 {clip.step_detail && (
-                  <span style={{ fontSize: '0.66rem', color: '#ff7e5f', marginTop: '2px', display: 'block' }}>
+                  <span style={{ fontSize: '0.66rem', color: '#d4d4d8', marginTop: '2px', display: 'block' }}>
                     {clip.step_detail}
                   </span>
                 )}
