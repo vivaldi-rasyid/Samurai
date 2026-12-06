@@ -19,8 +19,33 @@ from backend.config import (
     render_title_overlay_png,
     transcribe_clip_words,
 )
+from backend.video.outro import append_outro_in_place
 from backend.schemas.render import RenderBatchRequest, RenderSettingsModel
 from backend.utils.text import is_twitch_url, extract_twitch_info, get_twitch_canonical_url, canonical_video_url
+
+
+def apply_outro_if_enabled(out_path: str, settings: RenderSettingsModel) -> None:
+    """Append the outro template to a finished render. Hard cut, no effects.
+    If the outro cannot be joined the render fails with a clear message instead of
+    silently shipping a clip that campaigns would reject."""
+    if not getattr(settings, "outro_enabled", False):
+        return
+    outro_path = getattr(settings, "outro_file_path", None)
+    if not outro_path or not os.path.exists(outro_path):
+        raise RuntimeError("Outro is turned on but the outro file is missing. Upload it again or turn the outro off.")
+    wm = None
+    if getattr(settings, "outro_show_watermark", False) and settings.watermark_enabled:
+        wm = {
+            "type": settings.watermark_type or "image",
+            "image_path": settings.watermark_file_path,
+            "text": settings.watermark_text,
+            "size": float(settings.watermark_size if settings.watermark_size is not None else 20.0),
+            "opacity": float((settings.watermark_opacity if settings.watermark_opacity is not None else 80.0) / 100.0),
+            "x_percent": float(settings.watermark_x if settings.watermark_x is not None else 90.0),
+            "y_percent": float(settings.watermark_y if settings.watermark_y is not None else 8.0),
+        }
+    append_outro_in_place(out_path, outro_path, TEMP_DIR, wm)
+
 
 RENDER_BATCHES: Dict[str, Dict[str, Any]] = {}
 BATCH_REQUESTS: Dict[str, RenderBatchRequest] = {}
@@ -409,6 +434,10 @@ async def render_single_batch_clip(
 
         if not os.path.exists(out_path) or not is_valid_mp4(out_path):
             raise RuntimeError("Rendered MP4 file is incomplete or missing. Please retry rendering.")
+
+        if getattr(settings, "outro_enabled", False):
+            clip_status["step_detail"] = "Menempelkan outro di akhir klip..."
+            await asyncio.to_thread(apply_outro_if_enabled, out_path, settings)
 
         clip_status["status"] = "completed"
         clip_status["progress_percent"] = 100
@@ -800,6 +829,10 @@ async def render_merged_batch_clips(
 
         if not os.path.exists(out_path) or not is_valid_mp4(out_path):
             raise RuntimeError("Merged MP4 file is incomplete or missing. Please retry rendering.")
+
+        if getattr(settings, "outro_enabled", False):
+            clip_status["step_detail"] = "Menempelkan outro di akhir video..."
+            await asyncio.to_thread(apply_outro_if_enabled, out_path, settings)
 
         clip_status["status"] = "completed"
         clip_status["progress_percent"] = 100

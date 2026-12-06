@@ -12,6 +12,7 @@ from fastapi import APIRouter, File, Form, HTTPException, Request, Response, Upl
 from fastapi.responses import FileResponse, StreamingResponse
 
 from backend.utils.text import canonical_video_url
+from backend.video.outro import OUTRO_ALLOWED_EXT, append_outro, probe_media
 from backend.config import (
     EXPORTS_DIR,
     TEMP_DIR,
@@ -30,6 +31,7 @@ router = APIRouter(tags=["Media"])
 MAX_VIDEO_UPLOAD_BYTES = 4 * 1024 * 1024 * 1024   # 4 GB
 MAX_AUDIO_UPLOAD_BYTES = 100 * 1024 * 1024        # 100 MB
 MAX_SFX_UPLOAD_BYTES = 50 * 1024 * 1024           # 50 MB
+MAX_OUTRO_UPLOAD_BYTES = 500 * 1024 * 1024        # 500 MB
 MAX_IMAGE_UPLOAD_BYTES = 25 * 1024 * 1024         # 25 MB
 MAX_FONT_UPLOAD_BYTES = 50 * 1024 * 1024          # 50 MB
 
@@ -479,6 +481,82 @@ async def upload_watermark(file: UploadFile = File(...)):
     except Exception as e:
         logger.error(f"Failed to upload watermark: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/api/upload-outro")
+async def upload_outro(file: UploadFile = File(...)):
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="No file provided")
+    ext = os.path.splitext(file.filename)[1].lower()
+    if ext not in OUTRO_ALLOWED_EXT:
+        raise HTTPException(status_code=400, detail=f"Unsupported video format. Allowed: {', '.join(OUTRO_ALLOWED_EXT)}")
+    UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+    clean_name = re.sub(r'[^a-zA-Z0-9_.-]', '_', file.filename)
+    unique_name = f"outro_{uuid.uuid4().hex[:8]}_{clean_name}"
+    save_path = UPLOADS_DIR / unique_name
+    try:
+        bytes_written = await _save_uploaded_file_chunked(file, save_path, MAX_OUTRO_UPLOAD_BYTES)
+        try:
+            info = await asyncio.to_thread(probe_media, str(save_path))
+        except Exception as probe_err:
+            save_path.unlink(missing_ok=True)
+            raise HTTPException(status_code=400, detail=f"This file cannot be read as a video: {probe_err}")
+        return {
+            "success": True,
+            "filename": file.filename,
+            "saved_name": unique_name,
+            "file_path": str(save_path),
+            "size_bytes": bytes_written,
+            "duration": round(info["duration"], 2),
+            "width": info["width"],
+            "height": info["height"],
+            "has_audio": info["has_audio"],
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Failed to upload outro: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/api/append-outro")
+async def append_outro_to_upload(
+    file: UploadFile = File(...),
+    outro_file_path: str = Form(...),
+    watermark_json: Optional[str] = Form(None),
+):
+    """Used by the browser render paths: the clip rendered in the browser is sent here and
+    comes back with the outro appended at the end (hard cut)."""
+    import json as _json
+    outro = Path(outro_file_path)
+    if not outro.exists() or not _is_safe_path(outro):
+        raise HTTPException(status_code=400, detail="Outro file not found. Upload it again.")
+    TEMP_DIR.mkdir(parents=True, exist_ok=True)
+    tag = uuid.uuid4().hex[:8]
+    in_path = TEMP_DIR / f"outro_in_{tag}.mp4"
+    out_path = TEMP_DIR / f"outro_out_{tag}.mp4"
+    try:
+        await _save_uploaded_file_chunked(file, in_path, MAX_VIDEO_UPLOAD_BYTES)
+        wm = None
+        if watermark_json:
+            try:
+                wm = _json.loads(watermark_json)
+            except Exception:
+                wm = None
+        await asyncio.to_thread(append_outro, str(in_path), str(outro), str(out_path), TEMP_DIR, wm)
+        data = out_path.read_bytes()
+        return Response(content=data, media_type="video/mp4")
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Failed to append outro: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        for pth in (in_path, out_path):
+            try:
+                pth.unlink(missing_ok=True)
+            except Exception:
+                pass
 
 
 @router.get("/api/watermark/{file_name}")

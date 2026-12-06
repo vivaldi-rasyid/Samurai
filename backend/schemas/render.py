@@ -51,6 +51,10 @@ class RenderSettingsModel(BaseModel):
     watermark_opacity: Optional[float] = 80.0
     watermark_x: Optional[float] = 90.0
     watermark_y: Optional[float] = 8.0
+    # Outro template video (appended at the very end, hard cut)
+    outro_enabled: Optional[bool] = False
+    outro_file_path: Optional[str] = None
+    outro_show_watermark: Optional[bool] = False
     hardware_accel: Optional[str] = "auto"
     # Multi-Segment Merged Highlight Video
     render_mode: Optional[str] = "separate"  # "separate" | "merged"
