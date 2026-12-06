@@ -6,6 +6,8 @@ from typing import Any, Dict, Union
 _PATTERNS = [
     # Google Gemini API key: starts with AIza followed by 35 alphanumeric or dash/underscore
     (re.compile(r"AIza[0-9A-Za-z\-_]{35}"), lambda m: m.group(0)[:6] + "...[MASKED]"),
+    # Newer Google API key format: starts with AQ. followed by a long token
+    (re.compile(r"AQ\.[0-9A-Za-z\-_.]{20,}"), lambda m: m.group(0)[:3] + "...[MASKED]"),
     # OpenRouter API key: starts with sk-or-v1- followed by 64 hex characters
     (re.compile(r"sk-or-v1-[0-9a-fA-F]{64}"), lambda m: m.group(0)[:10] + "...[MASKED]"),
     # OpenAI format key: starts with sk- followed by 32+ chars
