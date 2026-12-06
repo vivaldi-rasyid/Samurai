@@ -23,7 +23,7 @@ Inter for UI. Outfit only for the wordmark and landing headline. No monospace he
 Radii vary on purpose: 3px for tags and small marks, 6px for controls, 10px for cards and dialogs. Pills only for status dots. Shadows are for floating layers (dialogs, menus). Neon glow was removed from surfaces; only the primary button keeps a soft shadow.
 
 ## Copy (R-02, R-16)
-Plain verbs, no em dashes, no hype words, no invented numbers. Labels are sentence case.
+Plain verbs, no em dashes, no hype words, no invented numbers. Buttons and menu items use Title Case (every word capitalized). Descriptions, hints and placeholders stay sentence case.
 
 ## Layout
 One-line header: brand and Home on the left side of the bar, utilities on the right. Steps are underline tabs. Content is capped at 1200px. Home returns to the landing screen and keeps the app state.
