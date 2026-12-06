@@ -29,7 +29,7 @@ export const AppFooter: React.FC = () => {
           lineHeight: 1.6,
         }}
       >
-        <span>Made with love by Galih</span>
+        <span>Phoenix is based on Cheat Clip PRO by</span>
         <a
           href="https://johansa.com"
           target="_blank"
@@ -52,9 +52,8 @@ export const AppFooter: React.FC = () => {
             e.currentTarget.style.textShadow = 'none';
           }}
         >
-          Johansa
+          Johansa Juansaputra
         </a>
-        <span>Juansaputra</span>  
       </div>
     </footer>
   );

@@ -224,20 +224,15 @@ input[type="range"] { margin: 10px 0; }
   .studio-preview-pane { position: static; order: -1; max-width: 100%; width: 100%; }
 }
 
-/* Compact floating render bar */
-.studio-render-dock {
-  position: sticky; bottom: 0.75rem; z-index: 40;
-  display: flex; align-items: center; gap: 1rem;
-  margin-top: 1rem; padding: 0.6rem 0.75rem 0.6rem 1.1rem;
-  background: rgba(21, 23, 32, 0.95); backdrop-filter: blur(8px);
-  border: 1px solid var(--border-active); border-radius: var(--radius-lg);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-.studio-render-dock-meta { margin-right: auto; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
-.studio-render-dock-btn {
-  padding: 0.6rem 1.4rem; border: 0; border-radius: var(--radius-md);
-  background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35); transition: background 0.15s ease;
-}
-.studio-render-dock-btn:hover:not(:disabled) { background: var(--primary-hover); }
-.studio-render-dock-btn:disabled { background: var(--bg-surface-hover); color: var(--text-muted); box-shadow: none; cursor: not-allowed; }
+/* Phoenix logo in the header */
+.app-logo { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
+.logo-title-row { gap: 0.6rem; }
+
+/* Auto Clipper: show only the settings group chosen in the left menu */
+.studio-controls-pane[data-active-section="canvas"] > .studio-card-group:not(#studio-sec-canvas):not(#studio-sec-facecam) { display: none; }
+.studio-controls-pane[data-active-section="title"] > .studio-card-group:not(#studio-sec-title-banner) { display: none; }
+.studio-controls-pane[data-active-section="subtitles"] > .studio-card-group:not(#studio-sec-subtitles) { display: none; }
+.studio-controls-pane[data-active-section="audio"] > .studio-card-group:not(#studio-sec-bgm):not(#studio-sec-sfx):not(#studio-sec-audio-boost) { display: none; }
+.studio-controls-pane[data-active-section="watermark"] > .studio-card-group:not(#studio-sec-watermark) { display: none; }
+.studio-controls-pane[data-active-section="files"] > .studio-card-group:not(#studio-sec-filename):not(#studio-sec-batch-titles) { display: none; }
+.studio-controls-pane[data-active-section="export"] > .studio-card-group:not(#studio-sec-export-mode):not(#studio-sec-checklist):not(#studio-sec-hw) { display: none; }

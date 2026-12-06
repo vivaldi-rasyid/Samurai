@@ -1,24 +1,30 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { LayoutTemplate, Type, Captions, Music, Stamp, FileText, Rocket } from 'lucide-react';
 import { useLanguage } from '../locales';
 
 /**
  * Left-hand menu for the Auto Clipper screen.
- * Presentation only: it scrolls to the existing setting groups and highlights the one in view.
+ * Presentation only: it chooses which existing setting groups are shown (the rest stay mounted, just hidden).
  */
 interface NavItem {
-  key: string;
+  key: StudioSectionKey;
   label: string;
   icon: React.ReactNode;
-  /** Ids of the setting groups this entry covers. The first one is the scroll target. */
+  /** Ids of the setting groups this entry shows (see friendly.css). */
   ids: string[];
 }
 
 const ICON_SIZE = 16;
 
-export const StudioSectionNav: React.FC = () => {
+export type StudioSectionKey = 'canvas' | 'title' | 'subtitles' | 'audio' | 'watermark' | 'files' | 'export';
+
+interface StudioSectionNavProps {
+  activeKey: StudioSectionKey;
+  onChange: (key: StudioSectionKey) => void;
+}
+
+export const StudioSectionNav: React.FC<StudioSectionNavProps> = ({ activeKey, onChange }) => {
   const { t } = useLanguage();
-  const [activeKey, setActiveKey] = useState('canvas');
 
   const items: NavItem[] = [
     { key: 'canvas', label: t.studio.navCanvas, icon: <LayoutTemplate size={ICON_SIZE} />, ids: ['canvas', 'facecam'] },
@@ -30,31 +36,6 @@ export const StudioSectionNav: React.FC = () => {
     { key: 'export', label: t.studio.navExport, icon: <Rocket size={ICON_SIZE} />, ids: ['export-mode', 'checklist', 'hw'] },
   ];
 
-  useEffect(() => {
-    const onScroll = () => {
-      const threshold = 140;
-      let current = items[0].key;
-      for (const item of items) {
-        const el = document.getElementById(`studio-sec-${item.ids[0]}`);
-        if (el && el.getBoundingClientRect().top <= threshold) current = item.key;
-      }
-      setActiveKey(current);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const goTo = (item: NavItem) => {
-    document.getElementById(`studio-sec-${item.ids[0]}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setActiveKey(item.key);
-  };
-
   return (
     <nav className="studio-section-nav" aria-label={t.studio.navLabel}>
       <div className="studio-section-nav-title">{t.studio.navLabel}</div>
@@ -63,7 +44,7 @@ export const StudioSectionNav: React.FC = () => {
           key={item.key}
           type="button"
           className={`studio-section-nav-item${activeKey === item.key ? ' active' : ''}`}
-          onClick={() => goTo(item)}
+          onClick={() => onChange(item.key)}
           aria-current={activeKey === item.key ? 'true' : undefined}
         >
           <span className="studio-section-nav-icon">{item.icon}</span>

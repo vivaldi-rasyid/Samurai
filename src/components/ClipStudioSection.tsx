@@ -43,8 +43,7 @@ import type {
   FontItem,
   TranscriptLine,
 } from '../types';
-import { StudioSectionNav } from './StudioSectionNav';
-import { StudioRenderDock } from './StudioRenderDock';
+import { StudioSectionNav, type StudioSectionKey } from './StudioSectionNav';
 import { getFontWeightForFamily, getFontFamilyWithFallback, wrapTitleSmart } from '../services/captionUtils';
 
 interface CaptionWord {
@@ -399,6 +398,15 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
   const { t } = useLanguage();
   const isYouTube = !videoId?.startsWith('upload_') && !videoId?.startsWith('gdrive_') && !videoId?.startsWith('twitch_') && !videoUrl?.includes('/api/video') && !videoUrl?.includes('twitch.tv');
   const isTwitch = Boolean(videoId?.startsWith('twitch_') || videoUrl?.includes('twitch.tv'));
+  // Which settings group is shown in the Auto Clipper (menu on the left). Presentation only.
+  const [studioSection, setStudioSection] = useState<StudioSectionKey>('canvas');
+  const handleStudioSectionChange = (key: StudioSectionKey) => {
+    setStudioSection(key);
+    const grid = document.querySelector('.studio-workspace-grid');
+    if (grid && grid.getBoundingClientRect().top < 0) {
+      grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
   const [hasCookies, setHasCookies] = useState<boolean>(() => hasStoredCookies());
 
   useEffect(() => {
@@ -1023,6 +1031,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
             enablejsapi: 1,
             iv_load_policy: 3,
             cc_load_policy: 0,
+            cc_lang_pref: 'zz',
             autohide: 1,
             start: startSec,
             origin: window.location.origin,
@@ -1044,6 +1053,16 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
             onStateChange: (event: any) => {
               if (event.data === 1) {
                 // PLAYING
+                // YouTube loads its own captions once playback starts; keep them off in the preview.
+                try {
+                  if (typeof event.target.unloadModule === 'function') {
+                    event.target.unloadModule('captions');
+                    event.target.unloadModule('cc');
+                  }
+                  if (typeof event.target.setOption === 'function') {
+                    event.target.setOption('captions', 'track', {});
+                  }
+                } catch (e) {}
                 setIsPlaying(true);
                 startTracking();
               } else {
@@ -2124,9 +2143,9 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
       {/* Main Studio Grid: Controls (Left) + Real Image Live Preview (Right) */}
       <div className="studio-workspace-grid">
         {/* Far-left: section menu (scrolls to each setting group) */}
-        <StudioSectionNav />
+        <StudioSectionNav activeKey={studioSection} onChange={handleStudioSectionChange} />
         {/* Middle Column: Interactive Controls */}
-        <div className="studio-controls-pane">
+        <div className="studio-controls-pane" data-active-section={studioSection}>
           {/* 1. Canvas & Inner Aspect Ratio */}
           <div id="studio-sec-canvas" className="studio-card-group group-canvas">
             <div className="group-header">
@@ -5374,21 +5393,6 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
         </div>
       </div>
-
-      {/* Compact floating render bar (mirrors the main render button) */}
-      <StudioRenderDock
-        meta={t.studio.readyToRenderMeta(selectedClips.length)}
-        label={
-          batchProgress?.overall_status === 'cancelling' ? (t.studio.cancellingRender || 'Membatalkan...')
-          : batchProgress?.overall_status === 'running' ? t.studio.renderingInProgressBadge
-          : isRendering ? t.studio.launchingRenderBtn
-          : selectedClips.length === 0 ? t.studio.selectClipWarning
-          : renderMode === 'merged' ? t.studio.mergedRenderCta(selectedClips.length, totalSelectedDuration)
-          : t.studio.batchRenderCta(selectedClips.length)
-        }
-        disabled={isRendering || batchProgress?.overall_status === 'running' || batchProgress?.overall_status === 'cancelling' || selectedClips.length === 0}
-        onClick={handleLaunch}
-      />
 
       {/* Bottom Sticky Action Footer */}
       <div className="studio-bottom-action-bar">
