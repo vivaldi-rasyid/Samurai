@@ -220,4 +220,24 @@ input[type="range"] { margin: 10px 0; }
 }
 @media (max-width: 1024px) {
   .studio-workspace-grid { grid-template-columns: 1fr; }
+  .studio-section-nav { order: -2; }
+  .studio-preview-pane { position: static; order: -1; max-width: 100%; width: 100%; }
 }
+
+/* Compact floating render bar */
+.studio-render-dock {
+  position: sticky; bottom: 0.75rem; z-index: 40;
+  display: flex; align-items: center; gap: 1rem;
+  margin-top: 1rem; padding: 0.6rem 0.75rem 0.6rem 1.1rem;
+  background: rgba(21, 23, 32, 0.95); backdrop-filter: blur(8px);
+  border: 1px solid var(--border-active); border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.studio-render-dock-meta { margin-right: auto; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+.studio-render-dock-btn {
+  padding: 0.6rem 1.4rem; border: 0; border-radius: var(--radius-md);
+  background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35); transition: background 0.15s ease;
+}
+.studio-render-dock-btn:hover:not(:disabled) { background: var(--primary-hover); }
+.studio-render-dock-btn:disabled { background: var(--bg-surface-hover); color: var(--text-muted); box-shadow: none; cursor: not-allowed; }

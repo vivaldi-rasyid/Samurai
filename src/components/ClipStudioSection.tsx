@@ -44,6 +44,7 @@ import type {
   TranscriptLine,
 } from '../types';
 import { StudioSectionNav } from './StudioSectionNav';
+import { StudioRenderDock } from './StudioRenderDock';
 import { getFontWeightForFamily, getFontFamilyWithFallback, wrapTitleSmart } from '../services/captionUtils';
 
 interface CaptionWord {
@@ -5373,6 +5374,21 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Compact floating render bar (mirrors the main render button) */}
+      <StudioRenderDock
+        meta={t.studio.readyToRenderMeta(selectedClips.length)}
+        label={
+          batchProgress?.overall_status === 'cancelling' ? (t.studio.cancellingRender || 'Membatalkan...')
+          : batchProgress?.overall_status === 'running' ? t.studio.renderingInProgressBadge
+          : isRendering ? t.studio.launchingRenderBtn
+          : selectedClips.length === 0 ? t.studio.selectClipWarning
+          : renderMode === 'merged' ? t.studio.mergedRenderCta(selectedClips.length, totalSelectedDuration)
+          : t.studio.batchRenderCta(selectedClips.length)
+        }
+        disabled={isRendering || batchProgress?.overall_status === 'running' || batchProgress?.overall_status === 'cancelling' || selectedClips.length === 0}
+        onClick={handleLaunch}
+      />
 
       {/* Bottom Sticky Action Footer */}
       <div className="studio-bottom-action-bar">
