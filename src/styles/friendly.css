@@ -270,7 +270,7 @@ input[type="range"] { margin: 10px 0; }
 .studio-controls-pane[data-active-section="audio"] > .studio-card-group:not(#studio-sec-bgm):not(#studio-sec-sfx):not(#studio-sec-audio-boost) { display: none; }
 .studio-controls-pane[data-active-section="watermark"] > .studio-card-group:not(#studio-sec-watermark) { display: none; }
 .studio-controls-pane[data-active-section="files"] > .studio-card-group:not(#studio-sec-filename):not(#studio-sec-batch-titles) { display: none; }
-.studio-controls-pane[data-active-section="export"] > .studio-card-group:not(#studio-sec-export-mode):not(#studio-sec-checklist):not(#studio-sec-hw) { display: none; }
+.studio-controls-pane[data-active-section="export"] > .studio-card-group:not(#studio-sec-export-mode):not(#studio-sec-outro):not(#studio-sec-checklist):not(#studio-sec-hw) { display: none; }
 
 /* ==========================================================================
    Samurai layout pass (DESIGN.md): flat surfaces, underline step tabs,
