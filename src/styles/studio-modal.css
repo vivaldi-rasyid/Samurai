@@ -91,7 +91,7 @@
   color: var(--text-secondary);
   width: 34px;
   height: 34px;
-  border-radius: var(--radius-md);
+  border-radius: min(var(--radius-md), 4px);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -187,7 +187,7 @@
 .aspect-icon-box {
   background: rgba(255, 255, 255, 0.05);
   border: 1px dashed #353048;
-  border-radius: var(--radius-md);
+  border-radius: 4px;
 }
 
 .aspect-card-btn.active .aspect-icon-box {
@@ -216,7 +216,7 @@
 .aspect-icon-box.ratio-169::after {
   content: '';
   background: rgba(255, 255, 255, 0.55);
-  border-radius: var(--radius-md);
+  border-radius: 2px;
   transition: background 0.2s ease;
 }
 
@@ -1058,7 +1058,7 @@
   background: linear-gradient(90deg, transparent, #00ffff, #8b5cf6, transparent);
   box-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
   margin: 6px auto;
-  border-radius: var(--radius-md);
+  border-radius: min(var(--radius-md), 4px);
   flex-shrink: 0;
   z-index: 8;
 }
@@ -1233,7 +1233,7 @@
 .live-dot {
   width: 6px;
   height: 6px;
-  border-radius: var(--radius-md);
+  border-radius: min(var(--radius-md), 4px);
   background: #ff0055;
   box-shadow: 0 0 6px #ff0055;
   display: inline-block;

@@ -119,7 +119,7 @@
   font-size: 0.82rem;
   width: 30px;
   height: 30px;
-  border-radius: var(--radius-md);
+  border-radius: min(var(--radius-md), 4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -140,7 +140,7 @@
   font-size: 0.82rem;
   width: 30px;
   height: 30px;
-  border-radius: var(--radius-md);
+  border-radius: min(var(--radius-md), 4px);
   display: flex;
   align-items: center;
   justify-content: center;

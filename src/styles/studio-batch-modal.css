@@ -42,7 +42,7 @@
 .batch-overall-bar {
   height: 10px;
   background: rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-md);
+  border-radius: min(var(--radius-md), 4px);
   overflow: hidden;
 }
 
