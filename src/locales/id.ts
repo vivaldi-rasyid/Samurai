@@ -10,6 +10,7 @@ export const id: Translations = {
   header: {
     subtitle: "Advanced AI YouTube & Video Clipper / Downloader",
     supportProject: "Dukung Proyek Ini",
+    homeBtn: "Beranda",
     cookiesBtn: "Cookies",
     cookiesStatusActive: "1080p Aktif",
     cookiesStatusSetup: "Atur",

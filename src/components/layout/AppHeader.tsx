@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bookmark, Check, Heart, RefreshCw, Trash2 } from 'lucide-react';
+import { Bookmark, Check, Heart, Home, RefreshCw, Trash2 } from 'lucide-react';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { useLanguage } from '../../locales';
 
@@ -12,6 +12,7 @@ interface AppHeaderProps {
   isClearingGlobalTemp: boolean;
   onOpenGlobalClearModal: () => void;
   onOpenUpdateModal: () => void;
+  onHome?: () => void;
 }
 
 export const AppHeader: React.FC<AppHeaderProps> = ({
@@ -23,6 +24,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   isClearingGlobalTemp,
   onOpenGlobalClearModal,
   onOpenUpdateModal,
+  onHome,
 }) => {
   const { t } = useLanguage();
 
@@ -69,6 +71,13 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               </div>
             </div>
             <div className="header-nav">
+              {onHome && (
+                <button type="button" className="header-nav-btn header-home-btn" onClick={onHome}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <Home size={13} /> {t.header.homeBtn}
+                  </span>
+                </button>
+              )}
               <button
                 type="button"
                 className={`header-nav-btn${hasCookies ? ' cookies-active' : ''}`}

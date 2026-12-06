@@ -4,19 +4,28 @@ import { LandingScreen } from './components/LandingScreen';
 
 const STARTED_KEY = 'samurai_started';
 
-/** Shows the landing screen once per browser tab session, then the app. */
+/**
+ * Shows the landing screen first, then the app. The app stays mounted once
+ * started, so going Home and back keeps the current analysis and form state.
+ */
 export default function Root() {
   const [started, setStarted] = useState(() => sessionStorage.getItem(STARTED_KEY) === '1');
+  const [onLanding, setOnLanding] = useState(() => sessionStorage.getItem(STARTED_KEY) !== '1');
 
-  if (!started) {
-    return (
-      <LandingScreen
-        onStart={() => {
-          sessionStorage.setItem(STARTED_KEY, '1');
-          setStarted(true);
-        }}
-      />
-    );
-  }
-  return <App />;
+  const start = () => {
+    sessionStorage.setItem(STARTED_KEY, '1');
+    setStarted(true);
+    setOnLanding(false);
+  };
+
+  return (
+    <>
+      {onLanding && <LandingScreen onStart={start} />}
+      {started && (
+        <div hidden={onLanding}>
+          <App onHome={() => setOnLanding(true)} />
+        </div>
+      )}
+    </>
+  );
 }

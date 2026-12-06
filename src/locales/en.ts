@@ -8,6 +8,7 @@ export const en = {
   header: {
     subtitle: "Advanced AI YouTube & Video Clipper / Downloader",
     supportProject: "Support This Project",
+    homeBtn: "Home",
     cookiesBtn: "Cookies",
     cookiesStatusActive: "1080p Active",
     cookiesStatusSetup: "Setup",

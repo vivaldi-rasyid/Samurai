@@ -51,7 +51,7 @@ declare global {
   }
 }
 
-export default function App() {
+export default function App({ onHome }: { onHome?: () => void } = {}) {
   const { t } = useLanguage();
 
   // Workflow tab navigation
@@ -445,6 +445,7 @@ export default function App() {
         isClearingGlobalTemp={isClearingGlobalTemp}
         onOpenGlobalClearModal={() => setShowGlobalClearModal(true)}
         onOpenUpdateModal={() => setIsUpdateModalOpen(true)}
+        onHome={onHome}
       />
 
       <div className="app-container">
