@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ===================================================
-#   Starting Cheat Clip PRO (Linux / macOS)
+#   Starting Samurai (Linux / macOS)
 # ===================================================
 set -e
 
@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 echo "==================================================="
-echo "  Starting Cheat Clip PRO"
+echo "  Starting Samurai"
 echo "==================================================="
 
 # If local virtualenv exists, prepend to PATH

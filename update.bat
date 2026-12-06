@@ -1,12 +1,12 @@
 @echo off
 setlocal enabledelayedexpansion
-title Cheat Clip PRO Updater
+title Samurai Updater
 
 :: Change directory safely to current folder (handling spaces in path)
 cd /d "%~dp0"
 
 echo ===================================================
-echo   Updating Cheat Clip PRO to Latest Version
+echo   Updating Samurai to Latest Version
 echo ===================================================
 
 :: Setup PATH

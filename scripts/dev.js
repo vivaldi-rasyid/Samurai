@@ -52,7 +52,7 @@ function killProcess(child) {
 function shutdown(exitCode = 0) {
   if (isShuttingDown) return;
   isShuttingDown = true;
-  console.log(`\n${COLORS.yellow}⚡ [Cheat Clip PRO] Shutting down frontend & backend processes...${COLORS.reset}`);
+  console.log(`\n${COLORS.yellow}⚡ [Samurai] Shutting down frontend & backend processes...${COLORS.reset}`);
   for (const child of children) {
     killProcess(child);
   }
@@ -111,7 +111,7 @@ process.env.BACKEND_PORT = BACKEND_PORT;
 process.env.FRONTEND_PORT = FRONTEND_PORT;
 
 console.log(`${COLORS.bold}${COLORS.cyan}===================================================${COLORS.reset}`);
-console.log(`${COLORS.bold}  Starting Cheat Clip PRO Development Environment   ${COLORS.reset}`);
+console.log(`${COLORS.bold}  Starting Samurai Development Environment   ${COLORS.reset}`);
 console.log(`${COLORS.bold}${COLORS.cyan}===================================================${COLORS.reset}`);
 console.log(`  ${COLORS.cyan}Web App UI:     ${COLORS.reset}http://localhost:${FRONTEND_PORT}`);
 console.log(`  ${COLORS.magenta}Backend API:    ${COLORS.reset}http://localhost:${BACKEND_PORT}`);
