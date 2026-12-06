@@ -161,3 +161,9 @@ input[type="range"] { margin: 10px 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Section titles in Studio: same font as the rest of the UI */
+.group-title, .studio-section-header, .preview-heading { font-family: var(--font-sans) !important; }
+
+/* Batch checklist rows: keep the title and the time range apart */
+.batch-clip-info { display: flex; align-items: center; gap: 0.75rem; flex: 1; min-width: 0; }

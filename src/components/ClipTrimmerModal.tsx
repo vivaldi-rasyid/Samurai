@@ -717,7 +717,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
             <div>
               <div className="trimmer-title-row">
                 <h2 className="trimmer-title">
-                  <span style={{ color: 'var(--primary)' }}>&gt;_</span> {t.trimmer.modalTitle}
+                  {t.trimmer.modalTitle}
                 </h2>
                 <span className="trimmer-limit-pill">
                   ±2 MIN CONTEXT LIMIT
@@ -944,7 +944,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       }}
                       title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
                     >
-                      {isMuted ? '[MUTE]' : '[AUDIO]'}
+                      {isMuted ? 'MUTE' : 'AUDIO'}
                     </button>
                     {isDirectVideo && (
                       <input
@@ -987,7 +987,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                     style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}
                     title={t.trimmer.jumpToStart}
                   >
-                    [&lt;&lt;] START
+                    START
                   </button>
                   <button
                     type="button"
@@ -1011,7 +1011,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                     style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.15)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.5rem', cursor: 'pointer', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}
                     title={t.trimmer.jumpToEnd}
                   >
-                    END [&gt;&gt;]
+                    END
                   </button>
                 </div>
 
@@ -1106,7 +1106,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       fontFamily: 'var(--font-mono)'
                     }}
                   >
-                    [ {t.trimmer.presetOriginal.toUpperCase()} ]
+                    {t.trimmer.presetOriginal}
                   </button>
                   <button
                     type="button"
@@ -1118,7 +1118,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                     }}
                     style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-mono)' }}
                   >
-                    [ {t.trimmer.presetPlus15s.toUpperCase()} ]
+                    {t.trimmer.presetPlus15s}
                   </button>
                   <button
                     type="button"
@@ -1130,7 +1130,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                     }}
                     style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-mono)' }}
                   >
-                    [ {t.trimmer.presetPlus30s.toUpperCase()} ]
+                    {t.trimmer.presetPlus30s}
                   </button>
                   <button
                     type="button"
@@ -1142,7 +1142,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                     }}
                     style={{ background: '#0e0e14', border: '1px solid rgba(255,255,255,0.12)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-mono)' }}
                   >
-                    [ {t.trimmer.presetPlus1m.toUpperCase()} ]
+                    {t.trimmer.presetPlus1m}
                   </button>
                   <button
                     type="button"
@@ -1154,7 +1154,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                     }}
                     style={{ background: 'rgba(139, 92, 246, 0.12)', border: '1px solid #8b5cf6', color: '#8b5cf6', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontWeight: 700, fontFamily: 'var(--font-mono)' }}
                   >
-                    [ {t.trimmer.presetMax2m.toUpperCase()} ]
+                    {t.trimmer.presetMax2m}
                   </button>
                 </div>
               </div>
@@ -1251,7 +1251,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   whiteSpace: 'nowrap',
                   pointerEvents: 'none'
                 }}>
-                  [ AI PICK: {origDuration}S ]
+                  AI PICK: {origDuration}s
                 </span>
               </div>
 
@@ -1559,7 +1559,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
               {showTranscript && (
                 <>
                   <p style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', margin: '0 0 0.5rem 0', fontFamily: 'var(--font-mono)' }}>
-                    // {t.trimmer.transcriptHint}
+                    {t.trimmer.transcriptHint}
                   </p>
                   <div style={{ maxHeight: '160px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.3rem', paddingRight: '0.3rem' }}>
                     {relevantTranscript.map((line, idx) => {
@@ -1665,7 +1665,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
               onClick={onClose}
               className="trimmer-close-footer-btn"
             >
-              [ {t.trimmer.closeBtn.toUpperCase()} ]
+              {t.trimmer.closeBtn}
             </button>
 
             {onApply && (

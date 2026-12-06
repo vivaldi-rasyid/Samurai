@@ -143,7 +143,7 @@ export const ClipStudioTab: React.FC<ClipStudioTabProps> = ({
                 fontSize: '0.88rem',
               }}
             >
-              [ &lt;- KEMBALI KE TAB 02 // CLIPS ]
+              KEMBALI KE TAB 02 CLIPS
             </button>
           </div>
         </div>

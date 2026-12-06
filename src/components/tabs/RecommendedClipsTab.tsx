@@ -612,13 +612,13 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                 {/* Matched clip/quote search preview */}
                                 {matchedClip && (
                                   <div style={{ fontSize: '0.72rem', color: '#8b5cf6', marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                                    <span style={{ fontWeight: 600 }}>* {t.form.matchedClipLabel}:</span>
+                                    <span style={{ fontWeight: 600 }}>{t.form.matchedClipLabel}:</span>
                                     <span style={{ fontStyle: 'italic', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>"{matchedClip}"</span>
                                   </div>
                                 )}
                                 {matchedQuote && (
                                   <div style={{ fontSize: '0.72rem', color: '#00e5ff', marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                                    <span style={{ fontWeight: 600 }}>// {t.form.matchedQuoteLabel}:</span>
+                                    <span style={{ fontWeight: 600 }}>{t.form.matchedQuoteLabel}:</span>
                                     <span style={{ fontStyle: 'italic', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>"{matchedQuote}"</span>
                                   </div>
                                 )}
@@ -1856,7 +1856,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                   onClick={() => setWorkflowTab('source')}
                   style={{ padding: '0.65rem 1.6rem', borderRadius: 'var(--radius-md)', background: '#8b5cf6', color: '#000', fontWeight: 700 }}
                 >
-                  [ 01 // KE TAB SUMBER ]
+                  KE TAB SUMBER
                 </button>
               </div>
             )}

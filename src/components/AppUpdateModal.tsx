@@ -326,7 +326,7 @@ export const AppUpdateModal: React.FC<AppUpdateModalProps> = ({ isOpen, onClose 
                     onClick={handleUpdateAndRestart}
                     className={styles.btnPrimary}
                   >
-                    <span>* {t.updateModal.updateRestartBtn}</span>
+                    <span>{t.updateModal.updateRestartBtn}</span>
                   </button>
                 </div>
               ) : (

@@ -861,13 +861,13 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         </div>
                         <div style={{ display: 'flex', gap: '0.5rem', fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.2rem', alignItems: 'center' }}>
                           {uploadedVideoFile && (
-                            <span>[PKG] {(uploadedVideoFile.size / (1024 * 1024)).toFixed(1)} MB</span>
+                            <span>{(uploadedVideoFile.size / (1024 * 1024)).toFixed(1)} MB</span>
                           )}
                           {uploadedVideoInfo && uploadedVideoInfo.duration > 0 && (
                             <span> {Math.round(uploadedVideoInfo.duration)}s</span>
                           )}
                           <span>•</span>
-                          <span style={{ color: '#10b981', fontWeight: 600 }}>* Whisper AI Auto-Transcribe</span>
+                          <span style={{ color: '#10b981', fontWeight: 600 }}>Whisper AI Auto-Transcribe</span>
                         </div>
                       </div>
                     </div>

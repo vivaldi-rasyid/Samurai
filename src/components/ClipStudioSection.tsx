@@ -2024,7 +2024,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           <div>
             <div className="studio-title-badge-row">
               <h2 className="studio-main-heading" style={{ fontSize: '1.4rem', fontFamily: 'var(--font-mono)', fontWeight: 800 }}>
-                <span style={{ color: '#8b5cf6' }}>&gt;_</span> {t.studio.heading}
+                {t.studio.heading}
               </h2>
             </div>
             <p className="studio-subtext">
@@ -2226,7 +2226,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 <div className="manual-camera-framing-box" style={{ marginTop: '0.75rem', padding: '0.65rem 0.75rem', borderRadius: '6px', background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.06)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                      // {t.studio.manualCameraCentering || "Manual Camera Centering (Horizontal Crop):"}
+                      {t.studio.manualCameraCentering || "Manual Camera Centering (Horizontal Crop):"}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                       <span className="badge" style={{ fontSize: '0.70rem', padding: '0.12rem 0.45rem', background: isManualCropX ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255,255,255,0.08)', color: isManualCropX ? '#38bdf8' : 'var(--text-muted)' }}>
@@ -2470,7 +2470,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 <div className="hook-clip-title-input-wrap" style={{ marginBottom: '0.75rem', width: '100%' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                     <label className="hook-input-label" style={{ margin: 0, fontWeight: 500, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                      // {t.studio.clipTitleEditLabel || "Hook Title (Active Clip):"}
+                      {t.studio.clipTitleEditLabel || "Hook Title (Active Clip):"}
                     </label>
                     {currentCustomTitle !== undefined && currentCustomTitle.trim() !== '' && currentCustomTitle !== (currentPreviewClip?.title_suggestion || currentPreviewClip?.title) && (
                       <button
@@ -2591,7 +2591,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   <div className="font-section-header">
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                       <span className="sub-toggle-label" style={{ margin: 0, fontWeight: 600, color: 'var(--text-secondary)' }}>
-                        // {t.studio.titleFontFamily || "Title Font Family"}
+                        {t.studio.titleFontFamily || "Title Font Family"}
                       </span>
                       <span className="badge" style={{ fontSize: '0.68rem', padding: '0.1rem 0.45rem', opacity: 0.85 }}>
                         {titleFont}
@@ -2780,7 +2780,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 <div className="studio-sub-toggle" style={{ marginTop: '0.85rem', flexDirection: 'column', alignItems: 'stretch' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
                     <span className="sub-toggle-label" style={{ margin: 0 }}>
-                      {t.studio.titleYLabel || "// Title Vertical Position:"}
+                      {t.studio.titleYLabel || "Title Vertical Position:"}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <span className="badge" style={{ fontSize: '0.74rem', padding: '0.15rem 0.45rem' }}>
@@ -2848,7 +2848,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 <div className="studio-sub-toggle" style={{ marginTop: '0.85rem', flexDirection: 'column', alignItems: 'stretch' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
                     <span className="sub-toggle-label" style={{ margin: 0 }}>
-                      {t.studio.titleXLabel || "// Headline Horizontal Position:"}
+                      {t.studio.titleXLabel || "Headline Horizontal Position:"}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <span className="badge" style={{ fontSize: '0.74rem', padding: '0.15rem 0.45rem' }}>
@@ -3066,7 +3066,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   <div className="font-section-header">
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                       <span className="sub-toggle-label" style={{ margin: 0, fontWeight: 600, color: 'var(--text-secondary)' }}>
-                        // {t.studio.fontFamily}
+                        {t.studio.fontFamily}
                       </span>
                       <span className="badge" style={{ fontSize: '0.68rem', padding: '0.1rem 0.45rem', opacity: 0.85 }}>
                         {captionFont}
@@ -3276,7 +3276,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   <div className="studio-sub-toggle" style={{ marginTop: '0.75rem', flexDirection: 'column', alignItems: 'stretch' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
                       <span className="sub-toggle-label" style={{ margin: 0 }}>
-                        {t.studio.subYBottomLabel || "// Subtitle Bottom Position:"}
+                        {t.studio.subYBottomLabel || "Subtitle Bottom Position:"}
                       </span>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <span className="badge" style={{ fontSize: '0.74rem', padding: '0.15rem 0.45rem' }}>
@@ -3409,7 +3409,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 <div className="studio-sub-toggle" style={{ marginTop: '0.85rem', flexDirection: 'column', alignItems: 'stretch' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem', flexWrap: 'wrap', gap: '0.35rem' }}>
                     <span className="sub-toggle-label" style={{ margin: 0 }}>
-                      {t.studio.subtitleSyncLabel || "// Subtitle Audio Sync Offset:"}
+                      {t.studio.subtitleSyncLabel || "Subtitle Audio Sync Offset:"}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                       <span className="badge" style={{ fontSize: '0.74rem', padding: '0.15rem 0.45rem', background: subtitleOffsetSeconds !== 0 ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255,255,255,0.08)', color: subtitleOffsetSeconds !== 0 ? '#38bdf8' : 'var(--text-muted)' }}>
@@ -3791,7 +3791,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <span className="group-title">{t.studio.rawAudioTitle}</span>
                 <span className={`status-pill ${originalAudioVolume > 100 ? 'pill-active' : ''}`} style={{ fontSize: '0.68rem', padding: '0.15rem 0.5rem' }}>
-                  {originalAudioVolume > 100 ? `* Boosted (${originalAudioVolume}%)` : `${originalAudioVolume}% Volume`}
+                  {originalAudioVolume > 100 ? `Boosted (${originalAudioVolume}%)` : `${originalAudioVolume}% Volume`}
                 </span>
               </div>
             </div>
@@ -4312,7 +4312,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           {/* Export Mode Switcher (Separate vs Merged Highlight Video) */}
           <div className="studio-card-group export-mode-group group-export-mode">
             <div className="group-header">
-              <span className="group-title">* {t.studio.renderModeTitle}</span>
+              <span className="group-title">{t.studio.renderModeTitle}</span>
               {renderMode === 'merged' && (
                 <span className="group-badge" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
                   {t.studio.compilationSegmentsSummary(selectedClips.length, totalSelectedDuration)}
@@ -4495,15 +4495,15 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                       {hardwareAccel === 'auto'
                         ? (hardwareInfo?.recommended ? `[${t.studio.hwDetectedPill}: ${(hardwareInfo.gpu_name || hardwareInfo.recommended).toUpperCase()}]` : `[${t.studio.hwDetectedPill}]`)
                         : hardwareAccel === 'client_gpu'
-                        ? (isLocalEnvironment() ? '[Client GPU Accel]' : '[Default: Client GPU]')
+                        ? (isLocalEnvironment() ? 'Client GPU Accel' : 'Default: Client GPU')
                         : hardwareAccel === 'browser_wasm'
-                        ? '[Client Engine]'
+                        ? 'Client Engine'
                         : hardwareAccel === 'nvenc'
-                        ? (hardwareInfo?.support?.nvenc ? (isLocalEnvironment() && hardwareInfo?.recommended === 'nvenc' ? '[Default: NVENC GPU]' : `[${t.studio.hwSupportedPill}]`) : `[${t.studio.hwUnavailablePill}]`)
+                        ? (hardwareInfo?.support?.nvenc ? (isLocalEnvironment() && hardwareInfo?.recommended === 'nvenc' ? 'Default: NVENC GPU' : `[${t.studio.hwSupportedPill}]`) : `[${t.studio.hwUnavailablePill}]`)
                         : hardwareAccel === 'amf'
-                        ? (hardwareInfo?.support?.amf ? (isLocalEnvironment() && hardwareInfo?.recommended === 'amf' ? '[Default: AMF GPU]' : `[${t.studio.hwSupportedPill}]`) : `[${t.studio.hwUnavailablePill}]`)
+                        ? (hardwareInfo?.support?.amf ? (isLocalEnvironment() && hardwareInfo?.recommended === 'amf' ? 'Default: AMF GPU' : `[${t.studio.hwSupportedPill}]`) : `[${t.studio.hwUnavailablePill}]`)
                         : hardwareAccel === 'qsv'
-                        ? (hardwareInfo?.support?.qsv ? (isLocalEnvironment() && hardwareInfo?.recommended === 'qsv' ? '[Default: QSV GPU]' : `[${t.studio.hwSupportedPill}]`) : `[${t.studio.hwUnavailablePill}]`)
+                        ? (hardwareInfo?.support?.qsv ? (isLocalEnvironment() && hardwareInfo?.recommended === 'qsv' ? 'Default: QSV GPU' : `[${t.studio.hwSupportedPill}]`) : `[${t.studio.hwUnavailablePill}]`)
                         : `[${t.studio.hwSupportedPill}]`}
                     </span>
                   </div>
@@ -5433,7 +5433,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', textAlign: 'left' }}>
-              <span style={{ fontSize: '1.15rem' }}>[!]</span>
+              <span style={{ fontSize: '1.15rem' }}>⚠</span>
               <span style={{ fontSize: '0.79rem', color: '#fbbf24', fontWeight: 500, lineHeight: 1.4 }}>
                 {t.cookieWarning.studioBannerWarning}
               </span>
@@ -5574,7 +5574,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
                       <span style={{ fontWeight: 800, fontSize: '0.78rem', color: '#fff', letterSpacing: '0.02em' }}>
-                        {t.studio?.sourcePrep?.stage1Title || ">_ Tahap 1: Ambil Bahan Master (1080p)"}
+                        {t.studio?.sourcePrep?.stage1Title || "Tahap 1: Ambil Bahan Master (1080p)"}
                       </span>
                       {sourcePrepProgress.status === 'downloading' && (
                         <span className="queue-generating-pill" style={{ borderColor: '#3b82f6', color: '#93c5fd' }}>
@@ -5787,7 +5787,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     cursor: 'pointer',
                   }}
                 >
-                  [PKG] ZIP
+                  ZIP
                 </a>
               )}
 

@@ -143,9 +143,9 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
               {overallProgress}%
             </span>
           ) : result?.clips ? (
-            <span className="workflow-tab-count">[{result.clips.length}]</span>
+            <span className="workflow-tab-count">{result.clips.length}</span>
           ) : historyCount > 0 ? (
-            <span className="workflow-tab-count">[{historyCount}]</span>
+            <span className="workflow-tab-count">{historyCount}</span>
           ) : null}
         </button>
 
@@ -178,7 +178,7 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
             </span>
           ) : markedClipsCount > 0 ? (
             <span className="workflow-tab-count">
-              [{markedClipsCount} READY]
+              {markedClipsCount} READY
             </span>
           ) : null}
         </button>
@@ -188,9 +188,9 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
       {result && (
         <div className="active-video-banner">
           <div className="active-video-info">
-            <span className="studio-tab-preview-title">&gt;_ ACTIVE VIDEO:</span>
+            <span className="studio-tab-preview-title">ACTIVE VIDEO:</span>
             <span className="studio-tab-preview-name">{result.title}</span>
-            <span className="studio-tab-preview-count">[{result.clips?.length || 0} klip tersedia]</span>
+            <span className="studio-tab-preview-count">{result.clips?.length || 0} klip tersedia</span>
           </div>
           <div className="active-video-actions">
             {/* If on Tab 01 (Source): Show 02 -> and 03 -> */}
@@ -211,9 +211,8 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
                     gap: '0.4rem',
                   }}
                 >
-                  <span>[ 02 LIHAT CLIPS</span>
+                  <span>02 LIHAT CLIPS</span>
                   <ArrowRight size={13} />
-                  <span>]</span>
                 </button>
                 <button
                   type="button"
@@ -230,9 +229,8 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
                     gap: '0.4rem',
                   }}
                 >
-                  <span>[ 03 AUTO CLIPPER {(!isLocalhost && !isDevUnlocked) ? '🔒' : ''}</span>
+                  <span>03 AUTO CLIPPER {(!isLocalhost && !isDevUnlocked) ? '🔒' : ''}</span>
                   <ArrowRight size={13} />
-                  <span>]</span>
                 </button>
               </>
             )}
@@ -255,9 +253,8 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
                     gap: '0.4rem',
                   }}
                 >
-                  <span>[</span>
                   <ArrowLeft size={13} />
-                  <span>01 SOURCE ]</span>
+                  <span>01 SOURCE</span>
                 </button>
                 <button
                   type="button"
@@ -275,9 +272,8 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
                     gap: '0.4rem',
                   }}
                 >
-                  <span>[ 03 AUTO CLIPPER {(!isLocalhost && !isDevUnlocked) ? '🔒' : ''}</span>
+                  <span>03 AUTO CLIPPER {(!isLocalhost && !isDevUnlocked) ? '🔒' : ''}</span>
                   <ArrowRight size={13} />
-                  <span>]</span>
                 </button>
               </>
             )}
@@ -300,9 +296,8 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
                     gap: '0.4rem',
                   }}
                 >
-                  <span>[</span>
                   <ArrowLeft size={13} />
-                  <span>01 SOURCE ]</span>
+                  <span>01 SOURCE</span>
                 </button>
                 <button
                   type="button"
@@ -319,9 +314,8 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
                     gap: '0.4rem',
                   }}
                 >
-                  <span>[</span>
                   <ArrowLeft size={13} />
-                  <span>02 LIHAT CLIPS ]</span>
+                  <span>02 LIHAT CLIPS</span>
                 </button>
               </>
             )}
@@ -333,7 +327,7 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
               title="Tutup & Nonaktifkan Active Video (Deselect)"
               aria-label="Close active video"
             >
-              [ ✕ ]
+              ✕
             </button>
           </div>
         </div>
