@@ -1,21 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '../locales';
 
 interface LandingScreenProps {
-  onStart: () => void;
+  onStart: (url?: string) => void;
 }
 
 /** First screen: artwork background, name, one sentence about what the app does, one action. */
 export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
   const { t, language, setLanguage } = useLanguage();
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') onStart();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onStart]);
+  const [link, setLink] = useState('');
 
   return (
     <main className="landing">
@@ -36,9 +30,27 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
       <section className="landing-copy">
         <h1>{t.landing.headline}</h1>
         <p>{t.landing.body}</p>
-        <button type="button" className="landing-cta" onClick={onStart} autoFocus>
-          {t.landing.cta}
-        </button>
+        <form
+          className="landing-form"
+          onSubmit={e => {
+            e.preventDefault();
+            onStart(link.trim() || undefined);
+          }}
+        >
+          <input
+            className="landing-input"
+            type="text"
+            inputMode="url"
+            value={link}
+            onChange={e => setLink(e.target.value)}
+            placeholder={t.landing.linkPlaceholder}
+            aria-label={t.landing.linkLabel}
+            autoFocus
+          />
+          <button type="submit" className="landing-cta">
+            {t.landing.cta}
+          </button>
+        </form>
       </section>
 
       <footer className="landing-credit">{t.landing.credit}</footer>

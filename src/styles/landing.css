@@ -38,3 +38,16 @@
   .landing-copy { align-self: end; padding-bottom: 1rem; }
   .landing-bg { object-position: 60% 30%; }
 }
+
+/* Link field + start button */
+.landing-form { margin-top: 2rem; display: flex; gap: 0.5rem; max-width: 34rem; }
+.landing-input {
+  flex: 1; min-width: 0; padding: 0.95rem 1rem; border-radius: var(--radius-md);
+  background: rgba(11, 11, 12, 0.72); border: 1px solid #45454b; color: #f4f4f5; font-size: 1rem;
+}
+.landing-input::placeholder { color: #a1a1aa; }
+.landing-input:focus { border-color: #d4d4d8; outline: none; }
+.landing-form .landing-cta { margin-top: 0; white-space: nowrap; }
+@media (max-width: 560px) {
+  .landing-form { flex-direction: column; }
+}

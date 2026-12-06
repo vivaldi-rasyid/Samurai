@@ -12,7 +12,10 @@ export default function Root() {
   const [started, setStarted] = useState(() => sessionStorage.getItem(STARTED_KEY) === '1');
   const [onLanding, setOnLanding] = useState(() => sessionStorage.getItem(STARTED_KEY) !== '1');
 
-  const start = () => {
+  const [pendingUrl, setPendingUrl] = useState<{ url: string; nonce: number } | null>(null);
+
+  const start = (url?: string) => {
+    if (url) setPendingUrl({ url, nonce: Date.now() });
     sessionStorage.setItem(STARTED_KEY, '1');
     setStarted(true);
     setOnLanding(false);
@@ -23,7 +26,7 @@ export default function Root() {
       {onLanding && <LandingScreen onStart={start} />}
       {started && (
         <div hidden={onLanding}>
-          <App onHome={() => setOnLanding(true)} />
+          <App onHome={() => setOnLanding(true)} initialUrl={pendingUrl} />
         </div>
       )}
     </>

@@ -1,8 +1,10 @@
 export const en = {
   landing: {
-    headline: "Turn long videos into short clips.",
-    body: "Paste a YouTube link or upload a file. Samurai picks the moments people watch most and exports them as vertical clips.",
-    cta: "Start clipping",
+    headline: "Cut long videos into short clips.",
+    body: "Paste a YouTube link or upload a file. Samurai picks the moments people watch most and cuts them into clips.",
+    cta: "Start cutting clips",
+    linkPlaceholder: "Paste a YouTube link",
+    linkLabel: "YouTube link",
     credit: "Samurai is based on Cheat Clip PRO by Johansa Juansaputra.",
   },
   header: {

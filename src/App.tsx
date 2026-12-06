@@ -52,7 +52,7 @@ declare global {
   }
 }
 
-export default function App({ onHome }: { onHome?: () => void } = {}) {
+export default function App({ onHome, initialUrl }: { onHome?: () => void; initialUrl?: { url: string; nonce: number } | null } = {}) {
   const { t } = useLanguage();
 
   // Workflow tab navigation
@@ -60,6 +60,24 @@ export default function App({ onHome }: { onHome?: () => void } = {}) {
 
   // Source form & configuration state
   const form = useSourceForm();
+
+  // Link pasted on the landing screen: fill the matching source field and open Source
+  useEffect(() => {
+    if (!initialUrl) return;
+    const u = initialUrl.url;
+    if (/twitch\.tv/i.test(u)) {
+      form.setSourceMode('twitch');
+      form.setTwitchUrl(u);
+    } else if (/drive\.google\.com/i.test(u)) {
+      form.setSourceMode('gdrive');
+      form.setGdriveUrl(u);
+    } else {
+      form.setSourceMode('youtube');
+      form.setUrl(u);
+    }
+    setWorkflowTab('source');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialUrl?.nonce]);
 
   // Results & active clips state
   const [result, setResult] = useState<AnalyzeResponse | null>(null);

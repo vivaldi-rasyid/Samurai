@@ -2,9 +2,11 @@ import type { Translations } from './en';
 
 export const id: Translations = {
   landing: {
-    headline: "Ubah video panjang jadi klip pendek.",
-    body: "Tempel link YouTube atau unggah file. Samurai memilih bagian yang paling banyak ditonton lalu mengekspornya sebagai klip vertikal.",
-    cta: "Mulai membuat klip",
+    headline: "Potong video panjang jadi klip pendek.",
+    body: "Tempel link YouTube atau unggah file. Samurai memilih bagian yang paling banyak ditonton lalu memotongnya jadi klip.",
+    cta: "Mulai potong klip",
+    linkPlaceholder: "Tempel link YouTube",
+    linkLabel: "Link YouTube",
     credit: "Samurai berbasis Cheat Clip PRO oleh Johansa Juansaputra.",
   },
   header: {
