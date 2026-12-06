@@ -27,6 +27,7 @@ export interface ClipStudioTabProps {
   allowAppUpdates: boolean;
   onOpenCookiesModal: () => void;
   onBackToClips: () => void;
+  geminiApiKey?: string;
 }
 
 export const ClipStudioTab: React.FC<ClipStudioTabProps> = ({
@@ -48,6 +49,7 @@ export const ClipStudioTab: React.FC<ClipStudioTabProps> = ({
   onCancelRender,
   isCancellingRender,
   allowAppUpdates,
+  geminiApiKey,
   onOpenCookiesModal,
   onBackToClips,
 }) => {
@@ -181,6 +183,7 @@ export const ClipStudioTab: React.FC<ClipStudioTabProps> = ({
             onCancelRender={onCancelRender}
             isCancellingRender={isCancellingRender}
             allowAppUpdates={allowAppUpdates}
+            geminiApiKey={geminiApiKey}
             onOpenCookiesModal={onOpenCookiesModal}
             onBackToClips={onBackToClips}
           />

@@ -473,7 +473,7 @@ async def render_single_batch_clip(
         clip_status["total_steps"] = 4
         clip_status["step_name"] = "Selesai"
         clip_status["step_progress"] = 100
-        clip_status["step_detail"] = "Klip berhasil dirender & disimpan!"
+        clip_status["step_detail"] = "Klip berhasil dirender & disimpan!" + ((" " + clip_status["warning"]) if clip_status.get("warning") else "")
         clip_status["download_url"] = f"/api/download-rendered/{out_filename}"
         clip_status["output_path"] = out_path
 
@@ -874,7 +874,7 @@ async def render_merged_batch_clips(
         clip_status["total_steps"] = 4
         clip_status["step_name"] = "Selesai"
         clip_status["step_progress"] = 100
-        clip_status["step_detail"] = "Klip berhasil dirender & disimpan!"
+        clip_status["step_detail"] = "Klip berhasil dirender & disimpan!" + ((" " + clip_status["warning"]) if clip_status.get("warning") else "")
         clip_status["download_url"] = f"/api/download-rendered/{out_filename}"
         clip_status["output_path"] = out_path
 

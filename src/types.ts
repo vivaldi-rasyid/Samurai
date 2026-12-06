@@ -150,6 +150,13 @@ export interface RenderSettings {
   bgmFileName?: string;
   bgmVolume?: number; // 0 to 100%
   bgmStartOffset?: number; // seconds from start of audio track
+  // Title voice-over (Gemini text-to-speech)
+  ttsEnabled?: boolean;
+  ttsVoice?: string;
+  ttsModel?: string;
+  ttsVolume?: number; // 0 to 200%
+  ttsDuck?: boolean;
+  ttsDuckLevel?: number; // 0 to 100% (original audio level while the voice plays)
   // Outro template (appended at the end of every rendered clip)
   outroEnabled?: boolean;
   outroFilePath?: string;

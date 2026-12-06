@@ -107,6 +107,7 @@ interface ClipStudioSectionProps {
   onOpenCookiesModal?: () => void;
   onBackToClips?: () => void;
   transcript?: TranscriptLine[];
+  geminiApiKey?: string;
 }
 
 function getFriendlyErrorMessage(rawMsg: string): string {
@@ -395,6 +396,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
   onOpenCookiesModal,
   onBackToClips,
   transcript = [],
+  geminiApiKey = '',
 }) => {
   const { t } = useLanguage();
   const isYouTube = !videoId?.startsWith('upload_') && !videoId?.startsWith('gdrive_') && !videoId?.startsWith('twitch_') && !videoUrl?.includes('/api/video') && !videoUrl?.includes('twitch.tv');
@@ -496,6 +498,24 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
   const [outroHasAudio, setOutroHasAudio] = useState<boolean>(true);
   const [outroShowWatermark, setOutroShowWatermark] = useState<boolean>(() => { try { return JSON.parse(localStorage.getItem('cheat_clip_outro') || '{}').showWatermark === true; } catch { return false; } });
   const [isUploadingOutro, setIsUploadingOutro] = useState<boolean>(false);
+
+  // Title voice-over (Gemini text-to-speech), remembered between sessions, off by default
+  const readTtsPref = <T,>(key: string, fallback: T): T => {
+    try { const v = JSON.parse(localStorage.getItem('cheat_clip_tts') || '{}')[key]; return v === undefined ? fallback : v; } catch { return fallback; }
+  };
+  const [ttsEnabled, setTtsEnabled] = useState<boolean>(() => readTtsPref('enabled', false));
+  const [ttsVoice, setTtsVoice] = useState<string>(() => readTtsPref('voice', 'Kore'));
+  const [ttsModel, setTtsModel] = useState<string>(() => readTtsPref('model', 'gemini-3.8-flash-tts'));
+  const [ttsVolume, setTtsVolume] = useState<number>(() => readTtsPref('volume', 100));
+  const [ttsDuck, setTtsDuck] = useState<boolean>(() => readTtsPref('duck', true));
+  const [ttsDuckLevel, setTtsDuckLevel] = useState<number>(() => readTtsPref('duckLevel', 30));
+  const [ttsOverrides, setTtsOverrides] = useState<Record<string, string>>({});
+  const [ttsOptions, setTtsOptions] = useState<{ voices: string[]; models: string[] }>({ voices: ['Kore'], models: ['gemini-3.8-flash-tts'] });
+  const [ttsBusy, setTtsBusy] = useState<boolean>(false);
+  const [ttsPreviewBusy, setTtsPreviewBusy] = useState<boolean>(false);
+  const [ttsMessage, setTtsMessage] = useState<string>('');
+  const ttsAudioRef = useRef<HTMLAudioElement | null>(null);
+
   const [isOutroDragging, setIsOutroDragging] = useState<boolean>(false);
 
   // Background Music (BGM) state
@@ -1365,6 +1385,80 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     }
   };
 
+  // Title voice-over handlers
+  useEffect(() => {
+    try {
+      localStorage.setItem('cheat_clip_tts', JSON.stringify({
+        enabled: ttsEnabled, voice: ttsVoice, model: ttsModel, volume: ttsVolume, duck: ttsDuck, duckLevel: ttsDuckLevel,
+      }));
+    } catch { /* storage unavailable */ }
+  }, [ttsEnabled, ttsVoice, ttsModel, ttsVolume, ttsDuck, ttsDuckLevel]);
+
+  useEffect(() => {
+    if (!ttsEnabled || !geminiApiKey) return;
+    fetch('/api/tts/options', { headers: { 'X-Gemini-API-Key': geminiApiKey } })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d) return;
+        setTtsOptions({ voices: d.voices || [], models: d.models || [] });
+        if (d.models?.length && !d.models.includes(ttsModel)) setTtsModel(d.models[0]);
+      })
+      .catch(() => { /* backend offline, keep defaults */ });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ttsEnabled, geminiApiKey]);
+
+  const ttsErrorText = (code: string): string => {
+    const m: Record<string, string> = {
+      no_key: t.studio.ttsErrNoKey, invalid_key: t.studio.ttsErrInvalidKey, quota: t.studio.ttsErrQuota,
+      model_unavailable: t.studio.ttsErrModel, network: t.studio.ttsErrNetwork, server: t.studio.ttsErrServer,
+      too_long: t.studio.ttsErrTooLong, empty: t.studio.ttsErrEmpty,
+    };
+    return m[code] || t.studio.ttsErrUnknown;
+  };
+
+  const ttsTextForClip = (c: ViralClip): string => {
+    const key = `${c.start_time}_${c.end_time}`;
+    const override = ttsOverrides[key];
+    if (override !== undefined) return override.trim();
+    const custom = customClipTitles[key];
+    return ((custom !== undefined && custom.trim()) ? custom.trim() : (c.title_suggestion || c.title) || '').trim();
+  };
+
+  const requestSpeech = async (text: string): Promise<{ file_path: string; cached: boolean; chars: number }> => {
+    let res: Response;
+    try {
+      res = await fetch('/api/tts/speech', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Gemini-API-Key': geminiApiKey },
+        body: JSON.stringify({ text, voice: ttsVoice, model: ttsModel }),
+      });
+    } catch {
+      throw new Error(ttsErrorText('network'));
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(ttsErrorText(data?.detail?.code || 'unknown'));
+    return data;
+  };
+
+  const handleTtsPreview = async () => {
+    if (!currentPreviewClip || ttsPreviewBusy) return;
+    setTtsMessage('');
+    setTtsPreviewBusy(true);
+    try {
+      const data = await requestSpeech(ttsTextForClip(currentPreviewClip));
+      if (data.cached) setTtsMessage(t.studio.ttsFromCache);
+      ttsAudioRef.current?.pause();
+      const audio = new Audio(`/api/tts/audio?file_path=${encodeURIComponent(data.file_path)}`);
+      audio.volume = Math.max(0, Math.min(1, ttsVolume / 100));
+      ttsAudioRef.current = audio;
+      await audio.play();
+    } catch (err: any) {
+      setTtsMessage(err?.message || t.studio.ttsErrUnknown);
+    } finally {
+      setTtsPreviewBusy(false);
+    }
+  };
+
   // Outro handlers
   useEffect(() => {
     try {
@@ -2032,7 +2126,26 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     }
   };
 
-  const handleLaunch = () => {
+  const handleLaunch = async () => {
+    // Title voice: make (or reuse from cache) one audio file per selected clip before rendering.
+    // A failure never blocks the render; the user can continue without the voice.
+    const ttsPaths: Record<string, string> = {};
+    if (ttsEnabled && geminiApiKey) {
+      if (ttsBusy) return;
+      setTtsBusy(true);
+      const failures: string[] = [];
+      for (const c of (renderMode === 'merged' ? selectedClips.slice(0, 1) : selectedClips)) {
+        try {
+          const data = await requestSpeech(ttsTextForClip(c));
+          ttsPaths[`${c.start_time}_${c.end_time}`] = data.file_path;
+        } catch (err: any) {
+          failures.push(err?.message || t.studio.ttsErrUnknown);
+        }
+      }
+      setTtsBusy(false);
+      if (failures.length && !window.confirm(t.studio.ttsFailConfirm(failures.length, failures[0]))) return;
+    }
+
     const enrichedSelectedClips = selectedClips.map(c => {
       const key = `${c.start_time}_${c.end_time}`;
       const custom = customClipTitles[key];
@@ -2044,6 +2157,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
         title_suggestion: effectiveTitle,
         custom_title: effectiveTitle,
         formatted_title: formatted,
+        tts_audio_path: ttsPaths[key],
       };
     });
 
@@ -2085,6 +2199,13 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
       bgmFileName,
       bgmVolume,
       bgmStartOffset,
+      // Title voice-over
+      ttsEnabled: ttsEnabled && Object.keys(ttsPaths).length > 0,
+      ttsVoice,
+      ttsModel,
+      ttsVolume,
+      ttsDuck,
+      ttsDuckLevel,
       // Outro template
       outroEnabled: outroEnabled && !!outroFilePath,
       outroFilePath,
@@ -3890,6 +4011,119 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 7. Original Clip Voice Audio Boost */}
+          {/* Title voice-over (Gemini text-to-speech) */}
+          <div id="studio-sec-tts" className="studio-card-group group-tts">
+            <div className="group-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <span className="group-title">{t.studio.ttsTitle}</span>
+                <label style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={ttsEnabled && !!geminiApiKey}
+                    disabled={!geminiApiKey}
+                    onChange={e => setTtsEnabled(e.target.checked)}
+                    style={{ accentColor: 'var(--primary)', width: '16px', height: '16px', cursor: 'pointer' }}
+                  />
+                </label>
+              </div>
+              <span className="group-badge" style={{ color: ttsEnabled && geminiApiKey ? '#10b981' : 'var(--text-muted)' }}>
+                {ttsEnabled && geminiApiKey ? t.studio.ttsActiveBadge : t.studio.ttsOptionalBadge}
+              </span>
+            </div>
+
+            <div className="bgm-control-card">
+              {!geminiApiKey && (
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{t.studio.ttsNeedsKey}</div>
+              )}
+
+              {geminiApiKey && ttsEnabled && (
+                <>
+                  <div className="slider-label-row" style={{ marginBottom: '0.35rem' }}>
+                    <span className="slider-label">{t.studio.ttsTextLabel}</span>
+                  </div>
+                  <textarea
+                    className="studio-text-input"
+                    rows={2}
+                    maxLength={400}
+                    value={currentPreviewClip ? ttsTextForClip(currentPreviewClip) : ''}
+                    onChange={e => { if (currentClipKey) setTtsOverrides(prev => ({ ...prev, [currentClipKey]: e.target.value })); }}
+                    style={{ width: '100%', resize: 'vertical', fontFamily: 'inherit' }}
+                  />
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)', margin: '0.3rem 0 0.8rem' }}>
+                    <span>{t.studio.ttsTextHint}</span>
+                    <span>{t.studio.ttsChars(currentPreviewClip ? ttsTextForClip(currentPreviewClip).length : 0)}</span>
+                  </div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.8rem' }}>
+                    {t.studio.ttsTotal(
+                      (renderMode === 'merged' ? selectedClips.slice(0, 1) : selectedClips).reduce((n, c) => n + ttsTextForClip(c).length, 0),
+                      renderMode === 'merged' ? Math.min(1, selectedClips.length) : selectedClips.length
+                    )}
+                    {renderMode === 'merged' ? ` · ${t.studio.ttsMergedNote}` : ''}
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.7rem', marginBottom: '0.8rem' }}>
+                    <label style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                      {t.studio.ttsModelLabel}
+                      <select className="studio-select" value={ttsModel} onChange={e => setTtsModel(e.target.value)} style={{ width: '100%', marginTop: '0.25rem' }}>
+                        {ttsOptions.models.map(m => <option key={m} value={m}>{m}</option>)}
+                      </select>
+                    </label>
+                    <label style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                      {t.studio.ttsVoiceLabel}
+                      <select className="studio-select" value={ttsVoice} onChange={e => setTtsVoice(e.target.value)} style={{ width: '100%', marginTop: '0.25rem' }}>
+                        {ttsOptions.voices.map(v => <option key={v} value={v}>{v}</option>)}
+                      </select>
+                    </label>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '0.9rem', flexWrap: 'wrap' }}>
+                    <button type="button" className="export-mode-btn active" onClick={handleTtsPreview} disabled={ttsPreviewBusy || !currentPreviewClip} style={{ padding: '0.4rem 0.8rem', width: 'auto' }}>
+                      {ttsPreviewBusy ? t.studio.ttsPreviewBusy : `▶ ${t.studio.ttsPreview}`}
+                    </button>
+                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{ttsMessage || t.studio.ttsKeyNote}</span>
+                  </div>
+
+                  <div className="slider-control-item">
+                    <div className="slider-label-row">
+                      <span className="slider-label">{t.studio.ttsVolumeLabel}</span>
+                      <div className="slider-input-badge-wrap">
+                        <input type="number" className="slider-number-input" min={0} max={200} value={ttsVolume}
+                          onChange={e => setTtsVolume(Math.max(0, Math.min(200, Number(e.target.value) || 0)))} />
+                        <span className="slider-input-unit">%</span>
+                      </div>
+                    </div>
+                    <input type="range" className="studio-slider" min="0" max="200" step="1" value={ttsVolume}
+                      onChange={e => setTtsVolume(Number(e.target.value))}
+                      style={{ '--slider-progress': `${Math.max(0, Math.min(100, ttsVolume / 2))}%` } as React.CSSProperties} />
+                  </div>
+
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0.9rem 0 0.4rem', cursor: 'pointer', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                    <input type="checkbox" checked={ttsDuck} onChange={e => setTtsDuck(e.target.checked)} style={{ accentColor: 'var(--primary)', width: '15px', height: '15px' }} />
+                    {t.studio.ttsDuckLabel}
+                  </label>
+                  {ttsDuck && (
+                    <div className="slider-control-item">
+                      <div className="slider-label-row">
+                        <span className="slider-label">{t.studio.ttsDuckLevelLabel}</span>
+                        <div className="slider-input-badge-wrap">
+                          <input type="number" className="slider-number-input" min={0} max={100} value={ttsDuckLevel}
+                            onChange={e => setTtsDuckLevel(Math.max(0, Math.min(100, Number(e.target.value) || 0)))} />
+                          <span className="slider-input-unit">%</span>
+                        </div>
+                      </div>
+                      <input type="range" className="studio-slider" min="0" max="100" step="1" value={ttsDuckLevel}
+                        onChange={e => setTtsDuckLevel(Number(e.target.value))}
+                        style={{ '--slider-progress': `${ttsDuckLevel}%` } as React.CSSProperties} />
+                    </div>
+                  )}
+                </>
+              )}
+              <div style={{ marginTop: '0.8rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                {ttsBusy ? t.studio.ttsPreparing : t.studio.ttsRightsNote}
+              </div>
+            </div>
+          </div>
+
           <div id="studio-sec-audio-boost" className="studio-card-group group-audio-boost">
             <div className="group-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>

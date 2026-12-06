@@ -4,7 +4,7 @@ import { hasStoredCookies, getStoredCookies } from '../utils/cookieUtils';
 import { buildCaptionChunksForClip } from '../services/captionUtils';
 import { renderClipWebCodecs, isWebCodecsGpuSupported } from '../services/webcodecsRenderer';
 import { renderClipClientSide, triggerBrowserDownload } from '../services/clientRenderer';
-import { appendOutroViaBackend } from '../services/outroClient';
+import { appendOutroViaBackend, mixVoiceViaBackend } from '../services/outroClient';
 import type { RenderSettings, BatchRenderProgress, SourcePrepProgress, AnalyzeResponse } from '../types';
 
 export interface UseBatchRenderProps {
@@ -683,6 +683,14 @@ export function useBatchRender({
             };
           });
 
+          if (settings.ttsEnabled && (clip as any).tts_audio_path) {
+            try {
+              blob = await mixVoiceViaBackend(blob, settings, (clip as any).tts_audio_path);
+            } catch (voiceErr) {
+              // The title voice never blocks a render: keep the clip as it is.
+              console.warn('[Title voice] skipped:', voiceErr);
+            }
+          }
           if (settings.outroEnabled && settings.outroFilePath) {
             blob = await appendOutroViaBackend(blob, settings);
           }
@@ -817,6 +825,11 @@ export function useBatchRender({
             watermark_opacity: settings.watermarkOpacity !== undefined ? settings.watermarkOpacity : 80.0,
             watermark_x: settings.watermarkX !== undefined ? settings.watermarkX : 90.0,
             watermark_y: settings.watermarkY !== undefined ? settings.watermarkY : 8.0,
+            // Title voice-over (audio is prepared per clip as tts_audio_path)
+            tts_enabled: Boolean(settings.ttsEnabled),
+            tts_volume: settings.ttsVolume !== undefined ? settings.ttsVolume : 100.0,
+            tts_duck: settings.ttsDuck !== false,
+            tts_duck_level: settings.ttsDuckLevel !== undefined ? settings.ttsDuckLevel : 30.0,
             // Outro template
             outro_enabled: Boolean(settings.outroEnabled && settings.outroFilePath),
             outro_file_path: settings.outroFilePath || null,

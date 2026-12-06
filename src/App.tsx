@@ -566,6 +566,7 @@ export default function App({ onHome, initialUrl }: { onHome?: () => void; initi
           onCancelRender={handleCancelRender}
           isCancellingRender={isCancellingRender}
           allowAppUpdates={allowAppUpdates}
+          geminiApiKey={form.apiProvider === 'gemini' ? form.apiKey : ''}
           onOpenCookiesModal={() => setIsCookiesModalOpen(true)}
           onBackToClips={() => setWorkflowTab('clips')}
         />
