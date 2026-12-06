@@ -19,7 +19,7 @@ def probe_media(path: str) -> Dict[str, Any]:
     cmd = [
         "ffprobe", "-v", "error",
         "-show_entries",
-        "format=duration:stream=codec_type,width,height,r_frame_rate,sample_rate",
+        "format=duration:stream=codec_type,width,height,r_frame_rate,sample_rate,channels",
         "-of", "json", str(path),
     ]
     res = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
@@ -50,6 +50,7 @@ def probe_media(path: str) -> Dict[str, Any]:
         "duration": float((data.get("format") or {}).get("duration") or 0.0),
         "has_audio": a is not None,
         "sample_rate": int(a.get("sample_rate") or 48000) if a else 48000,
+        "channels": int(a.get("channels") or 2) if a else 2,
     }
 
 
@@ -108,6 +109,7 @@ def append_outro(
     h -= h % 2
     fps = round(m["fps"], 3)
     sr = m["sample_rate"] if m["has_audio"] else 48000
+    layout = "mono" if (m["has_audio"] and m["channels"] == 1) else "stereo"
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(main_path), "-i", str(outro_path)]
     chains = []
@@ -115,10 +117,10 @@ def append_outro(
     # Main part: normalize only so both inputs share the same parameters; no visual change.
     chains.append(f"[0:v]fps={fps},setsar=1,format=yuv420p[v0]")
     if m["has_audio"]:
-        chains.append(f"[0:a]aresample={sr},aformat=sample_fmts=fltp:channel_layouts=stereo[a0]")
+        chains.append(f"[0:a]aresample={sr},aformat=sample_fmts=fltp:channel_layouts={layout}[a0]")
     else:
         chains.append(
-            f"anullsrc=r={sr}:cl=stereo,atrim=duration={m['duration']:.3f},asetpts=PTS-STARTPTS[a0]"
+            f"anullsrc=r={sr}:cl={layout},atrim=duration={m['duration']:.3f},asetpts=PTS-STARTPTS[a0]"
         )
 
     # Outro: fit inside the canvas with black bars (keeps its full picture), same fps.
@@ -141,13 +143,13 @@ def append_outro(
 
     if o["has_audio"]:
         chains.append(
-            f"[1:a]aresample={sr},aformat=sample_fmts=fltp:channel_layouts=stereo,"
+            f"[1:a]aresample={sr},aformat=sample_fmts=fltp:channel_layouts={layout},"
             f"apad=whole_dur={o['duration']:.3f},atrim=duration={o['duration']:.3f}[a1]"
         )
     else:
         # Silent audio so the concat has a matching audio stream.
         chains.append(
-            f"anullsrc=r={sr}:cl=stereo,atrim=duration={o['duration']:.3f},asetpts=PTS-STARTPTS[a1]"
+            f"anullsrc=r={sr}:cl={layout},atrim=duration={o['duration']:.3f},asetpts=PTS-STARTPTS[a1]"
         )
 
     chains.append("[v0][a0][v1][a1]concat=n=2:v=1:a=1[vout][aout]")

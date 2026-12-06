@@ -20,8 +20,30 @@ from backend.config import (
     transcribe_clip_words,
 )
 from backend.video.outro import append_outro_in_place
+from backend.video.voiceover import mix_voiceover_in_place
+from backend.services.tts_service import is_safe_cache_path
 from backend.schemas.render import RenderBatchRequest, RenderSettingsModel
 from backend.utils.text import is_twitch_url, extract_twitch_info, get_twitch_canonical_url, canonical_video_url
+
+
+def apply_voiceover_if_enabled(out_path: str, settings: RenderSettingsModel, voice_path: Optional[str]) -> Optional[str]:
+    """Mix the title voice into the start of a finished render. A failure here never fails the
+    render: the clip stays as it is and a short note is returned for the progress card."""
+    if not getattr(settings, "tts_enabled", False) or not voice_path:
+        return None
+    if not is_safe_cache_path(voice_path):
+        return "Suara judul dilewati: file suara tidak ditemukan."
+    try:
+        mix_voiceover_in_place(
+            out_path, voice_path,
+            volume=float((settings.tts_volume if settings.tts_volume is not None else 100.0) / 100.0),
+            duck=bool(settings.tts_duck),
+            duck_level=float((settings.tts_duck_level if settings.tts_duck_level is not None else 30.0) / 100.0),
+        )
+        return None
+    except Exception as e:
+        logger.warning(f"Title voice-over skipped: {type(e).__name__}")
+        return "Suara judul dilewati karena gagal dicampur. Klip tetap dirender tanpa suara."
 
 
 def apply_outro_if_enabled(out_path: str, settings: RenderSettingsModel) -> None:
@@ -435,6 +457,12 @@ async def render_single_batch_clip(
         if not os.path.exists(out_path) or not is_valid_mp4(out_path):
             raise RuntimeError("Rendered MP4 file is incomplete or missing. Please retry rendering.")
 
+        if getattr(settings, "tts_enabled", False) and clip.get("tts_audio_path"):
+            clip_status["step_detail"] = "Mencampur suara judul..."
+            voice_note = await asyncio.to_thread(apply_voiceover_if_enabled, out_path, settings, clip.get("tts_audio_path"))
+            if voice_note:
+                clip_status["warning"] = voice_note
+
         if getattr(settings, "outro_enabled", False):
             clip_status["step_detail"] = "Menempelkan outro di akhir klip..."
             await asyncio.to_thread(apply_outro_if_enabled, out_path, settings)
@@ -829,6 +857,12 @@ async def render_merged_batch_clips(
 
         if not os.path.exists(out_path) or not is_valid_mp4(out_path):
             raise RuntimeError("Merged MP4 file is incomplete or missing. Please retry rendering.")
+
+        if getattr(settings, "tts_enabled", False) and clips and clips[0].get("tts_audio_path"):
+            clip_status["step_detail"] = "Mencampur suara judul..."
+            voice_note = await asyncio.to_thread(apply_voiceover_if_enabled, out_path, settings, clips[0].get("tts_audio_path"))
+            if voice_note:
+                clip_status["warning"] = voice_note
 
         if getattr(settings, "outro_enabled", False):
             clip_status["step_detail"] = "Menempelkan outro di akhir video..."

@@ -51,6 +51,11 @@ class RenderSettingsModel(BaseModel):
     watermark_opacity: Optional[float] = 80.0
     watermark_x: Optional[float] = 90.0
     watermark_y: Optional[float] = 8.0
+    # Title voice-over (the audio itself is generated beforehand and passed per clip as tts_audio_path)
+    tts_enabled: Optional[bool] = False
+    tts_volume: Optional[float] = 100.0
+    tts_duck: Optional[bool] = True
+    tts_duck_level: Optional[float] = 30.0
     # Outro template video (appended at the very end, hard cut)
     outro_enabled: Optional[bool] = False
     outro_file_path: Optional[str] = None
