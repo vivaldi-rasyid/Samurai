@@ -160,7 +160,7 @@ export const CookiesModal: React.FC<CookiesModalProps> = ({
         <div className={styles.header}>
           <div className={styles.headerLeft}>
             <div className={styles.iconBadge} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <ShieldCheck size={20} color="var(--primary)" />
+              <ShieldCheck size={20} color="var(--text-secondary)" />
             </div>
             <div>
               <div className={styles.titleRow}>
@@ -238,7 +238,7 @@ export const CookiesModal: React.FC<CookiesModalProps> = ({
           {/* Separate Storage Security Notice */}
           <div className={styles.storageNotice}>
             <span className={styles.noticeIcon} style={{ display: 'flex', alignItems: 'center' }}>
-              <Shield size={16} color="var(--primary)" />
+              <Shield size={16} color="var(--text-secondary)" />
             </span>
             <span>{t.cookies.clearCookiesNotice}</span>
           </div>
@@ -324,7 +324,7 @@ export const CookiesModal: React.FC<CookiesModalProps> = ({
           <div className={styles.confirmOverlay}>
             <div className={styles.confirmCard}>
               <div className={styles.confirmIconWrap} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Trash2 size={24} color="#ff1e27" />
+                <Trash2 size={24} color="#f87171" />
               </div>
               <h3 className={styles.confirmTitle}>{t.cookies.clearCookiesConfirmTitle}</h3>
               <p className={styles.confirmDesc}>

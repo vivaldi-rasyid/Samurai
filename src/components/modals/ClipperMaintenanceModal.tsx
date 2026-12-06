@@ -21,8 +21,8 @@ export const ClipperMaintenanceModal: React.FC<ClipperMaintenanceModalProps> = (
         style={{
           maxWidth: '520px',
           background: '#0a0910',
-          border: '1.5px solid #d8402f',
-          boxShadow: '0 0 35px rgba(216, 64, 47, 0.35)',
+          border: '1.5px solid #5a5a62',
+          boxShadow: 'none',
           textAlign: 'left',
         }}
       >
@@ -31,7 +31,7 @@ export const ClipperMaintenanceModal: React.FC<ClipperMaintenanceModalProps> = (
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid #43373a',
+            borderBottom: '1px solid #34343a',
             paddingBottom: '0.75rem',
             marginBottom: '1rem',
           }}
@@ -73,8 +73,8 @@ export const ClipperMaintenanceModal: React.FC<ClipperMaintenanceModalProps> = (
         <div
           style={{
             padding: '0.75rem 0.9rem',
-            background: 'rgba(216, 64, 47, 0.08)',
-            border: '1px solid rgba(216, 64, 47, 0.25)',
+            background: 'rgba(255, 255, 255, 0.06)',
+            border: '1px solid rgba(255, 255, 255, 0.18)',
             marginBottom: '1.25rem',
             fontSize: '0.82rem',
             color: '#f1f5f9',

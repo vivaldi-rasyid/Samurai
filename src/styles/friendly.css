@@ -44,16 +44,16 @@ img, video, canvas { border-radius: var(--radius-md); }
 .header-nav-btn.support-btn:hover, .glowing-btn:hover:not(:disabled) {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
 }
-.workflow-tab-btn.active { box-shadow: 0 0 0 3px rgba(216, 64, 47, 0.18) !important; }
-.glowing-btn:not(:disabled) { box-shadow: 0 6px 20px rgba(216, 64, 47, 0.35) !important; }
+.workflow-tab-btn.active { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06) !important; }
+.glowing-btn:not(:disabled) { box-shadow: 0 6px 20px rgba(255, 255, 255, 0.18) !important; }
 .glowing-btn { color: #fff !important; }
 .glowing-btn:disabled { opacity: 0.55; box-shadow: none !important; }
 
 /* Focus rings that are easy to see */
-:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+:focus-visible { outline: 2px solid #5a5a62; outline-offset: 2px; }
 input:focus, select:focus, textarea:focus, .form-input:focus {
-  border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px rgba(216, 64, 47, 0.2) !important;
+  border-color: #5a5a62 !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06) !important;
   outline: none;
 }
 
@@ -80,7 +80,7 @@ input:focus, select:focus, textarea:focus, .form-input:focus {
   flex: 0 1 auto; padding: 0.6rem 1.1rem; border-radius: var(--radius-md); background: var(--bg-surface);
   border: 1px solid var(--border-color); font-size: 0.85rem; letter-spacing: 0;
 }
-.workflow-tab-btn.active { background: rgba(216, 64, 47, 0.14); border: 1px solid var(--primary); color: var(--text-primary); }
+.workflow-tab-btn.active { background: rgba(255, 255, 255, 0.06); border: 1px solid #5a5a62; color: var(--text-primary); }
 .workflow-step-num { border-radius: var(--radius-sm); min-width: 24px; height: 24px; }
 .workflow-tab-btn.active .workflow-step-num { background: var(--primary); color: #fff; box-shadow: none; }
 .workflow-tab-btn.active .workflow-step-icon { filter: none; }
@@ -88,7 +88,7 @@ input:focus, select:focus, textarea:focus, .form-input:focus {
 .workflow-process-connector .connector-line { width: 24px; }
 
 /* Scrollbar: soft */
-::-webkit-scrollbar-thumb { border: 2px solid var(--bg-main); border-radius: 999px; background: #43373a; }
+::-webkit-scrollbar-thumb { border: 2px solid var(--bg-main); border-radius: 999px; background: #34343a; }
 ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 ::-webkit-scrollbar-track { border-left: 0; }
 
@@ -204,11 +204,11 @@ input[type="range"] { margin: 10px 0; }
 }
 .studio-section-nav-item:hover { background: var(--bg-surface-elevated); color: var(--text-primary); }
 .studio-section-nav-item.active {
-  background: rgba(216, 64, 47, 0.14); color: #fff;
+  background: rgba(255, 255, 255, 0.06); color: #fff;
   box-shadow: inset 2px 0 0 var(--primary);
 }
 .studio-section-nav-icon { display: inline-flex; flex-shrink: 0; color: var(--text-muted); }
-.studio-section-nav-item.active .studio-section-nav-icon { color: var(--primary); }
+.studio-section-nav-item.active .studio-section-nav-icon { color: var(--text-primary); }
 
 /* Medium screens: menu becomes a horizontal bar on top */
 @media (max-width: 1240px) {
@@ -237,3 +237,38 @@ input[type="range"] { margin: 10px 0; }
 .studio-controls-pane[data-active-section="watermark"] > .studio-card-group:not(#studio-sec-watermark) { display: none; }
 .studio-controls-pane[data-active-section="files"] > .studio-card-group:not(#studio-sec-filename):not(#studio-sec-batch-titles) { display: none; }
 .studio-controls-pane[data-active-section="export"] > .studio-card-group:not(#studio-sec-export-mode):not(#studio-sec-checklist):not(#studio-sec-hw) { display: none; }
+
+/* ==========================================================================
+   Samurai layout pass (DESIGN.md): flat surfaces, underline step tabs,
+   one-line header with brand left and actions right. Accent is kept for the
+   primary action and the active step marker only.
+   ========================================================================== */
+.glass-panel, .glowing-btn:not(:disabled), .glowing-btn:hover:not(:disabled),
+.header-nav-btn.support-btn:hover, .header-nav-btn.cookies-active,
+.workflow-tab-btn.active, .status-dot {
+  box-shadow: none !important;
+}
+.glowing-btn:not(:disabled) { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4) !important; }
+
+.app-header-wrapper { background: var(--bg-main); }
+.app-header-inner { padding: 0.6rem 2rem; }
+.app-header { align-items: center; }
+.app-logo { width: 32px; height: 32px; }
+.header-nav { margin-left: auto; align-items: center; }
+.header-nav-btn { background: transparent; border-color: var(--border-color); color: var(--text-secondary); border-radius: var(--radius-md); }
+.header-nav-btn:hover { background: var(--bg-surface); color: var(--text-primary); }
+.header-nav-btn.header-home-btn { color: var(--text-primary); }
+.header-nav-btn.support-btn { color: var(--text-secondary); border-color: var(--border-color); background: transparent; }
+.header-nav-btn.support-btn:hover { color: var(--text-primary); border-color: var(--border-active); }
+
+.app-container { max-width: 1200px; padding-top: 1rem; }
+.workflow-tab-bar { border-bottom: 1px solid var(--border-color) !important; gap: 1.75rem !important; align-items: flex-end; border-radius: 0 !important; }
+.workflow-tab-btn {
+  background: transparent !important; border: 0 !important; border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important; padding: 0.6rem 0 !important; margin-bottom: -1px; color: var(--text-muted);
+}
+.workflow-tab-btn:hover:not(:disabled) { color: var(--text-primary); }
+.workflow-tab-btn.active { background: transparent !important; border-bottom-color: var(--primary) !important; color: var(--text-primary) !important; }
+.workflow-tab-btn.active .workflow-step-num { background: var(--bg-surface-hover); color: var(--text-primary); }
+.workflow-process-connector { display: none !important; }
+.workflow-step-title { text-transform: none; letter-spacing: 0; }

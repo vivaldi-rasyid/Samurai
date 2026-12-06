@@ -45,5 +45,5 @@
   background: var(--primary);
   color: #000;
   box-shadow: none;
-  border-right-color: var(--primary);
+  border-right-color: #5a5a62;
 }

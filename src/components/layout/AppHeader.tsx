@@ -90,8 +90,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
                   {hasCookies ? (
                     <>
-                      <Check size={12} style={{ color: '#00ff66' }} />
-                      <span style={{ color: '#00ff66' }}>{t.header.cookiesStatusActive}</span>
+                      <Check size={12} style={{ color: '#34d399' }} />
+                      <span style={{ color: '#34d399' }}>{t.header.cookiesStatusActive}</span>
                     </>
                   ) : (
                     <>

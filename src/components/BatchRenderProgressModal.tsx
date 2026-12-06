@@ -120,7 +120,7 @@ export const BatchRenderProgressModal: React.FC<BatchRenderProgressModalProps> =
                   </div>
                 )}
                 {clip.status === 'cancelled' && (
-                  <span className={`${styles.statusBadge} ${styles.badgeError}`} style={{ borderColor: '#ef4444', color: '#f87171' }}>
+                  <span className={`${styles.statusBadge} ${styles.badgeError}`} style={{ borderColor: '#f87171', color: '#f87171' }}>
                     {t.batchProgress.statusCancelled || 'Dibatalkan'}
                   </span>
                 )}
@@ -150,7 +150,7 @@ export const BatchRenderProgressModal: React.FC<BatchRenderProgressModalProps> =
                         onClick={() => navigator.clipboard.writeText(clip.error_message || clip.error || '')}
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', justifyContent: 'flex-end' }}
                       >
-                        <AlertTriangle size={11} color="#ff1e27" style={{ flexShrink: 0 }} />
+                        <AlertTriangle size={11} color="#f87171" style={{ flexShrink: 0 }} />
                         <span>{clip.error_message || clip.error}</span>
                       </span>
                     )}
@@ -204,7 +204,7 @@ export const BatchRenderProgressModal: React.FC<BatchRenderProgressModalProps> =
                   onClick={onCancel}
                   style={{
                     background: '#dc2626',
-                    border: '1px solid #ef4444',
+                    border: '1px solid #f87171',
                     color: '#fff',
                     fontWeight: 700,
                     fontSize: '0.8rem',

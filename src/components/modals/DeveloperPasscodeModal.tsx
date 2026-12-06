@@ -38,8 +38,8 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
         style={{
           maxWidth: '440px',
           background: '#0a0910',
-          border: '1.5px solid #e6cf9f',
-          boxShadow: '0 0 30px rgba(0, 240, 255, 0.35)',
+          border: '1.5px solid #d4d4d8',
+          boxShadow: 'none',
           textAlign: 'left',
         }}
       >
@@ -48,13 +48,13 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid #43373a',
+            borderBottom: '1px solid #34343a',
             paddingBottom: '0.75rem',
             marginBottom: '1rem',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Lock size={16} color="#e6cf9f" />
+            <Lock size={16} color="#d4d4d8" />
             <span
               style={{
                 fontFamily: 'var(--font-mono)',
@@ -100,7 +100,7 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
               width: '100%',
               padding: '0.65rem 0.8rem',
               background: '#12111a',
-              border: passcodeError ? '1px solid #ef4444' : '1px solid #332d4a',
+              border: passcodeError ? '1px solid #f87171' : '1px solid #332d4a',
               color: '#fff',
               borderRadius: 4,
               marginBottom: '0.5rem',
@@ -110,7 +110,7 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
             autoFocus
           />
           {passcodeError && (
-            <div style={{ color: '#ef4444', fontSize: '0.75rem', marginBottom: '0.75rem', fontWeight: 600 }}>
+            <div style={{ color: '#f87171', fontSize: '0.75rem', marginBottom: '0.75rem', fontWeight: 600 }}>
               {passcodeError}
             </div>
           )}
@@ -134,7 +134,7 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
               type="submit"
               style={{
                 padding: '0.5rem 1.25rem',
-                background: '#e6cf9f',
+                background: '#d4d4d8',
                 border: 'none',
                 color: '#000',
                 fontWeight: 700,

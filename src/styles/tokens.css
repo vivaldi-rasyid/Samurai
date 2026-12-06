@@ -12,8 +12,8 @@
   font-weight: 400;
 
   color-scheme: dark;
-  color: #f5f5f7;
-  background-color: #0f0d0e;
+  color: #f4f4f5;
+  background-color: #0b0b0c;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -21,66 +21,66 @@
   -moz-osx-font-smoothing: grayscale;
 
   /* --- SURFACES (Deep Pitch Black & Dark Charcoal) --- */
-  --bg-main: #0f0d0e;          /* Deepest solid pitch black */
-  --bg-surface: #181416;       /* Solid charcoal terminal card surface */
-  --bg-surface-elevated: #211b1d; /* Elevated card surface */
-  --bg-surface-hover: #2a2124; /* Interactive hover card surface */
-  --bg-input: #120f10;         /* Input field background */
+  --bg-main: #0b0b0c;          /* Deepest solid pitch black */
+  --bg-surface: #141415;       /* Solid charcoal terminal card surface */
+  --bg-surface-elevated: #1b1b1d; /* Elevated card surface */
+  --bg-surface-hover: #232326; /* Interactive hover card surface */
+  --bg-input: #0e0e0f;         /* Input field background */
 
   /* --- BORDERS & ACCENTS --- */
-  --border-color: #322a2c;     /* Subtle precision cyber border */
+  --border-color: #26262a;     /* Subtle precision cyber border */
   --border-muted: #281f21;     /* Muted secondary border */
-  --border-active: #43373a;    /* Active card border */
-  --border-glow: rgba(216, 64, 47, 0.4);
-  --border-color-glow: rgba(216, 64, 47, 0.5);
+  --border-active: #34343a;    /* Active card border */
+  --border-glow: #34343a;
+  --border-color-glow: #34343a;
 
   /* --- PRIMARY & BRAND NEONS --- */
   --primary: #d8402f;          /* True Pure Neon Magenta */
-  --primary-hover: #ec6a52;    /* Bright Magenta highlight */
-  --primary-glow: rgba(216, 64, 47, 0.5);
+  --primary-hover: #e8553f;    /* Bright Magenta highlight */
+  --primary-glow: transparent;
 
   --secondary: #b9301f;        /* Deep saturated magenta */
-  --secondary-glow: rgba(185, 48, 31, 0.4);
+  --secondary-glow: transparent;
 
   /* --- SATURATED NEON TIERS & STATUSES --- */
-  --neon-cyan: #e6cf9f;        /* Electric Cyan (Timestamps / Med-tier) */
-  --neon-cyan-glow: rgba(230, 207, 159, 0.45);
+  --neon-cyan: #d4d4d8;        /* Electric Cyan (Timestamps / Med-tier) */
+  --neon-cyan-glow: transparent;
 
-  --neon-orange: #ff6600;      /* Fire Orange (High-tier Virality / Terbakar) */
-  --neon-orange-glow: rgba(255, 102, 0, 0.45);
+  --neon-orange: #d8402f;      /* Fire Orange (High-tier Virality / Terbakar) */
+  --neon-orange-glow: transparent;
 
   --neon-green: #34d399;       /* Neon Lime (Low-tier Virality / JSON Download) */
-  --neon-green-glow: rgba(52, 211, 153, 0.45);
+  --neon-green-glow: transparent;
   --accent: #34d399;
-  --accent-glow: rgba(52, 211, 153, 0.35);
+  --accent-glow: transparent;
 
-  --neon-yellow: #ffea00;      /* Electric Amber / Yellow (SRT / Notices) */
-  --neon-yellow-glow: rgba(255, 234, 0, 0.45);
+  --neon-yellow: #f59e0b;      /* Electric Amber / Yellow (SRT / Notices) */
+  --neon-yellow-glow: transparent;
 
   --neon-red: #f87171;         /* Crimson / Danger / Unmark */
-  --neon-red-glow: rgba(255, 51, 102, 0.45);
+  --neon-red-glow: transparent;
 
   --accent-red: #f87171;       /* Terminal Red */
-  --accent-red-glow: rgba(255, 30, 39, 0.35);
+  --accent-red-glow: transparent;
 
   /* --- TEXT CONTRAST TOKENS --- */
-  --text-primary: #f2ece4;     /* High contrast white */
-  --text-secondary: #b7aaa5;   /* Readable muted text */
-  --text-muted: #857774;       /* Dim labels & hints */
-  --text-disabled: #475569;    /* Disabled text */
+  --text-primary: #f4f4f5;     /* High contrast white */
+  --text-secondary: #a1a1aa;   /* Readable muted text */
+  --text-muted: #71717a;       /* Dim labels & hints */
+  --text-disabled: #52525b;    /* Disabled text */
 
   /* --- STATUS & ALERTS --- */
   --status-warning: #f59e0b;
-  --status-warning-glow: rgba(245, 158, 11, 0.45);
+  --status-warning-glow: transparent;
   --status-warning-bg: rgba(245, 158, 11, 0.12);
   --status-success: #10b981;
-  --status-success-glow: rgba(16, 185, 129, 0.45);
+  --status-success-glow: transparent;
   --status-success-bg: rgba(16, 185, 129, 0.12);
   --status-error: #f87171;
-  --status-error-glow: rgba(255, 30, 39, 0.45);
+  --status-error-glow: transparent;
   --status-error-bg: rgba(255, 30, 39, 0.15);
-  --status-info: #e6cf9f;
-  --status-info-glow: rgba(230, 207, 159, 0.45);
+  --status-info: #d4d4d8;
+  --status-info-glow: transparent;
   --status-info-bg: rgba(230, 207, 159, 0.1);
 
   /* --- RADIUS TOKENS (Brutalist Sharp Default) --- */

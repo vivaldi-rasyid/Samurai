@@ -25,7 +25,7 @@ export const GlobalClearModal: React.FC<GlobalClearModalProps> = ({
           className="confirm-modal-icon-wrap"
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
-          <Trash2 size={24} color="#ff1e27" />
+          <Trash2 size={24} color="#f87171" />
         </div>
         <h3 className="confirm-modal-title">{t.studio.confirmModalTitle}</h3>
         <p className="confirm-modal-desc" style={{ marginBottom: '1rem' }}>
@@ -46,7 +46,7 @@ export const GlobalClearModal: React.FC<GlobalClearModalProps> = ({
             fontSize: '0.78rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4ade80' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#34d399' }}>
             <span>✓</span>
             <strong>{t.studio.confirmModalNotice}</strong>
           </div>

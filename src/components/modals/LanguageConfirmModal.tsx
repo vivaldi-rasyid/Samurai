@@ -30,8 +30,8 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
           textAlign: 'left',
           alignItems: 'stretch',
           background: '#0a0910',
-          border: '1.5px solid #d8402f',
-          boxShadow: '0 0 35px rgba(216, 64, 47, 0.35)',
+          border: '1.5px solid #5a5a62',
+          boxShadow: 'none',
         }}
       >
         <div
@@ -39,13 +39,13 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid #43373a',
+            borderBottom: '1px solid #34343a',
             paddingBottom: '0.75rem',
             marginBottom: '1rem',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ color: '#ff1e27', fontFamily: 'var(--font-mono)', fontWeight: 800, fontSize: '1rem' }}>
+            <span style={{ color: '#f87171', fontFamily: 'var(--font-mono)', fontWeight: 800, fontSize: '1rem' }}>
               &gt;_
             </span>
             <span
@@ -118,15 +118,15 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
                 fontWeight: 700,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
-                background: transcriptLanguage === 'en' ? 'rgba(216, 64, 47, 0.12)' : '#1c1719',
-                border: transcriptLanguage === 'en' ? '2px solid #d8402f' : '1px solid #43373a',
+                background: transcriptLanguage === 'en' ? 'rgba(255, 255, 255, 0.06)' : '#18181a',
+                border: transcriptLanguage === 'en' ? '2px solid #d8402f' : '1px solid #34343a',
                 color: transcriptLanguage === 'en' ? '#d8402f' : 'var(--text-muted)',
-                boxShadow: transcriptLanguage === 'en' ? '0 0 15px rgba(216, 64, 47, 0.3)' : 'none',
+                boxShadow: transcriptLanguage === 'en' ? 'none' : 'none',
               }}
             >
               <span>[EN]</span>
               <span>ENGLISH</span>
-              {transcriptLanguage === 'en' && <span style={{ color: '#d8402f', marginLeft: '0.25rem' }}>✓</span>}
+              {transcriptLanguage === 'en' && <span style={{ color: 'var(--text-primary)', marginLeft: '0.25rem' }}>✓</span>}
             </button>
             <button
               type="button"
@@ -144,15 +144,15 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
                 fontWeight: 700,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
-                background: transcriptLanguage === 'id' ? 'rgba(216, 64, 47, 0.12)' : '#1c1719',
-                border: transcriptLanguage === 'id' ? '2px solid #d8402f' : '1px solid #43373a',
+                background: transcriptLanguage === 'id' ? 'rgba(255, 255, 255, 0.06)' : '#18181a',
+                border: transcriptLanguage === 'id' ? '2px solid #d8402f' : '1px solid #34343a',
                 color: transcriptLanguage === 'id' ? '#d8402f' : 'var(--text-muted)',
-                boxShadow: transcriptLanguage === 'id' ? '0 0 15px rgba(216, 64, 47, 0.3)' : 'none',
+                boxShadow: transcriptLanguage === 'id' ? 'none' : 'none',
               }}
             >
               <span>[ID]</span>
               <span>INDONESIA</span>
-              {transcriptLanguage === 'id' && <span style={{ color: '#d8402f', marginLeft: '0.25rem' }}>✓</span>}
+              {transcriptLanguage === 'id' && <span style={{ color: 'var(--text-primary)', marginLeft: '0.25rem' }}>✓</span>}
             </button>
           </div>
         </div>

@@ -62,8 +62,8 @@ export const ClipStudioTab: React.FC<ClipStudioTabProps> = ({
             padding: '2.5rem 2rem',
             textAlign: 'center',
             background: 'rgba(20, 15, 30, 0.95)',
-            border: '1.5px solid rgba(216, 64, 47, 0.4)',
-            boxShadow: '0 0 30px rgba(216, 64, 47, 0.2)',
+            border: '1.5px solid rgba(255, 255, 255, 0.18)',
+            boxShadow: 'none',
             maxWidth: '680px',
             margin: '2rem auto',
           }}
@@ -76,10 +76,10 @@ export const ClipStudioTab: React.FC<ClipStudioTabProps> = ({
               width: '64px',
               height: '64px',
               borderRadius: '50%',
-              background: 'rgba(216, 64, 47, 0.15)',
-              border: '1px solid #d8402f',
+              background: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid #5a5a62',
               marginBottom: '1.25rem',
-              boxShadow: '0 0 15px rgba(216, 64, 47, 0.4)',
+              boxShadow: 'none',
             }}
           >
             <Wrench size={32} color="#d8402f" />
@@ -110,8 +110,8 @@ export const ClipStudioTab: React.FC<ClipStudioTabProps> = ({
           <div
             style={{
               padding: '1rem',
-              background: 'rgba(216, 64, 47, 0.08)',
-              border: '1px solid rgba(216, 64, 47, 0.3)',
+              background: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid rgba(255, 255, 255, 0.18)',
               color: '#f8fafc',
               fontSize: '0.85rem',
               lineHeight: 1.5,

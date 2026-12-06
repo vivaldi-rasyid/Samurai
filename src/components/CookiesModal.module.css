@@ -11,7 +11,7 @@
   max-height: 88vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 20px rgba(216, 64, 47, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 255, 255, 0.06);
   overflow: hidden;
   position: relative;
   animation: modalScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -35,7 +35,7 @@
 .iconBadge {
   font-family: var(--font-sans);
   font-size: 1.25rem;
-  color: var(--primary);
+  color: var(--text-primary);
 }
 
 .titleRow {
@@ -94,8 +94,8 @@
 }
 
 .closeBtn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: #5a5a62;
+  color: var(--text-primary);
 }
 
 .scrollable {
@@ -134,7 +134,7 @@
   font-family: var(--font-sans);
   font-size: 1.25rem;
   line-height: 1;
-  color: var(--primary);
+  color: var(--text-primary);
 }
 
 .statusInfo {
@@ -292,8 +292,8 @@
 }
 
 .fileLabel:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: #5a5a62;
+  color: var(--text-primary);
 }
 
 .orDivider {
@@ -317,7 +317,7 @@
 }
 
 .textarea:focus {
-  border-color: var(--primary);
+  border-color: #5a5a62;
   box-shadow: none;
 }
 
@@ -377,7 +377,7 @@
 
 .btnSave {
   background: var(--gradient-primary);
-  border: 1px solid var(--primary);
+  border: 1px solid #5a5a62;
   color: #fff;
   font-family: var(--font-sans);
   font-size: 0.78rem;

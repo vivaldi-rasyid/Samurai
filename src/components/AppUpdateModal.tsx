@@ -183,7 +183,7 @@ export const AppUpdateModal: React.FC<AppUpdateModalProps> = ({ isOpen, onClose 
         <div className={styles.header}>
           <div className={styles.headerLeft}>
             <span className={styles.headerIcon} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <RefreshCw size={18} color="var(--primary)" />
+              <RefreshCw size={18} color="var(--text-secondary)" />
             </span>
             <div>
               <h3 className={styles.title}>{t.updateModal.title}</h3>
@@ -356,7 +356,7 @@ export const AppUpdateModal: React.FC<AppUpdateModalProps> = ({ isOpen, onClose 
               {/* Error Alert */}
               {errorMessage && (
                 <div className={styles.errorBanner} style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <AlertTriangle size={15} color="#ff1e27" style={{ flexShrink: 0 }} />
+                  <AlertTriangle size={15} color="#f87171" style={{ flexShrink: 0 }} />
                   <span>{errorMessage}</span>
                 </div>
               )}

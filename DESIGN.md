@@ -8,10 +8,10 @@ A quiet, dark workspace for cutting clips. The tone comes from the landing artwo
 ## Color (R-29: two core colors plus one accent)
 | Role | Value | Reason |
 | --- | --- | --- |
-| Ground | `#0f0d0e` to `#211b1d` | Warm near-black that sits under the red artwork without looking blue |
-| Text | `#f2ece4`, `#b7aaa5`, `#857774` | Cream-leaning white; secondary and muted steps keep 4.5:1 on the ground |
-| Accent | `#d8402f` (hover `#e8553f`) | The crimson of the sky. Used for the one primary action per view, active menu, focus |
-| Cream | `#e6cf9f` | Moon color. Secondary emphasis (timestamps, hook tags) |
+| Ground | `#0b0b0c` to `#1b1b1d` | Neutral near-black, same family as antislop.ai.id |
+| Text | `#f4f4f5`, `#a1a1aa`, `#71717a` | Neutral steps; secondary and muted keep 4.5:1 on the ground |
+| Accent | `#d8402f` (hover `#e8553f`) | Primary action and active step only. Not for text or borders |
+| Soft | `#d4d4d8` | Secondary emphasis (timestamps, tags) |
 | Status | green `#34d399`, red `#f87171`, amber | Meaning only: success, error, warning |
 
 No gradients on UI surfaces. The landing shade is a contrast layer over the photo, not decoration.
@@ -24,6 +24,9 @@ Radii vary on purpose: 3px for tags and small marks, 6px for controls, 10px for 
 
 ## Copy (R-02, R-16)
 Plain verbs, no em dashes, no hype words, no invented numbers. Labels are sentence case.
+
+## Layout
+One-line header: brand and Home on the left side of the bar, utilities on the right. Steps are underline tabs. Content is capped at 1200px. Home returns to the landing screen and keeps the app state.
 
 ## Rules kept from the original
 Video preview and render frames have square corners so the preview matches the exported clip.

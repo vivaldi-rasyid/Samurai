@@ -9,7 +9,7 @@
   position: relative;
   width: 100%;
   background: var(--bg-main);
-  border: 1px solid rgba(216, 64, 47, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -23,9 +23,9 @@
   display: flex;
   align-items: center;
   padding: 0 0.65rem;
-  background: rgba(216, 64, 47, 0.08);
-  border-right: 1px solid rgba(216, 64, 47, 0.25);
-  color: var(--primary);
+  background: rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
@@ -70,7 +70,7 @@
   font-family: var(--font-sans);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
-  color: var(--primary);
+  color: var(--text-primary);
   text-shadow: none;
   pointer-events: none;
   z-index: 1;
@@ -109,8 +109,8 @@
   align-items: center;
   gap: 0.35rem;
   background: transparent;
-  border: 1px solid rgba(216, 64, 47, 0.3);
-  color: var(--primary);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-primary);
   cursor: pointer;
   font-family: var(--font-sans);
   font-size: 0.7rem;
@@ -128,5 +128,5 @@
 }
 
 .isActive {
-  background: rgba(216, 64, 47, 0.15);
+  background: rgba(255, 255, 255, 0.06);
 }

@@ -1,5 +1,5 @@
 .clip-card {
-  background: #181416 !important;
+  background: #141415 !important;
   border: 1px solid var(--border-color) !important;
   border-radius: var(--radius-md);
   padding: 1.25rem;
@@ -12,12 +12,12 @@
 
 .clip-card:hover {
   background: #0f0e16 !important;
-  border-color: rgba(216, 64, 47, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
 }
 
 .clip-card.active {
   background: #130f1c !important;
-  border-color: #d8402f !important;
+  border-color: #5a5a62 !important;
   box-shadow: none !important;
 }
 
@@ -67,16 +67,16 @@
 /* 2. Yang Sedang (Medium / Average): Biru Neon */
 .score-medium {
   background: rgba(230, 207, 159, 0.14) !important;
-  color: #e6cf9f !important;
-  border: 1.5px solid #e6cf9f !important;
+  color: #d4d4d8 !important;
+  border: 1.5px solid #d4d4d8 !important;
   box-shadow: none;
 }
 
 /* 3. Yang Jelek (Low / Poor): Merah Terang */
 .score-low {
   background: rgba(255, 30, 39, 0.14) !important;
-  color: #ff1e27 !important;
-  border: 1.5px solid #ff1e27 !important;
+  color: #f87171 !important;
+  border: 1.5px solid #f87171 !important;
   box-shadow: none;
 }
 
@@ -95,7 +95,7 @@
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
-  color: var(--primary);
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -110,7 +110,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  border-left: 2px solid var(--secondary);
+  border-left: 2px solid #5a5a62;
   padding-left: 0.85rem;
   margin: 0.35rem 0;
 }
@@ -177,7 +177,7 @@
 }
 
 .copy-mini-btn:hover {
-  color: var(--primary);
+  color: var(--text-primary);
   background: rgba(255, 255, 255, 0.08);
   opacity: 1;
 }
@@ -200,7 +200,7 @@
 .timestamp-pill:hover {
   background: rgba(255, 94, 58, 0.12);
   border-color: rgba(255, 94, 58, 0.4);
-  color: var(--secondary);
+  color: var(--text-primary);
 }
 
 .timestamp-dropdown-menu {
@@ -208,8 +208,8 @@
   top: calc(100% + 6px);
   min-width: 290px;
   max-width: 340px;
-  background: #181416;
-  border: 1px solid #e6cf9f;
+  background: #141415;
+  border: 1px solid #d4d4d8;
   border-radius: var(--radius-md);
   padding: 0.5rem;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 16px rgba(230, 207, 159, 0.25);
@@ -224,8 +224,8 @@
 
 .timestamp-scope-selector {
   display: flex;
-  background: #0f0d0e;
-  border: 1px solid #322a2c;
+  background: #0b0b0c;
+  border: 1px solid #26262a;
   border-radius: var(--radius-md);
   padding: 3px;
   gap: 4px;
@@ -257,16 +257,16 @@
 
 .timestamp-scope-btn.active {
   background: rgba(230, 207, 159, 0.15);
-  border-color: #e6cf9f;
-  color: #e6cf9f;
+  border-color: #d4d4d8;
+  color: #d4d4d8;
   box-shadow: 0 2px 8px rgba(230, 207, 159, 0.25);
 }
 
 .timestamp-scope-btn.active.scope-marked {
-  background: rgba(216, 64, 47, 0.18);
-  border-color: rgba(216, 64, 47, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
   color: #ec6a52;
-  box-shadow: 0 2px 8px rgba(216, 64, 47, 0.2);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.06);
 }
 
 .timestamp-scope-count {
@@ -284,13 +284,13 @@
 }
 
 .timestamp-scope-btn.active.scope-marked .timestamp-scope-count {
-  background: rgba(216, 64, 47, 0.3);
+  background: rgba(255, 255, 255, 0.18);
   color: #fff;
 }
 
 .timestamp-menu-empty-notice {
   font-size: 0.72rem;
-  color: #fbbf24;
+  color: #f59e0b;
   background: rgba(245, 158, 11, 0.1);
   border: 1px dashed rgba(245, 158, 11, 0.3);
   border-radius: var(--radius-md);
@@ -347,14 +347,14 @@
 /* 1. Copy Timestamps: Bright Neon Cyan / Electric Blue */
 .toolbar-btn-timestamps {
   background: rgba(230, 207, 159, 0.08);
-  border: 1.5px solid #e6cf9f;
-  color: #e6cf9f;
+  border: 1.5px solid #d4d4d8;
+  color: #d4d4d8;
   box-shadow: none;
 }
 
 .toolbar-btn-timestamps:hover {
   background: rgba(230, 207, 159, 0.22);
-  border-color: #e6cf9f;
+  border-color: #d4d4d8;
   color: #ffffff;
   box-shadow: none;
 }
@@ -362,14 +362,14 @@
 /* 2. Copy All Markdown: Bright Neon Magenta / Fuchsia */
 .toolbar-btn-copy-md {
   background: rgba(255, 0, 160, 0.08);
-  border: 1.5px solid #ff00a0;
-  color: #ff00a0;
+  border: 1.5px solid #5a5a62;
+  color: var(--text-primary);
   box-shadow: none;
 }
 
 .toolbar-btn-copy-md:hover {
   background: rgba(255, 0, 160, 0.22);
-  border-color: #ff00a0;
+  border-color: #5a5a62;
   color: #ffffff;
   box-shadow: none;
 }
@@ -392,14 +392,14 @@
 /* 4. Download SRT: Bright Neon Yellow / Electric Amber */
 .toolbar-btn-srt {
   background: rgba(255, 234, 0, 0.08);
-  border: 1.5px solid #ffea00;
-  color: #ffea00;
+  border: 1.5px solid #f59e0b;
+  color: #f59e0b;
   box-shadow: none;
 }
 
 .toolbar-btn-srt:hover {
   background: rgba(255, 234, 0, 0.22);
-  border-color: #ffea00;
+  border-color: #f59e0b;
   color: #ffffff;
   box-shadow: none;
 }
@@ -492,7 +492,7 @@
 }
 
 .virality-filter-select option {
-  background-color: #181416;
+  background-color: #141415;
   color: var(--text-primary);
 }
 
@@ -503,7 +503,7 @@
 
 .action-link-btn:hover {
   opacity: 1;
-  text-shadow: 0 0 8px currentColor;
+  text-shadow: none;
 }
 
 /* ----------------------------------------------------------------
@@ -561,7 +561,7 @@
   -webkit-text-fill-color: #ffffff !important;
   padding: 0.22rem 0.55rem;
   border-radius: var(--radius-md);
-  box-shadow: 0 0 14px rgba(216, 64, 47, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.35);
   line-height: 1;
   user-select: none;
@@ -570,8 +570,8 @@
 
 .pro-badge-icon {
   display: inline-block;
-  color: #ffd700 !important;
-  -webkit-text-fill-color: #ffd700 !important;
+  color: #f59e0b !important;
+  -webkit-text-fill-color: #f59e0b !important;
   fill: currentColor;
   filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.8));
 }
@@ -596,7 +596,7 @@
 }
 
 .nav-link:hover {
-  color: var(--primary);
+  color: var(--text-primary);
   text-shadow: none;
 }
 
@@ -867,8 +867,8 @@
 /* Custom file uploader hover effect */
 label[for="manual-subtitle-file"]:hover {
   background: rgba(255, 94, 58, 0.08) !important;
-  border-color: var(--secondary) !important;
-  color: var(--secondary) !important;
+  border-color: #5a5a62 !important;
+  color: var(--text-primary) !important;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(255, 94, 58, 0.15);
 }
@@ -877,8 +877,8 @@ label[for="manual-subtitle-file"]:hover {
 #loading-progress-section {
   scroll-margin-top: 2.5rem;
   animation: loadingCardEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(216, 64, 47, 0.12);
-  border: 1px solid rgba(216, 64, 47, 0.25);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 

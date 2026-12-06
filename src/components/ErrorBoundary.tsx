@@ -52,11 +52,11 @@ export class ErrorBoundary extends Component<Props, State> {
           <div
             style={{
               background: '#09080e',
-              border: '1.5px solid #ff1e27',
+              border: '1.5px solid #f87171',
               padding: '2.5rem 2rem',
               maxWidth: '680px',
               width: '100%',
-              boxShadow: '0 0 30px rgba(255, 30, 39, 0.28)',
+              boxShadow: 'none',
               position: 'relative',
             }}
           >
@@ -65,14 +65,14 @@ export class ErrorBoundary extends Component<Props, State> {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.65rem',
-                color: '#ff1e27',
+                color: '#f87171',
                 fontSize: '1.2rem',
                 fontWeight: 800,
                 marginBottom: '1.25rem',
                 letterSpacing: '0.04em',
               }}
             >
-              <AlertTriangle size={26} color="#ff1e27" />
+              <AlertTriangle size={26} color="#f87171" />
               <span>[RENDER_EXCEPTION_RECOVERED]</span>
             </div>
 
@@ -92,7 +92,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 style={{
                   background: '#050408',
                   border: '1px solid #27272a',
-                  borderLeft: '3px solid #ff1e27',
+                  borderLeft: '3px solid #f87171',
                   padding: '0.85rem 1rem',
                   fontSize: '0.76rem',
                   color: '#f87171',
@@ -121,9 +121,9 @@ export class ErrorBoundary extends Component<Props, State> {
                 type="button"
                 onClick={this.handleReset}
                 style={{
-                  background: 'rgba(216, 64, 47, 0.15)',
-                  border: '1px solid #d8402f',
-                  color: '#d8402f',
+                  background: 'rgba(255, 255, 255, 0.06)',
+                  border: '1px solid #5a5a62',
+                  color: 'var(--text-primary)',
                   padding: '0.65rem 1.4rem',
                   cursor: 'pointer',
                   fontWeight: 700,
@@ -132,7 +132,7 @@ export class ErrorBoundary extends Component<Props, State> {
                   alignItems: 'center',
                   gap: '0.5rem',
                   transition: 'all 0.2s ease',
-                  boxShadow: '0 0 10px rgba(216, 64, 47, 0.3)',
+                  boxShadow: 'none',
                 }}
               >
                 <RefreshCw size={14} /> Pulihkan Tampilan
@@ -142,8 +142,8 @@ export class ErrorBoundary extends Component<Props, State> {
                 type="button"
                 onClick={this.handleReload}
                 style={{
-                  background: '#ff1e27',
-                  border: '1px solid #ff1e27',
+                  background: '#f87171',
+                  border: '1px solid #f87171',
                   color: '#ffffff',
                   padding: '0.65rem 1.4rem',
                   cursor: 'pointer',
@@ -153,7 +153,7 @@ export class ErrorBoundary extends Component<Props, State> {
                   alignItems: 'center',
                   gap: '0.5rem',
                   transition: 'all 0.2s ease',
-                  boxShadow: '0 0 12px rgba(255, 30, 39, 0.45)',
+                  boxShadow: 'none',
                 }}
               >
                 <RotateCw size={14} /> Muat Ulang Halaman

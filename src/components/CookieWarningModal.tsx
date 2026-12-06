@@ -55,7 +55,7 @@ export const CookieWarningModal: React.FC<CookieWarningModalProps> = ({
       >
         {/* Warning Icon Badge */}
         <div className={styles.iconBadge} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <ShieldAlert size={28} color="var(--primary)" />
+          <ShieldAlert size={28} color="var(--text-secondary)" />
         </div>
 
         {/* Modal Title */}

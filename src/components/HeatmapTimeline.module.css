@@ -69,7 +69,7 @@
 }
 
 .tooltipInterest {
-  color: var(--secondary);
+  color: var(--text-primary);
   font-size: 0.6rem;
 }
 
@@ -104,6 +104,6 @@
 .boxClip {
   width: 8px;
   height: 8px;
-  border: 1px dashed var(--secondary);
-  background: rgba(216, 64, 47, 0.12);
+  border: 1px dashed #5a5a62;
+  background: rgba(255, 255, 255, 0.06);
 }

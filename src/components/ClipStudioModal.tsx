@@ -383,7 +383,7 @@ export const ClipStudioModal: React.FC<ClipStudioModalProps> = ({
             <div className="studio-section">
               <label className="studio-label">
                 <span>{t.studio.subtitlesTitle}</span>
-                <span className="studio-tag" style={{ background: 'rgba(34, 197, 94, 0.2)', color: '#4ade80' }}>
+                <span className="studio-tag" style={{ background: 'rgba(34, 197, 94, 0.2)', color: '#34d399' }}>
                   {t.studio.strictlyOneLine}
                 </span>
               </label>
@@ -579,8 +579,8 @@ export const ClipStudioModal: React.FC<ClipStudioModalProps> = ({
                     type="button"
                     onClick={handleToggleAll}
                     style={{
-                      background: selectedClips.length === availableClips.length ? 'rgba(239, 68, 68, 0.12)' : 'rgba(216, 64, 47, 0.15)',
-                      border: selectedClips.length === availableClips.length ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(216, 64, 47, 0.4)',
+                      background: selectedClips.length === availableClips.length ? 'rgba(239, 68, 68, 0.12)' : 'rgba(255, 255, 255, 0.06)',
+                      border: selectedClips.length === availableClips.length ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(255, 255, 255, 0.18)',
                       color: selectedClips.length === availableClips.length ? '#f87171' : 'var(--primary, #d8402f)',
                       borderRadius: '5px',
                       padding: '0.18rem 0.5rem',

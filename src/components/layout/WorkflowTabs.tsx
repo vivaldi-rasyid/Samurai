@@ -49,7 +49,7 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
             fontSize: '0.74rem',
             fontWeight: 700,
             marginBottom: '0.9rem',
-            boxShadow: '0 0 12px rgba(16, 185, 129, 0.25)',
+            boxShadow: 'none',
             gap: '0.6rem',
           }}
         >
@@ -61,7 +61,7 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
             type="button"
             onClick={onResetAdminStatus}
             style={{
-              background: '#ef4444',
+              background: '#f87171',
               border: '1px solid #b91c1c',
               color: '#fff',
               padding: '0.3rem 0.75rem',
@@ -72,7 +72,7 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.35rem',
-              boxShadow: '0 0 8px rgba(239, 68, 68, 0.35)',
+              boxShadow: 'none',
             }}
             title="Kembali ke mode user biasa untuk menguji tampilan pemeliharaan"
           >
@@ -167,13 +167,13 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
         >
           <span className="workflow-step-num">03</span>
           {(!isLocalhost && !isDevUnlocked) ? (
-            <Lock size={14} className="workflow-step-icon" style={{ color: '#d8402f' }} />
+            <Lock size={14} className="workflow-step-icon" style={{ color: 'var(--text-primary)' }} />
           ) : (
             <Scissors size={15} className="workflow-step-icon" />
           )}
           <span className="workflow-step-title">AUTO CLIPPER</span>
           {(!isLocalhost && !isDevUnlocked) ? (
-            <span className="workflow-tab-count" style={{ background: 'rgba(216, 64, 47, 0.2)', color: '#d8402f', border: '1px solid rgba(216, 64, 47, 0.5)' }}>
+            <span className="workflow-tab-count" style={{ background: 'rgba(255, 255, 255, 0.06)', color: 'var(--text-primary)', border: '1px solid rgba(255, 255, 255, 0.18)' }}>
               [OPTIMASI]
             </span>
           ) : markedClipsCount > 0 ? (
@@ -265,7 +265,7 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
                     fontSize: '0.78rem',
                     background: (!isLocalhost && !isDevUnlocked) ? 'transparent' : 'var(--primary)',
                     color: (!isLocalhost && !isDevUnlocked) ? 'var(--text-primary)' : '#000000',
-                    border: (!isLocalhost && !isDevUnlocked) ? '1px solid rgba(216, 64, 47, 0.5)' : undefined,
+                    border: (!isLocalhost && !isDevUnlocked) ? '1px solid rgba(255, 255, 255, 0.18)' : undefined,
                     fontWeight: 700,
                     display: 'inline-flex',
                     alignItems: 'center',

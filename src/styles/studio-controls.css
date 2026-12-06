@@ -23,14 +23,14 @@
 
 .bgm-dropzone:hover,
 .bgm-upload-dropzone:hover {
-  background: rgba(216, 64, 47, 0.06);
-  border-color: rgba(216, 64, 47, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
   box-shadow: none;
 }
 
 .bgm-dropzone.drag-over,
 .bgm-upload-dropzone.drag-over {
-  background: rgba(216, 64, 47, 0.14) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
   border-color: #ec6a52 !important;
   border-style: solid !important;
   box-shadow: none !important;
@@ -64,8 +64,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.7rem 0.9rem;
-  background: rgba(216, 64, 47, 0.08);
-  border: 1px solid rgba(216, 64, 47, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-md);
   gap: 0.8rem;
 }
@@ -129,14 +129,14 @@
 
 .bgm-preview-btn:hover {
   background: var(--primary);
-  border-color: var(--primary);
+  border-color: #5a5a62;
   box-shadow: none;
 }
 
 .bgm-remove-btn {
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #ef4444;
+  color: #f87171;
   font-size: 0.82rem;
   width: 30px;
   height: 30px;
@@ -150,7 +150,7 @@
 
 .bgm-remove-btn:hover {
   background: rgba(239, 68, 68, 0.25);
-  border-color: #ef4444;
+  border-color: #f87171;
   color: #ffffff;
 }
 
@@ -188,7 +188,7 @@
   font-weight: 800;
   letter-spacing: 0.03em;
   color: #ffffff;
-  text-shadow: 0 0 3px #000, 0 2px 4px rgba(0, 0, 0, 0.95);
+  text-shadow: none;
   padding: 3px 10px;
   border-radius: var(--radius-md);
   background: rgba(0, 0, 0, 0.45);
@@ -228,8 +228,8 @@
 }
 
 .hook-banner-preview-box {
-  background: #0f0d0e;
-  border: 1px solid #322a2c;
+  background: #0b0b0c;
+  border: 1px solid #26262a;
   border-radius: var(--radius-md);
   padding: 0.6rem 0.8rem;
   display: flex;
@@ -265,7 +265,7 @@
   flex-direction: column;
   gap: 0.25rem;
   padding-top: 0.35rem;
-  border-top: 1px solid #322a2c;
+  border-top: 1px solid #26262a;
 }
 
 .hook-combined-result .combined-label {
@@ -273,7 +273,7 @@
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0.04em;
-  color: var(--primary);
+  color: var(--text-primary);
 }
 
 .hook-combined-result .combined-text {
@@ -328,8 +328,8 @@
 
 /* Filename Option Styles */
 .filename-preview-box {
-  background: #0f0d0e;
-  border: 1px solid #322a2c;
+  background: #0b0b0c;
+  border: 1px solid #26262a;
   border-radius: var(--radius-md);
   padding: 0.7rem 0.85rem;
   margin-top: 0.65rem;
@@ -356,9 +356,9 @@
   font-weight: 700;
   padding: 0.1rem 0.45rem;
   border-radius: var(--radius-md);
-  background: #211b1d;
+  background: #1b1b1d;
   color: #38bdf8;
-  border: 1px solid #1a364d;
+  border: 1px solid #2a2a2e;
 }
 
 .filename-preview-display {
@@ -367,7 +367,7 @@
   gap: 0.45rem;
   padding: 0.45rem 0.65rem;
   background: #000000;
-  border: 1px solid #322a2c;
+  border: 1px solid #26262a;
   border-radius: var(--radius-md);
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
   font-size: 0.82rem;

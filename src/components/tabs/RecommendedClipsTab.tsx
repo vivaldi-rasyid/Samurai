@@ -232,8 +232,8 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
 
         {/* Empty notice if marked is selected but no clips are marked */}
         {copyTimestampScope === 'marked' && markedCount === 0 && (
-          <div className="timestamp-menu-empty-notice" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#ff1e27' }}>
-            <AlertTriangle size={14} color="#ff1e27" /> {t.results.noMarkedClipsNotice}
+          <div className="timestamp-menu-empty-notice" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: '#f87171' }}>
+            <AlertTriangle size={14} color="#f87171" /> {t.results.noMarkedClipsNotice}
           </div>
         )}
 
@@ -248,7 +248,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
           disabled={copyTimestampScope === 'marked' && markedCount === 0}
           style={copyTimestampScope === 'marked' && markedCount === 0 ? { opacity: 0.45, cursor: 'not-allowed' } : undefined}
         >
-          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--secondary)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
             {t.results.copyFormatOnlyTimestamps}
           </span>
           <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
@@ -263,7 +263,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
           disabled={copyTimestampScope === 'marked' && markedCount === 0}
           style={copyTimestampScope === 'marked' && markedCount === 0 ? { opacity: 0.45, cursor: 'not-allowed' } : undefined}
         >
-          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--secondary)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
             {t.results.copyFormatWithTitles}
           </span>
           <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
@@ -278,7 +278,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
           disabled={copyTimestampScope === 'marked' && markedCount === 0}
           style={copyTimestampScope === 'marked' && markedCount === 0 ? { opacity: 0.45, cursor: 'not-allowed' } : undefined}
         >
-          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--secondary)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
             {t.results.copyFormatYoutube}
           </span>
           <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
@@ -299,7 +299,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
               <section
                 className="history-highlight-panel"
                 aria-label="Previously analyzed clips"
-                style={{ marginTop: 0, marginBottom: 0, borderRadius: 'var(--radius-md)', border: '1px solid #322a2c', borderLeft: '3px solid #d8402f', background: '#181416' }}
+                style={{ marginTop: 0, marginBottom: 0, borderRadius: 'var(--radius-md)', border: '1px solid #26262a', borderLeft: '3px solid #5a5a62', background: '#141415' }}
               >
                 {/* Header Row */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
@@ -307,21 +307,21 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                     style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', userSelect: 'none' }}
                     onClick={() => setShowHistory(h => !h)}
                   >
-                    <span style={{ fontSize: '1.4rem', color: '#d8402f', textShadow: '0 0 10px rgba(216, 64, 47, 0.7)', fontFamily: 'var(--font-mono)', fontWeight: 800 }}>&gt;_</span>
+                    <span style={{ fontSize: '1.4rem', color: 'var(--text-primary)', textShadow: 'none', fontFamily: 'var(--font-mono)', fontWeight: 800 }}>&gt;_</span>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                           {t.form.previouslyAnalyzed}
                         </h3>
                         <span style={{
-                          background: 'rgba(216, 64, 47, 0.15)',
-                          color: '#d8402f',
+                          background: 'rgba(255, 255, 255, 0.06)',
+                          color: 'var(--text-primary)',
                           fontSize: '0.75rem',
                           fontWeight: 700,
                           padding: '0.15rem 0.65rem',
                           borderRadius: 'var(--radius-md)',
-                          border: '1px solid #d8402f',
-                          boxShadow: '0 0 8px rgba(216, 64, 47, 0.35)'
+                          border: '1px solid #5a5a62',
+                          boxShadow: 'none'
                         }}>
                           {history.length}
                         </span>
@@ -345,7 +345,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         placeholder={t.form.searchHistoryPlaceholder}
                         value={historySearchQuery}
                         onChange={(e) => setHistorySearchQuery(e.target.value)}
-                        style={{ paddingRight: historySearchQuery ? '2rem' : '0.85rem', borderRadius: 'var(--radius-md)', background: '#120f10', border: '1px solid #322a2c', fontWeight: 400 }}
+                        style={{ paddingRight: historySearchQuery ? '2rem' : '0.85rem', borderRadius: 'var(--radius-md)', background: '#0e0e0f', border: '1px solid #26262a', fontWeight: 400 }}
                       />
                       {historySearchQuery && (
                         <button
@@ -377,12 +377,12 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         background: 'rgba(255, 30, 39, 0.12)',
                         padding: '0.25rem 0.55rem',
                         borderRadius: 'var(--radius-md)',
-                        border: '1px solid #ff1e27',
+                        border: '1px solid #f87171',
                         animation: 'fadeIn 0.2s ease',
-                        boxShadow: '0 0 10px rgba(255, 30, 39, 0.25)'
+                        boxShadow: 'none'
                       }}>
-                        <span style={{ fontSize: '0.74rem', color: '#ff1e27', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                          <AlertTriangle size={13} color="#ff1e27" />
+                        <span style={{ fontSize: '0.74rem', color: '#f87171', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                          <AlertTriangle size={13} color="#f87171" />
                           {t.form.areYouSure}
                         </span>
                         <button
@@ -394,8 +394,8 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                           style={{
                             fontSize: '0.74rem',
                             color: '#fff',
-                            background: '#ff1e27',
-                            border: '1px solid #ff1e27',
+                            background: '#f87171',
+                            border: '1px solid #f87171',
                             borderRadius: 'var(--radius-md)',
                             padding: '0.25rem 0.55rem',
                             cursor: 'pointer',
@@ -434,9 +434,9 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         onClick={() => setConfirmClearAll(true)}
                         style={{
                           fontSize: '0.75rem',
-                          color: '#ff1e27',
+                          color: '#f87171',
                           background: 'rgba(255, 30, 39, 0.12)',
-                          border: '1px solid #ff1e27',
+                          border: '1px solid #f87171',
                           borderRadius: 'var(--radius-md)',
                           padding: '0.45rem 0.75rem',
                           cursor: 'pointer',
@@ -457,8 +457,8 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                       type="button"
                       onClick={() => setShowHistory(h => !h)}
                       style={{
-                        background: '#120f10',
-                        border: '1px solid #322a2c',
+                        background: '#0e0e0f',
+                        border: '1px solid #26262a',
                         color: 'var(--text-secondary)',
                         borderRadius: 'var(--radius-md)',
                         padding: '0.45rem 0.7rem',
@@ -485,7 +485,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         <button
                           type="button"
                           onClick={() => setHistorySearchQuery('')}
-                          style={{ background: 'none', border: 'none', color: '#d8402f', cursor: 'pointer', fontSize: '0.78rem', textDecoration: 'underline' }}
+                          style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '0.78rem', textDecoration: 'underline' }}
                         >
                           {t.form.clearSearch}
                         </button>
@@ -500,7 +500,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         borderRadius: 'var(--radius-md)',
                         border: '1px dashed rgba(255, 255, 255, 0.1)'
                       }}>
-                        <span style={{ fontSize: '1.75rem', display: 'block', marginBottom: '0.5rem', color: '#d8402f' }}>&gt;_</span>
+                        <span style={{ fontSize: '1.75rem', display: 'block', marginBottom: '0.5rem', color: 'var(--text-primary)' }}>&gt;_</span>
                         <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                           {t.form.noHistoryMatch}
                         </p>
@@ -511,9 +511,9 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                             style={{
                               marginTop: '0.75rem',
                               fontSize: '0.78rem',
-                              background: 'rgba(216, 64, 47, 0.15)',
-                              border: '1px solid #d8402f',
-                              color: '#d8402f',
+                              background: 'rgba(255, 255, 255, 0.06)',
+                              border: '1px solid #5a5a62',
+                              color: 'var(--text-primary)',
                               borderRadius: 'var(--radius-md)',
                               padding: '0.35rem 0.8rem',
                               cursor: 'pointer'
@@ -535,7 +535,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                               key={`${entry.video_id}_${entry.duration_pref}_${entry.range_suffix || ''}`}
                               className="history-entry-card"
                               onClick={() => loadFromHistory(entry)}
-                              style={{ borderRadius: 'var(--radius-md)', background: '#120f10', border: '1px solid #322a2c' }}
+                              style={{ borderRadius: 'var(--radius-md)', background: '#0e0e0f', border: '1px solid #26262a' }}
                             >
                               {/* Thumbnail with overlay duration badge */}
                               <div style={{ position: 'relative', flexShrink: 0 }}>
@@ -576,7 +576,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                   {entry.title}
                                 </div>
                                 <div style={{ display: 'flex', gap: '0.65rem', marginTop: '0.25rem', fontSize: '0.74rem', color: 'var(--text-muted)', flexWrap: 'wrap', alignItems: 'center' }}>
-                                  <span style={{ color: '#00ff66', fontWeight: 600 }}>{t.form.clipsCountMeta(entry.clip_count)}</span>
+                                  <span style={{ color: '#34d399', fontWeight: 600 }}>{t.form.clipsCountMeta(entry.clip_count)}</span>
                                   <span>•</span>
                                   <span> {entry.duration_pref === 'auto' ? 'Auto' : entry.duration_pref}</span>
                                   <span>•</span>
@@ -588,12 +588,12 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       onClick={(e) => e.stopPropagation()}
-                                      style={{ color: '#00ff66', textDecoration: 'none', opacity: 0.9, fontWeight: 600 }}
+                                      style={{ color: '#34d399', textDecoration: 'none', opacity: 0.9, fontWeight: 600 }}
                                     >
                                       -&gt; Google Drive
                                     </a>
                                   ) : entry.source_type === 'upload' ? (
-                                    <span style={{ color: '#00e5ff', opacity: 0.9, fontWeight: 600 }}>
+                                    <span style={{ color: '#d4d4d8', opacity: 0.9, fontWeight: 600 }}>
                                       Local Video
                                     </span>
                                   ) : (
@@ -602,7 +602,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       onClick={(e) => e.stopPropagation()}
-                                      style={{ color: '#ff1e27', textDecoration: 'none', opacity: 0.9, fontWeight: 600 }}
+                                      style={{ color: '#f87171', textDecoration: 'none', opacity: 0.9, fontWeight: 600 }}
                                     >
                                       -&gt; YouTube
                                     </a>
@@ -611,13 +611,13 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
 
                                 {/* Matched clip/quote search preview */}
                                 {matchedClip && (
-                                  <div style={{ fontSize: '0.72rem', color: '#d8402f', marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                                  <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                                     <span style={{ fontWeight: 600 }}>{t.form.matchedClipLabel}:</span>
                                     <span style={{ fontStyle: 'italic', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>"{matchedClip}"</span>
                                   </div>
                                 )}
                                 {matchedQuote && (
-                                  <div style={{ fontSize: '0.72rem', color: '#00e5ff', marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                                  <div style={{ fontSize: '0.72rem', color: '#d4d4d8', marginTop: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                                     <span style={{ fontWeight: 600 }}>{t.form.matchedQuoteLabel}:</span>
                                     <span style={{ fontStyle: 'italic', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>"{matchedQuote}"</span>
                                   </div>
@@ -631,8 +631,8 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                   onClick={(e) => { e.stopPropagation(); loadFromHistory(entry); }}
                                   style={{
                                     background: 'rgba(0, 229, 255, 0.15)',
-                                    border: '1px solid #00e5ff',
-                                    color: '#00e5ff',
+                                    border: '1px solid #d4d4d8',
+                                    color: '#d4d4d8',
                                     borderRadius: 'var(--radius-md)',
                                     padding: '0.35rem 0.75rem',
                                     fontSize: '0.75rem',
@@ -643,7 +643,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                     gap: '0.35rem'
                                   }}
                                 >
-                                  <Play size={12} fill="#00e5ff" />
+                                  <Play size={12} fill="#d4d4d8" />
                                   {t.form.loadVideo}
                                 </button>
                                 <button
@@ -652,7 +652,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                   style={{
                                     background: 'rgba(255, 30, 39, 0.12)',
                                     border: '1px solid rgba(255, 30, 39, 0.35)',
-                                    color: '#ff1e27',
+                                    color: '#f87171',
                                     borderRadius: 'var(--radius-md)',
                                     padding: '0.35rem 0.55rem',
                                     cursor: 'pointer',
@@ -708,7 +708,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                       <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'none', letterSpacing: '0.05em' }}>
                         {t.loading.pipelineCompletion}
                       </span>
-                      <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--primary)', fontVariantNumeric: 'tabular-nums' }}>
+                      <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums' }}>
                         {overallProgress}%
                       </span>
                     </div>
@@ -908,9 +908,9 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         alignItems: 'center',
                         gap: '0.45rem',
                         transition: 'all 0.2s ease',
-                        boxShadow: '0 0 10px rgba(255, 30, 39, 0.15)'
+                        boxShadow: 'none'
                       }}
-                      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,30,39,0.2)'; e.currentTarget.style.borderColor = '#ff1e27'; }}
+                      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,30,39,0.2)'; e.currentTarget.style.borderColor = '#f87171'; }}
                       onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,30,39,0.08)'; e.currentTarget.style.borderColor = 'rgba(255,30,39,0.4)'; }}
                     >
                       <X size={14} />
@@ -926,7 +926,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         padding: '0.65rem 0.95rem',
                         background: 'rgba(245, 158, 11, 0.08)',
                         border: '1px solid rgba(245, 158, 11, 0.35)',
-                        color: '#facc15',
+                        color: '#f59e0b',
                         fontSize: '0.76rem',
                         lineHeight: '1.5',
                         textAlign: 'left',
@@ -1020,8 +1020,8 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                             padding: '0.55rem 1rem',
                             borderRadius: 'var(--radius-md)',
                             cursor: 'pointer',
-                            background: '#181416',
-                            border: '1px solid #322a2c',
+                            background: '#141415',
+                            border: '1px solid #26262a',
                             color: 'var(--text-primary)',
                             textTransform: 'none',
                             letterSpacing: '0.04em',
@@ -1049,8 +1049,8 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                             borderRadius: 'var(--radius-md)',
                             cursor: isDownloadingRaw ? 'wait' : 'pointer',
                             background: 'rgba(0, 229, 255, 0.15)',
-                            border: '1px solid #00e5ff',
-                            color: '#00e5ff',
+                            border: '1px solid #d4d4d8',
+                            color: '#d4d4d8',
                             textTransform: 'none',
                             letterSpacing: '0.04em',
                             fontWeight: 700
@@ -1078,7 +1078,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                           <div className="progress-card-header">
                             <span className="progress-card-title">
                               {rawDownloadProgress.status === 'ready' ? (
-                                <span style={{ color: '#4ade80' }}>✓ {t.rawDownload.readyBadge}</span>
+                                <span style={{ color: '#34d399' }}>✓ {t.rawDownload.readyBadge}</span>
                               ) : (
                                 <>
                                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="spinner-icon">
@@ -1121,7 +1121,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                               className="progress-fill-bar"
                               style={{
                                 width: `${Math.min(100, Math.max(0, rawDownloadProgress.percent))}%`,
-                                background: rawDownloadProgress.status === 'ready' ? '#22c55e' : undefined
+                                background: rawDownloadProgress.status === 'ready' ? '#34d399' : undefined
                               }}
                             />
                           </div>
@@ -1147,7 +1147,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                     {/* AI Summary card */}
                     <div className="glass-panel" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                       <div>
-                        <h3 style={{ fontSize: '1.05rem', color: 'var(--primary)', marginBottom: '0.5rem', textTransform: 'none', letterSpacing: '0.05em' }}>{t.results.videoSummary}</h3>
+                        <h3 style={{ fontSize: '1.05rem', color: 'var(--text-primary)', marginBottom: '0.5rem', textTransform: 'none', letterSpacing: '0.05em' }}>{t.results.videoSummary}</h3>
                         {(() => {
                           const { text, hashtags } = extractHashtagsAndText(result.summary);
                           return (
@@ -1182,7 +1182,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
 
                       <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '1rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                          <h3 style={{ fontSize: '1.05rem', color: 'var(--secondary)', margin: 0, textTransform: 'none', letterSpacing: '0.05em' }}>
+                          <h3 style={{ fontSize: '1.05rem', color: 'var(--text-primary)', margin: 0, textTransform: 'none', letterSpacing: '0.05em' }}>
                             {t.results.generatedClipsOverview(result.clips.length)}
                           </h3>
                           <div style={{ position: 'relative', display: 'inline-block' }}>
@@ -1304,8 +1304,8 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                       flexDirection: 'column',
                       gap: '1.25rem',
                       maxHeight: leftPanelHeight ? `${leftPanelHeight}px` : '80vh',
-                      background: '#181416',
-                      border: '1px solid #322a2c',
+                      background: '#141415',
+                      border: '1px solid #26262a',
                       borderRadius: 'var(--radius-md)',
                       padding: '1.25rem',
                       overflowY: 'auto'
@@ -1326,15 +1326,15 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         padding: '0.6rem 1rem',
                         borderRadius: 'var(--radius-md)',
                         background: '#0e0e14',
-                        border: '1px solid #322a2c',
+                        border: '1px solid #26262a',
                         fontSize: '0.8rem',
                         color: 'var(--text-secondary)',
                         flexWrap: 'wrap'
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                          <Bot size={15} color="var(--primary)" />
+                          <Bot size={15} color="var(--text-secondary)" />
                           <span>{t.results.aiModelBadge}</span>
-                          <strong style={{ color: 'var(--primary)', fontWeight: 600 }}>
+                          <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
                             {result.model || selectedModel}
                           </strong>
                         </div>
@@ -1348,7 +1348,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                           <Bookmark size={14} color="var(--secondary)" />
                           <span>{t.results.markedClipsBadge}</span>
-                          <strong style={{ color: 'var(--secondary)', fontWeight: 600 }}>
+                          <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
                             {(result.clips || []).filter(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]).length}
                           </strong>
                         </div>
@@ -1414,7 +1414,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                 alignItems: 'center',
                                 gap: '0.3rem',
                                 transition: 'var(--transition-smooth)',
-                                boxShadow: (result.clips || []).every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]) ? '0 0 8px rgba(255, 51, 102, 0.25)' : '0 0 8px rgba(176, 38, 255, 0.25)'
+                                boxShadow: (result.clips || []).every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`]) ? 'none' : 'none'
                               }}
                             >
                               {(result.clips || []).every(clip => !!markedClips[`${clip.start_time}_${clip.end_time}`])
@@ -1566,12 +1566,12 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                       fontSize: '0.65rem',
                                       fontWeight: 700,
                                       fontFamily: 'var(--font-mono)',
-                                      color: '#d8402f',
-                                      background: 'rgba(216, 64, 47, 0.12)',
+                                      color: 'var(--text-primary)',
+                                      background: 'rgba(255, 255, 255, 0.06)',
                                       padding: '0.15rem 0.4rem',
                                       borderRadius: 'var(--radius-md)',
-                                      border: '1px solid #d8402f',
-                                      boxShadow: '0 0 6px rgba(216, 64, 47, 0.3)'
+                                      border: '1px solid #5a5a62',
+                                      boxShadow: 'none'
                                     }}>
                                       {t.results.markedBadge}
                                     </div>
@@ -1662,7 +1662,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                     background: '#d8402f',
                                     color: '#000000',
                                     fontWeight: 700,
-                                    border: '1px solid #d8402f',
+                                    border: '1px solid #5a5a62',
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '0.35rem'
@@ -1722,7 +1722,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                 <button
                                   type="button"
                                   className="form-input"
-                                  style={{ padding: '0.35rem 0.65rem', fontSize: '0.76rem', width: 'auto', borderRadius: 'var(--radius-md)', cursor: 'pointer', background: '#181416', border: '1px solid #322a2c', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                                  style={{ padding: '0.35rem 0.65rem', fontSize: '0.76rem', width: 'auto', borderRadius: 'var(--radius-md)', cursor: 'pointer', background: '#141415', border: '1px solid #26262a', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     setTrimmerClip(clip);
@@ -1735,7 +1735,7 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                 <button
                                   type="button"
                                   className="form-input"
-                                  style={{ padding: '0.35rem 0.65rem', fontSize: '0.76rem', width: 'auto', borderRadius: 'var(--radius-md)', cursor: 'pointer', background: '#181416', border: '1px solid #322a2c', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                                  style={{ padding: '0.35rem 0.65rem', fontSize: '0.76rem', width: 'auto', borderRadius: 'var(--radius-md)', cursor: 'pointer', background: '#141415', border: '1px solid #26262a', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
                                   onClick={(e) => handleCopyTimestamp(clip, e)}
                                   title={t.results.copyTimestampTooltip}
                                 >
@@ -1745,14 +1745,14 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                 <button
                                   type="button"
                                   className="form-input"
-                                  style={{ padding: '0.35rem 0.65rem', fontSize: '0.76rem', width: 'auto', borderRadius: 'var(--radius-md)', cursor: 'pointer', background: '#181416', border: '1px solid #322a2c', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                                  style={{ padding: '0.35rem 0.65rem', fontSize: '0.76rem', width: 'auto', borderRadius: 'var(--radius-md)', cursor: 'pointer', background: '#141415', border: '1px solid #26262a', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
                                   onClick={(e) => handleCopyClip(clip, e)}
                                 >
                                   <Copy size={12} />
                                   {t.results.copyDetails}
                                 </button>
                                 <span
-                                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.74rem', color: 'var(--primary)', fontWeight: 500, cursor: 'pointer', userSelect: 'none', marginLeft: '0.15rem' }}
+                                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.74rem', color: 'var(--text-primary)', fontWeight: 500, cursor: 'pointer', userSelect: 'none', marginLeft: '0.15rem' }}
                                 >
                                   {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                                   {isExpanded ? t.results.hideTranscript : t.results.showTranscript}
@@ -1828,9 +1828,9 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
                                 <div
                                   className="transcript-box"
                                   onClick={(e) => e.stopPropagation()} /* Prevents collapse */
-                                  style={{ borderRadius: 'var(--radius-md)', background: '#120f10', border: '1px solid #322a2c' }}
+                                  style={{ borderRadius: 'var(--radius-md)', background: '#0e0e0f', border: '1px solid #26262a' }}
                                 >
-                                  <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--primary)', marginBottom: '0.25rem', textTransform: 'none' }}>{t.results.transcriptTitle}</div>
+                                  <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.25rem', textTransform: 'none' }}>{t.results.transcriptTitle}</div>
                                   {clip.transcript}
                                 </div>
                               )}
@@ -1846,8 +1846,8 @@ export const RecommendedClipsTab: React.FC<RecommendedClipsTabProps> = ({
 
             {/* If no video selected and no history in Tab 02 */}
             {!result && history.length === 0 && (
-              <div className="glass-panel" style={{ padding: '3.5rem 2rem', textAlign: 'center', borderRadius: 'var(--radius-md)', background: '#181416', border: '1px solid #322a2c' }}>
-                <span style={{ fontSize: '2rem', color: '#d8402f', display: 'block', marginBottom: '1rem', fontFamily: 'var(--font-mono)', fontWeight: 800 }}>&gt;_</span>
+              <div className="glass-panel" style={{ padding: '3.5rem 2rem', textAlign: 'center', borderRadius: 'var(--radius-md)', background: '#141415', border: '1px solid #26262a' }}>
+                <span style={{ fontSize: '2rem', color: 'var(--text-primary)', display: 'block', marginBottom: '1rem', fontFamily: 'var(--font-mono)', fontWeight: 800 }}>&gt;_</span>
                 <h3 style={{ fontSize: '1.1rem', color: '#fff', marginBottom: '0.5rem', fontWeight: 600 }}>Belum Ada Klip yang Dianalisis</h3>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '1.5rem' }}>Silakan masukkan URL YouTube, link Google Drive, atau unggah video di Tab 01 // SOURCE.</p>
                 <button
