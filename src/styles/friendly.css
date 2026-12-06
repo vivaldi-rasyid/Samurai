@@ -85,23 +85,25 @@ input:focus, select:focus, textarea:focus, .form-input:focus {
    Results & Studio screens
    ========================================================================== */
 
-/* More rounded surfaces */
+/* More rounded surfaces (only larger containers; small icons/shapes are left alone) */
 [class*="dropzone"], [class*="dropdown"], [class*="toolbar"], [class*="-item"],
-[class*="-row"], [class*="-group"], [class*="-grid"] > div, [class*="-box"],
-[class*="-bar"]:not([class*="progress"]):not([class*="scroll"]), [class*="select"],
-[class*="-tag"], [class*="-overlay"], [class*="phone-wireframe"], .transcript-box,
-.clip-card, .history-entry-card, .studio-section, .studio-modal-card {
+[class*="select"], [class*="-overlay"]:not(.studio-preview-click-overlay),
+.transcript-box, .clip-card, .history-entry-card, .studio-section, .studio-modal-card {
   border-radius: var(--radius-md);
 }
 .clip-card, .history-entry-card, .studio-section, .studio-modal-card,
 .custom-confirm-modal-card, [class*="dropzone"] { border-radius: var(--radius-lg); }
 
+/* Small geometric shapes keep tight corners so they still read as their format */
+.aspect-icon-box { border-radius: 4px; }
+.aspect-icon-box::after { border-radius: 2px; }
+.wireframe-pip-box, .wireframe-split-cam-box, .wireframe-content-box,
+.wireframe-title-overlay, .wireframe-caption-overlay { border-radius: 4px; }
+
 /* Progress bars: pill-shaped */
 [class*="progress-track"], [class*="progress-fill"], [class*="mini-bar"],
 .step-mini-bar-track, .step-mini-bar-fill { border-radius: 999px; }
 
-/* Keep inner elements of pills/rows from showing square corners */
-[class*="-item"] > *, [class*="-card"] > img { border-radius: inherit; }
 
 /* Cards: softer separation, gentle hover lift */
 .clip-card, .history-entry-card, .caption-style-card, .hardware-option-card {
