@@ -150,6 +150,12 @@ export interface RenderSettings {
   bgmFileName?: string;
   bgmVolume?: number; // 0 to 100%
   bgmStartOffset?: number; // seconds from start of audio track
+  // Outro template (appended at the end of every rendered clip)
+  outroEnabled?: boolean;
+  outroFilePath?: string;
+  outroFileName?: string;
+  outroDuration?: number; // seconds
+  outroShowWatermark?: boolean;
   // Hook SFX
   hookSfxEnabled?: boolean;
   hookSfxFilePath?: string;

@@ -14,7 +14,8 @@ import {
   FileCode,
   Play,
   Pause,
-  DownloadCloud
+  DownloadCloud,
+  Film,
 } from 'lucide-react';
 import { useLanguage } from '../locales';
 import { resilientFetch } from '../utils/api';
@@ -486,6 +487,16 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
 
   // Original Voice Audio Boost (0% - 200%, default 100%)
   const [originalAudioVolume, setOriginalAudioVolume] = useState<number>(() => getSavedStudioPreferences().originalAudioVolume ?? DEFAULT_STUDIO_PREFS.originalAudioVolume);
+
+  // Outro template state (remembered between sessions, off by default)
+  const [outroEnabled, setOutroEnabled] = useState<boolean>(() => { try { return JSON.parse(localStorage.getItem('cheat_clip_outro') || '{}').enabled === true; } catch { return false; } });
+  const [outroFilePath, setOutroFilePath] = useState<string>(() => { try { return JSON.parse(localStorage.getItem('cheat_clip_outro') || '{}').filePath || ''; } catch { return ''; } });
+  const [outroFileName, setOutroFileName] = useState<string>(() => { try { return JSON.parse(localStorage.getItem('cheat_clip_outro') || '{}').fileName || ''; } catch { return ''; } });
+  const [outroDuration, setOutroDuration] = useState<number>(() => { try { return Number(JSON.parse(localStorage.getItem('cheat_clip_outro') || '{}').duration) || 0; } catch { return 0; } });
+  const [outroHasAudio, setOutroHasAudio] = useState<boolean>(true);
+  const [outroShowWatermark, setOutroShowWatermark] = useState<boolean>(() => { try { return JSON.parse(localStorage.getItem('cheat_clip_outro') || '{}').showWatermark === true; } catch { return false; } });
+  const [isUploadingOutro, setIsUploadingOutro] = useState<boolean>(false);
+  const [isOutroDragging, setIsOutroDragging] = useState<boolean>(false);
 
   // Background Music (BGM) state
   const [bgmEnabled, setBgmEnabled] = useState<boolean>(false);
@@ -1350,6 +1361,65 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     }
   };
 
+  // Outro handlers
+  useEffect(() => {
+    try {
+      localStorage.setItem('cheat_clip_outro', JSON.stringify({
+        enabled: outroEnabled, filePath: outroFilePath, fileName: outroFileName,
+        duration: outroDuration, showWatermark: outroShowWatermark,
+      }));
+    } catch { /* storage unavailable */ }
+  }, [outroEnabled, outroFilePath, outroFileName, outroDuration, outroShowWatermark]);
+
+  // Forget a saved outro whose file no longer exists on disk
+  useEffect(() => {
+    if (!outroFilePath) return;
+    fetch(`/api/outro-info?file_path=${encodeURIComponent(outroFilePath)}`)
+      .then(async res => {
+        if (res.status === 404) {
+          setOutroFilePath(''); setOutroFileName(''); setOutroDuration(0); setOutroEnabled(false);
+        } else if (res.ok) {
+          const d = await res.json();
+          setOutroDuration(d.duration || 0);
+          setOutroHasAudio(!!d.has_audio);
+        }
+      })
+      .catch(() => { /* backend offline, keep the saved values */ });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const uploadOutroFile = async (file: File) => {
+    if (!file) return;
+    setIsUploadingOutro(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch('/api/upload-outro', { method: 'POST', body: formData });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail || 'upload failed');
+      }
+      const data = await res.json();
+      setOutroFileName(data.filename || file.name);
+      setOutroFilePath(data.file_path);
+      setOutroDuration(data.duration || 0);
+      setOutroHasAudio(!!data.has_audio);
+      setOutroEnabled(true);
+    } catch (err) {
+      console.error('Outro upload error:', err);
+      alert(t.studio.outroUploadError);
+    } finally {
+      setIsUploadingOutro(false);
+    }
+  };
+
+  const handleRemoveOutro = () => {
+    setOutroEnabled(false);
+    setOutroFilePath('');
+    setOutroFileName('');
+    setOutroDuration(0);
+  };
+
   // Background Music handlers
   const uploadBgmFile = async (file: File) => {
     if (!file) return;
@@ -2011,6 +2081,12 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
       bgmFileName,
       bgmVolume,
       bgmStartOffset,
+      // Outro template
+      outroEnabled: outroEnabled && !!outroFilePath,
+      outroFilePath,
+      outroFileName,
+      outroDuration,
+      outroShowWatermark: outroShowWatermark && watermarkEnabled,
       // Hook SFX
       hookSfxEnabled: !!hookSfxFilePath,
       hookSfxFilePath,
@@ -4339,7 +4415,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               <span className="group-title">{t.studio.renderModeTitle}</span>
               {renderMode === 'merged' && (
                 <span className="group-badge" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                  {t.studio.compilationSegmentsSummary(selectedClips.length, totalSelectedDuration)}
+                  {t.studio.compilationSegmentsSummary(selectedClips.length, totalSelectedDuration + (outroEnabled && outroFilePath ? Math.round(outroDuration) : 0))}
                 </span>
               )}
             </div>
@@ -4400,6 +4476,106 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 </p>
               </div>
             )}
+          </div>
+
+          {/* Outro video template (appended at the end, hard cut) */}
+          <div id="studio-sec-outro" className="studio-card-group group-outro">
+            <div className="group-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <span className="group-title">{t.studio.outroTitle}</span>
+                {outroFilePath && (
+                  <label style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer' }} title={t.studio.outroToggleLabel}>
+                    <input
+                      type="checkbox"
+                      checked={outroEnabled}
+                      onChange={e => setOutroEnabled(e.target.checked)}
+                      style={{ accentColor: 'var(--primary)', width: '16px', height: '16px', cursor: 'pointer' }}
+                    />
+                  </label>
+                )}
+              </div>
+              <span className="group-badge" style={{ color: outroEnabled && outroFilePath ? '#10b981' : 'var(--text-muted)' }}>
+                {outroEnabled && outroFilePath ? t.studio.outroActiveBadge : t.studio.outroOptionalBadge}
+              </span>
+            </div>
+
+            <div className="bgm-control-card">
+              {!outroFilePath ? (
+                <label
+                  className={`bgm-dropzone ${isOutroDragging ? 'drag-over' : ''}`}
+                  onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setIsOutroDragging(true); }}
+                  onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsOutroDragging(false); }}
+                  onDrop={(e) => {
+                    e.preventDefault(); e.stopPropagation(); setIsOutroDragging(false);
+                    const f = e.dataTransfer.files?.[0];
+                    if (f) uploadOutroFile(f);
+                  }}
+                >
+                  <input
+                    type="file"
+                    accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm"
+                    onChange={e => { const f = e.target.files?.[0]; if (f) uploadOutroFile(f); e.target.value = ''; }}
+                    style={{ display: 'none' }}
+                    disabled={isUploadingOutro}
+                  />
+                  <div className="dropzone-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {isUploadingOutro ? <RefreshCw size={20} className="spinner-icon" /> : <Film size={20} color="var(--text-secondary)" />}
+                  </div>
+                  <div className="dropzone-text">
+                    <span className="dropzone-main-text">
+                      {isUploadingOutro ? t.studio.outroUploading : isOutroDragging ? t.studio.outroDropActive : t.studio.outroUploadMain}
+                    </span>
+                    <span className="dropzone-sub-text">{t.studio.outroUploadSub}</span>
+                  </div>
+                </label>
+              ) : (
+                <div className="bgm-active-file-row">
+                  <div className="bgm-info">
+                    <span className="bgm-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Film size={16} color="var(--text-secondary)" />
+                    </span>
+                    <div className="bgm-details">
+                      <span className="bgm-filename" title={outroFileName}>{outroFileName}</span>
+                      <span className="bgm-status-tag">
+                        {t.studio.outroDuration(Math.round(outroDuration * 10) / 10)}
+                        {!outroHasAudio ? ` · ${t.studio.outroNoAudioTag}` : ''}
+                        {outroEnabled ? ` · ${renderMode === 'merged' ? t.studio.outroMergedNote(Math.round(outroDuration)) : t.studio.outroPerClipNote(Math.round(outroDuration))}` : ''}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="bgm-actions">
+                    <label className="bgm-preview-btn" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', width: 'auto', padding: '0 0.6rem' }}>
+                      {isUploadingOutro ? <RefreshCw size={12} className="spinner-icon" /> : t.studio.outroReplace}
+                      <input
+                        type="file"
+                        accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm"
+                        onChange={e => { const f = e.target.files?.[0]; if (f) uploadOutroFile(f); e.target.value = ''; }}
+                        style={{ display: 'none' }}
+                        disabled={isUploadingOutro}
+                      />
+                    </label>
+                    <button type="button" className="bgm-remove-btn" onClick={handleRemoveOutro} title={t.studio.outroRemove}>✕</button>
+                  </div>
+                </div>
+              )}
+
+              {outroFilePath && (
+                <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', marginTop: '0.9rem', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={outroShowWatermark}
+                    onChange={e => setOutroShowWatermark(e.target.checked)}
+                    disabled={!watermarkEnabled}
+                    style={{ accentColor: 'var(--primary)', width: '15px', height: '15px', marginTop: '2px' }}
+                  />
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                    {t.studio.outroShowWatermark}
+                    <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: '0.74rem' }}>{t.studio.outroShowWatermarkHint}</span>
+                  </span>
+                </label>
+              )}
+              <div style={{ marginTop: '0.75rem', fontSize: '0.74rem', color: 'var(--text-muted)' }}>{t.studio.outroHint}</div>
+            </div>
           </div>
 
           {/* 9. Selected Clips Checklist */}
@@ -5059,6 +5235,19 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   </div>
                 )}
 
+                {/* Outro indicator: the outro is added at the end of the export, it is not played here */}
+                {outroEnabled && outroFilePath && (
+                  <div
+                    style={{
+                      position: 'absolute', left: '8px', bottom: '8px', zIndex: 26, pointerEvents: 'none',
+                      background: 'rgba(11,11,12,0.78)', color: '#f4f4f5', fontSize: '10px',
+                      padding: '2px 6px', borderRadius: '3px',
+                    }}
+                  >
+                    {t.studio.outroPreviewTag(Math.round(outroDuration))}
+                  </div>
+                )}
+
                 {/* Real-time Watermark Overlay */}
                 {watermarkEnabled && (
                   <div
@@ -5498,7 +5687,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
             ) : selectedClips.length === 0 ? (
               <>{t.studio.selectClipWarning}</>
             ) : renderMode === 'merged' ? (
-              <>{t.studio.mergedRenderCta(selectedClips.length, totalSelectedDuration)}</>
+              <>{t.studio.mergedRenderCta(selectedClips.length, totalSelectedDuration + (outroEnabled && outroFilePath ? Math.round(outroDuration) : 0))}</>
             ) : (
               <>
                 {t.studio.batchRenderCta(selectedClips.length)}

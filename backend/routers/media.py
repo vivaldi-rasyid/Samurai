@@ -519,6 +519,19 @@ async def upload_outro(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@router.get("/api/outro-info")
+async def outro_info(file_path: str):
+    """Check that a saved outro still exists and return its details (used to restore it after a restart)."""
+    p = Path(file_path)
+    if not p.exists() or not _is_safe_path(p):
+        raise HTTPException(status_code=404, detail="Outro file not found")
+    try:
+        info = await asyncio.to_thread(probe_media, str(p))
+    except Exception:
+        raise HTTPException(status_code=404, detail="Outro file cannot be read")
+    return {"duration": round(info["duration"], 2), "width": info["width"], "height": info["height"], "has_audio": info["has_audio"]}
+
+
 @router.post("/api/append-outro")
 async def append_outro_to_upload(
     file: UploadFile = File(...),

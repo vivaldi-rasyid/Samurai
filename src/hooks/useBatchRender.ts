@@ -4,6 +4,7 @@ import { hasStoredCookies, getStoredCookies } from '../utils/cookieUtils';
 import { buildCaptionChunksForClip } from '../services/captionUtils';
 import { renderClipWebCodecs, isWebCodecsGpuSupported } from '../services/webcodecsRenderer';
 import { renderClipClientSide, triggerBrowserDownload } from '../services/clientRenderer';
+import { appendOutroViaBackend } from '../services/outroClient';
 import type { RenderSettings, BatchRenderProgress, SourcePrepProgress, AnalyzeResponse } from '../types';
 
 export interface UseBatchRenderProps {
@@ -682,6 +683,10 @@ export function useBatchRender({
             };
           });
 
+          if (settings.outroEnabled && settings.outroFilePath) {
+            blob = await appendOutroViaBackend(blob, settings);
+          }
+
           const downloadBlobUrl = URL.createObjectURL(blob);
           triggerBrowserDownload(blob, `${filename}.mp4`);
 
@@ -812,6 +817,10 @@ export function useBatchRender({
             watermark_opacity: settings.watermarkOpacity !== undefined ? settings.watermarkOpacity : 80.0,
             watermark_x: settings.watermarkX !== undefined ? settings.watermarkX : 90.0,
             watermark_y: settings.watermarkY !== undefined ? settings.watermarkY : 8.0,
+            // Outro template
+            outro_enabled: Boolean(settings.outroEnabled && settings.outroFilePath),
+            outro_file_path: settings.outroFilePath || null,
+            outro_show_watermark: Boolean(settings.outroShowWatermark),
             // Hardware Acceleration / Encoder
             hardware_accel: settings.hardwareAccel || 'auto',
             // Multi-Segment Merged Highlight Video

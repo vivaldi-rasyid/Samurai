@@ -33,7 +33,7 @@ export const StudioSectionNav: React.FC<StudioSectionNavProps> = ({ activeKey, o
     { key: 'audio', label: t.studio.navAudio, icon: <Music size={ICON_SIZE} />, ids: ['bgm', 'sfx', 'audio-boost'] },
     { key: 'watermark', label: t.studio.navWatermark, icon: <Stamp size={ICON_SIZE} />, ids: ['watermark'] },
     { key: 'files', label: t.studio.navFiles, icon: <FileText size={ICON_SIZE} />, ids: ['filename', 'batch-titles'] },
-    { key: 'export', label: t.studio.navExport, icon: <Rocket size={ICON_SIZE} />, ids: ['export-mode', 'checklist', 'hw'] },
+    { key: 'export', label: t.studio.navExport, icon: <Rocket size={ICON_SIZE} />, ids: ['export-mode', 'outro', 'checklist', 'hw'] },
   ];
 
   return (
