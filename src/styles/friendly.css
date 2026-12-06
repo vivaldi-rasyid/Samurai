@@ -80,3 +80,74 @@ input:focus, select:focus, textarea:focus, .form-input:focus {
 ::-webkit-scrollbar-thumb { border: 2px solid var(--bg-main); border-radius: 999px; background: #353a4d; }
 ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 ::-webkit-scrollbar-track { border-left: 0; }
+
+/* ==========================================================================
+   Results & Studio screens
+   ========================================================================== */
+
+/* More rounded surfaces */
+[class*="dropzone"], [class*="dropdown"], [class*="toolbar"], [class*="-item"],
+[class*="-row"], [class*="-group"], [class*="-grid"] > div, [class*="-box"],
+[class*="-bar"]:not([class*="progress"]):not([class*="scroll"]), [class*="select"],
+[class*="-tag"], [class*="-overlay"], [class*="phone-wireframe"], .transcript-box,
+.clip-card, .history-entry-card, .studio-section, .studio-modal-card {
+  border-radius: var(--radius-md);
+}
+.clip-card, .history-entry-card, .studio-section, .studio-modal-card,
+.custom-confirm-modal-card, [class*="dropzone"] { border-radius: var(--radius-lg); }
+
+/* Progress bars: pill-shaped */
+[class*="progress-track"], [class*="progress-fill"], [class*="mini-bar"],
+.step-mini-bar-track, .step-mini-bar-fill { border-radius: 999px; }
+
+/* Keep inner elements of pills/rows from showing square corners */
+[class*="-item"] > *, [class*="-card"] > img { border-radius: inherit; }
+
+/* Cards: softer separation, gentle hover lift */
+.clip-card, .history-entry-card, .caption-style-card, .hardware-option-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.clip-card:hover, .history-entry-card:hover, .caption-style-card:hover, .hardware-option-card:hover {
+  border-color: var(--border-active);
+  background: var(--bg-surface-elevated);
+}
+
+/* Score / virality badges: readable, not shouty */
+.score-badge, .virality-mini-badge, .meta-badge, .history-badge-pill, .studio-tag, .pill-badge {
+  font-weight: 600; letter-spacing: 0; padding-inline: 0.6rem;
+}
+
+/* Timestamps and codes stay mono, but quieter */
+.timestamp-pill, .score-meta, .virality-mini-ts, .batch-clip-ts, .batch-title-ts {
+  font-family: var(--font-mono) !important; font-size: 0.78rem; letter-spacing: 0;
+}
+
+/* Section headings: sentence case, calm weight */
+.studio-main-heading, .studio-header-title, .studio-section-header, .preview-heading,
+.group-title, .recent-list-title { letter-spacing: -0.01em; text-transform: none; }
+
+/* Modals: soft backdrop and deeper elevation */
+.modal-backdrop, .custom-confirm-modal-overlay { backdrop-filter: blur(6px); }
+.studio-modal-card, .custom-confirm-modal-card {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+  border: 1px solid var(--border-active);
+}
+
+/* Primary render buttons: calm violet, white text */
+.big-render-cta, .studio-btn-render, .btn-confirm-purge {
+  font-weight: 700; letter-spacing: 0;
+}
+.big-render-cta, .studio-btn-render { color: #fff !important; }
+
+/* Toasts */
+.toast-msg { border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important; }
+
+/* Sliders: slightly roomier hit area */
+input[type="range"] { margin: 10px 0; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
