@@ -6,6 +6,7 @@ import { useLanguage } from './locales';
 
 import type { AnalyzeResponse, ViralClip } from './types';
 import { AppHeader } from './components/layout/AppHeader';
+import { SceneBackdrop } from './components/SceneBackdrop';
 import { WorkflowTabs } from './components/layout/WorkflowTabs';
 import { SourceInputTab } from './components/tabs/SourceInputTab';
 import { RecommendedClipsTab } from './components/tabs/RecommendedClipsTab';
@@ -448,7 +449,8 @@ export default function App({ onHome }: { onHome?: () => void } = {}) {
         onHome={onHome}
       />
 
-      <div className="app-container">
+      <SceneBackdrop tab={workflowTab} />
+      <div className="app-container" data-tab={workflowTab}>
         <WorkflowTabs
           workflowTab={workflowTab}
           setWorkflowTab={setWorkflowTab}

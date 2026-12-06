@@ -2039,7 +2039,8 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
 
   return (
     <section id="clip-studio-section" className="clip-studio-page-section glass-panel">
-      {/* Fancy Glowing Section Header */}
+      {/* Left sidebar: title, actions, clip picker and section menu */}
+      <aside className="studio-sidebar">
       <div className="studio-section-header">
         <div className="studio-header-left">
           <div>
@@ -2139,11 +2140,11 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           )}
         </div>
       </div>
+      <StudioSectionNav activeKey={studioSection} onChange={handleStudioSectionChange} />
+      </aside>
 
-      {/* Main Studio Grid: Controls (Left) + Real Image Live Preview (Right) */}
+      {/* Main Studio Grid: Controls (middle) + live preview (right) */}
       <div className="studio-workspace-grid">
-        {/* Far-left: section menu (scrolls to each setting group) */}
-        <StudioSectionNav activeKey={studioSection} onChange={handleStudioSectionChange} />
         {/* Middle Column: Interactive Controls */}
         <div className="studio-controls-pane" data-active-section={studioSection}>
           {/* 1. Canvas & Inner Aspect Ratio */}
