@@ -43,6 +43,7 @@ import type {
   FontItem,
   TranscriptLine,
 } from '../types';
+import { StudioSectionNav } from './StudioSectionNav';
 import { getFontWeightForFamily, getFontFamilyWithFallback, wrapTitleSmart } from '../services/captionUtils';
 
 interface CaptionWord {
@@ -2121,10 +2122,12 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
 
       {/* Main Studio Grid: Controls (Left) + Real Image Live Preview (Right) */}
       <div className="studio-workspace-grid">
-        {/* Left Column: Interactive Controls */}
+        {/* Far-left: section menu (scrolls to each setting group) */}
+        <StudioSectionNav />
+        {/* Middle Column: Interactive Controls */}
         <div className="studio-controls-pane">
           {/* 1. Canvas & Inner Aspect Ratio */}
-          <div className="studio-card-group group-canvas">
+          <div id="studio-sec-canvas" className="studio-card-group group-canvas">
             <div className="group-header">
               <span className="group-title">{t.studio.canvasTitle}</span>
               <span className="group-badge">{t.studio.canvasBadge}</span>
@@ -2349,7 +2352,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 3. Streamer Facecam Presets */}
-          <div className="studio-card-group group-facecam">
+          <div id="studio-sec-facecam" className="studio-card-group group-facecam">
             <div className="group-header">
               <span className="group-title">{t.studio.streamerTitle}</span>
             </div>
@@ -2433,7 +2436,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 4. Title / Hook Banner */}
-          <div className="studio-card-group group-title-banner">
+          <div id="studio-sec-title-banner" className="studio-card-group group-title-banner">
             <div className="group-header">
               <span className="group-title">{t.studio.titleBannerTitle}</span>
               <span className="group-badge">
@@ -2912,7 +2915,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 5. Subtitle Style & Font */}
-          <div className="studio-card-group group-subtitles">
+          <div id="studio-sec-subtitles" className="studio-card-group group-subtitles">
             <div className="group-header">
               <span className="group-title">{t.studio.subtitlesTitle}</span>
               <span className="group-badge success-badge">{t.studio.strictlyOneLine}</span>
@@ -3491,7 +3494,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 6. Background Music (BGM) */}
-          <div className="studio-card-group group-bgm">
+          <div id="studio-sec-bgm" className="studio-card-group group-bgm">
             <div className="group-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <span className="group-title">{t.studio.bgmTitle}</span>
@@ -3667,7 +3670,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 6. Hook Sound Effect (SFX) */}
-          <div className="studio-card-group group-sfx">
+          <div id="studio-sec-sfx" className="studio-card-group group-sfx">
             <div className="group-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span className="group-title">{t.studio.hookSfxTitle}</span>
               <span className="group-badge" style={{ color: hookSfxFilePath ? '#10b981' : 'var(--text-muted)', fontWeight: 500 }}>
@@ -3786,7 +3789,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 7. Original Clip Voice Audio Boost */}
-          <div className="studio-card-group group-audio-boost">
+          <div id="studio-sec-audio-boost" className="studio-card-group group-audio-boost">
             <div className="group-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <span className="group-title">{t.studio.rawAudioTitle}</span>
@@ -3837,7 +3840,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 8. Video Watermark Branding */}
-          <div className="studio-card-group group-watermark" style={!watermarkEnabled ? { padding: '1rem 1.4rem' } : undefined}>
+          <div id="studio-sec-watermark" className="studio-card-group group-watermark" style={!watermarkEnabled ? { padding: '1rem 1.4rem' } : undefined}>
             <div className="group-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: watermarkEnabled ? '0.85rem' : 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                 <span className="group-title" style={{ margin: 0 }}>{t.studio.watermarkTitle}</span>
@@ -4126,7 +4129,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* Video File Name Option */}
-          <div className="studio-card-group group-filename">
+          <div id="studio-sec-filename" className="studio-card-group group-filename">
             <div className="group-header">
               <span className="group-title">{t.studio.fileNameTitle}</span>
               <span className="group-badge">{t.studio.fileNameBadge}</span>
@@ -4177,7 +4180,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* Batch Clip Hook / Title Customizer for All Selected Clips */}
-          <div className="studio-card-group group-batch-titles">
+          <div id="studio-sec-batch-titles" className="studio-card-group group-batch-titles">
             <div className="group-header">
               <span className="group-title">{t.studio.batchClipTitlesTitle}</span>
               <span className="group-badge">
@@ -4310,7 +4313,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* Export Mode Switcher (Separate vs Merged Highlight Video) */}
-          <div className="studio-card-group export-mode-group group-export-mode">
+          <div id="studio-sec-export-mode" className="studio-card-group export-mode-group group-export-mode">
             <div className="group-header">
               <span className="group-title">{t.studio.renderModeTitle}</span>
               {renderMode === 'merged' && (
@@ -4379,7 +4382,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 9. Selected Clips Checklist */}
-          <div className="studio-card-group group-checklist">
+          <div id="studio-sec-checklist" className="studio-card-group group-checklist">
             <div className="group-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', gap: '0.5rem' }}>
               <span className="group-title">
                 {t.studio.batchChecklist(selectedClips.length, allClips.length)}
@@ -4446,7 +4449,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           </div>
 
           {/* 10. Hardware Acceleration & Video Encoder (Placed at the very bottom of controls pane) */}
-          <div className="studio-card-group group-hw">
+          <div id="studio-sec-hw" className="studio-card-group group-hw">
             <div className="group-header" style={{ marginBottom: '0.65rem' }}>
               <span className="group-title">{t.studio.hwTitle}</span>
               <span className="group-badge" style={{ fontWeight: 600 }}>

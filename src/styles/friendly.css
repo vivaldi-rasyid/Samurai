@@ -167,3 +167,57 @@ input[type="range"] { margin: 10px 0; }
 
 /* Batch checklist rows: keep the title and the time range apart */
 .batch-clip-info { display: flex; align-items: center; gap: 0.75rem; flex: 1; min-width: 0; }
+
+/* ==========================================================================
+   Auto Clipper: left section menu + 3-column workspace
+   ========================================================================== */
+.studio-workspace-grid {
+  grid-template-columns: 210px minmax(0, 1fr) 340px;
+  gap: 1.75rem;
+}
+.studio-card-group { scroll-margin-top: 1rem; }
+
+.studio-section-nav {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  z-index: 25;
+}
+.studio-section-nav-title {
+  font-size: 0.7rem; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.6rem 0.5rem;
+}
+.studio-section-nav-item {
+  display: flex; align-items: center; gap: 0.65rem;
+  width: 100%; padding: 0.55rem 0.65rem;
+  background: transparent; border: 0; border-radius: var(--radius-md);
+  color: var(--text-secondary); font-size: 0.86rem; font-weight: 500; text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.studio-section-nav-item:hover { background: var(--bg-surface-elevated); color: var(--text-primary); }
+.studio-section-nav-item.active {
+  background: rgba(139, 92, 246, 0.14); color: #fff;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.studio-section-nav-icon { display: inline-flex; flex-shrink: 0; color: var(--text-muted); }
+.studio-section-nav-item.active .studio-section-nav-icon { color: var(--primary); }
+
+/* Medium screens: menu becomes a horizontal bar on top */
+@media (max-width: 1240px) {
+  .studio-workspace-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 1.5rem; }
+  .studio-section-nav {
+    grid-column: 1 / -1; flex-direction: row; overflow-x: auto; top: 0.5rem; padding: 0.4rem;
+  }
+  .studio-section-nav-title { display: none; }
+  .studio-section-nav-item { width: auto; white-space: nowrap; }
+}
+@media (max-width: 1024px) {
+  .studio-workspace-grid { grid-template-columns: 1fr; }
+}
