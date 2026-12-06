@@ -332,7 +332,7 @@ input[type="range"] { margin: 10px 0; }
 .glass-panel { background-color: rgba(20, 20, 21, 0.9); }
 .app-container[data-tab="source"] .app-container-inner, .app-container { background: transparent; }
 
-.scene-smoke { position: fixed; inset: 0; z-index: 900; pointer-events: none; overflow: hidden; animation: smoke-hold 0.45s ease forwards; }
+.scene-smoke { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; animation: smoke-hold 0.45s ease forwards; }
 .scene-smoke span {
   position: absolute; left: 50%; top: 50%; width: 46vmax; height: 46vmax; margin: -23vmax 0 0 -23vmax; border-radius: 50%;
   background: radial-gradient(circle, rgba(34, 33, 35, 0.96) 0 40%, rgba(34, 33, 35, 0) 72%);
