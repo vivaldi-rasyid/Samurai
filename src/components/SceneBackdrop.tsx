@@ -17,7 +17,7 @@ export const SceneBackdrop: React.FC<{ tab: Tab }> = ({ tab }) => {
     prevTab.current = tab;
     if (tab === 'clipper' && prev !== 'clipper') {
       setSmoke(true);
-      const id = window.setTimeout(() => setSmoke(false), 1500);
+      const id = window.setTimeout(() => setSmoke(false), 900);
       return () => window.clearTimeout(id);
     }
   }, [tab]);
