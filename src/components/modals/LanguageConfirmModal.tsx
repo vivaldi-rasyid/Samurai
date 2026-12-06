@@ -30,8 +30,8 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
           textAlign: 'left',
           alignItems: 'stretch',
           background: '#0a0910',
-          border: '1.5px solid #8b5cf6',
-          boxShadow: '0 0 35px rgba(139, 92, 246, 0.35)',
+          border: '1.5px solid #d8402f',
+          boxShadow: '0 0 35px rgba(216, 64, 47, 0.35)',
         }}
       >
         <div
@@ -39,7 +39,7 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid #353a4d',
+            borderBottom: '1px solid #43373a',
             paddingBottom: '0.75rem',
             marginBottom: '1rem',
           }}
@@ -84,7 +84,7 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
             marginBottom: '1.25rem',
           }}
         >
-          Phoenix akan mengambil subtitle/transkrip otomatis dari YouTube sesuai bahasa yang Anda pilih.
+          Samurai akan mengambil subtitle/transkrip otomatis dari YouTube sesuai bahasa yang Anda pilih.
           Pastikan audio video ini sesuai agar deteksi momen viral AI tidak meleset:
         </p>
 
@@ -96,7 +96,7 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
               color: 'var(--text-muted)',
               display: 'block',
               marginBottom: '0.5rem',
-              textTransform: 'uppercase',
+              textTransform: 'none',
             }}
           >
             &gt; PILIHAN TARGET BAHASA TRANSKRIP:
@@ -118,15 +118,15 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
                 fontWeight: 700,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
-                background: transcriptLanguage === 'en' ? 'rgba(139, 92, 246, 0.12)' : '#181b26',
-                border: transcriptLanguage === 'en' ? '2px solid #8b5cf6' : '1px solid #353a4d',
-                color: transcriptLanguage === 'en' ? '#8b5cf6' : 'var(--text-muted)',
-                boxShadow: transcriptLanguage === 'en' ? '0 0 15px rgba(139, 92, 246, 0.3)' : 'none',
+                background: transcriptLanguage === 'en' ? 'rgba(216, 64, 47, 0.12)' : '#1c1719',
+                border: transcriptLanguage === 'en' ? '2px solid #d8402f' : '1px solid #43373a',
+                color: transcriptLanguage === 'en' ? '#d8402f' : 'var(--text-muted)',
+                boxShadow: transcriptLanguage === 'en' ? '0 0 15px rgba(216, 64, 47, 0.3)' : 'none',
               }}
             >
               <span>[EN]</span>
               <span>ENGLISH</span>
-              {transcriptLanguage === 'en' && <span style={{ color: '#8b5cf6', marginLeft: '0.25rem' }}>✓</span>}
+              {transcriptLanguage === 'en' && <span style={{ color: '#d8402f', marginLeft: '0.25rem' }}>✓</span>}
             </button>
             <button
               type="button"
@@ -144,15 +144,15 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
                 fontWeight: 700,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
-                background: transcriptLanguage === 'id' ? 'rgba(139, 92, 246, 0.12)' : '#181b26',
-                border: transcriptLanguage === 'id' ? '2px solid #8b5cf6' : '1px solid #353a4d',
-                color: transcriptLanguage === 'id' ? '#8b5cf6' : 'var(--text-muted)',
-                boxShadow: transcriptLanguage === 'id' ? '0 0 15px rgba(139, 92, 246, 0.3)' : 'none',
+                background: transcriptLanguage === 'id' ? 'rgba(216, 64, 47, 0.12)' : '#1c1719',
+                border: transcriptLanguage === 'id' ? '2px solid #d8402f' : '1px solid #43373a',
+                color: transcriptLanguage === 'id' ? '#d8402f' : 'var(--text-muted)',
+                boxShadow: transcriptLanguage === 'id' ? '0 0 15px rgba(216, 64, 47, 0.3)' : 'none',
               }}
             >
               <span>[ID]</span>
               <span>INDONESIA</span>
-              {transcriptLanguage === 'id' && <span style={{ color: '#8b5cf6', marginLeft: '0.25rem' }}>✓</span>}
+              {transcriptLanguage === 'id' && <span style={{ color: '#d8402f', marginLeft: '0.25rem' }}>✓</span>}
             </button>
           </div>
         </div>
@@ -172,7 +172,7 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
             id="skip-lang-check"
             checked={skipLanguageConfirm}
             onChange={(e) => setSkipLanguageConfirm(e.target.checked)}
-            style={{ width: '16px', height: '16px', accentColor: '#8b5cf6', cursor: 'pointer' }}
+            style={{ width: '16px', height: '16px', accentColor: '#d8402f', cursor: 'pointer' }}
           />
           <label htmlFor="skip-lang-check" style={{ cursor: 'pointer' }}>
             Jangan tampilkan konfirmasi ini lagi (ingat untuk sesi ini)

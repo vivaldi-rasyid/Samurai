@@ -29,7 +29,7 @@ export const AppFooter: React.FC = () => {
           lineHeight: 1.6,
         }}
       >
-        <span>Phoenix is based on Cheat Clip PRO by</span>
+        <span>Samurai is based on Cheat Clip PRO by</span>
         <a
           href="https://johansa.com"
           target="_blank"
@@ -40,12 +40,12 @@ export const AppFooter: React.FC = () => {
             textDecoration: 'underline',
             textUnderlineOffset: '4px',
             textDecorationThickness: '1.5px',
-            textDecorationColor: '#8b5cf6',
+            textDecorationColor: '#d8402f',
             transition: 'all 0.2s ease',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.color = '#8b5cf6';
-            e.currentTarget.style.textShadow = '0 0 10px rgba(139, 92, 246, 0.6)';
+            e.currentTarget.style.color = '#d8402f';
+            e.currentTarget.style.textShadow = '0 0 10px rgba(216, 64, 47, 0.6)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.color = '#f4f4f5';

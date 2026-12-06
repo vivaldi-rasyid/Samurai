@@ -203,7 +203,7 @@ export const BatchRenderProgressModal: React.FC<BatchRenderProgressModalProps> =
                   type="button"
                   onClick={onCancel}
                   style={{
-                    background: 'linear-gradient(135deg, #dc2626 0%, #991b1b 100%)',
+                    background: '#dc2626',
                     border: '1px solid #ef4444',
                     color: '#fff',
                     fontWeight: 700,

@@ -1,5 +1,5 @@
 .clip-card {
-  background: #151720 !important;
+  background: #181416 !important;
   border: 1px solid var(--border-color) !important;
   border-radius: var(--radius-md);
   padding: 1.25rem;
@@ -12,12 +12,12 @@
 
 .clip-card:hover {
   background: #0f0e16 !important;
-  border-color: rgba(139, 92, 246, 0.35) !important;
+  border-color: rgba(216, 64, 47, 0.35) !important;
 }
 
 .clip-card.active {
   background: #130f1c !important;
-  border-color: #8b5cf6 !important;
+  border-color: #d8402f !important;
   box-shadow: none !important;
 }
 
@@ -66,9 +66,9 @@
 
 /* 2. Yang Sedang (Medium / Average): Biru Neon */
 .score-medium {
-  background: rgba(34, 211, 238, 0.14) !important;
-  color: #22d3ee !important;
-  border: 1.5px solid #22d3ee !important;
+  background: rgba(230, 207, 159, 0.14) !important;
+  color: #e6cf9f !important;
+  border: 1.5px solid #e6cf9f !important;
   box-shadow: none;
 }
 
@@ -208,11 +208,11 @@
   top: calc(100% + 6px);
   min-width: 290px;
   max-width: 340px;
-  background: #151720;
-  border: 1px solid #22d3ee;
+  background: #181416;
+  border: 1px solid #e6cf9f;
   border-radius: var(--radius-md);
   padding: 0.5rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 16px rgba(34, 211, 238, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 16px rgba(230, 207, 159, 0.25);
   z-index: 9999;
   display: flex;
   flex-direction: column;
@@ -224,8 +224,8 @@
 
 .timestamp-scope-selector {
   display: flex;
-  background: #0d0e14;
-  border: 1px solid #262a38;
+  background: #0f0d0e;
+  border: 1px solid #322a2c;
   border-radius: var(--radius-md);
   padding: 3px;
   gap: 4px;
@@ -256,17 +256,17 @@
 }
 
 .timestamp-scope-btn.active {
-  background: rgba(34, 211, 238, 0.15);
-  border-color: #22d3ee;
-  color: #22d3ee;
-  box-shadow: 0 2px 8px rgba(34, 211, 238, 0.25);
+  background: rgba(230, 207, 159, 0.15);
+  border-color: #e6cf9f;
+  color: #e6cf9f;
+  box-shadow: 0 2px 8px rgba(230, 207, 159, 0.25);
 }
 
 .timestamp-scope-btn.active.scope-marked {
-  background: rgba(168, 85, 247, 0.18);
-  border-color: rgba(168, 85, 247, 0.5);
-  color: #c084fc;
-  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.2);
+  background: rgba(216, 64, 47, 0.18);
+  border-color: rgba(216, 64, 47, 0.5);
+  color: #ec6a52;
+  box-shadow: 0 2px 8px rgba(216, 64, 47, 0.2);
 }
 
 .timestamp-scope-count {
@@ -279,12 +279,12 @@
 }
 
 .timestamp-scope-btn.active .timestamp-scope-count {
-  background: rgba(34, 211, 238, 0.3);
+  background: rgba(230, 207, 159, 0.3);
   color: #fff;
 }
 
 .timestamp-scope-btn.active.scope-marked .timestamp-scope-count {
-  background: rgba(168, 85, 247, 0.3);
+  background: rgba(216, 64, 47, 0.3);
   color: #fff;
 }
 
@@ -346,15 +346,15 @@
 
 /* 1. Copy Timestamps: Bright Neon Cyan / Electric Blue */
 .toolbar-btn-timestamps {
-  background: rgba(34, 211, 238, 0.08);
-  border: 1.5px solid #22d3ee;
-  color: #22d3ee;
+  background: rgba(230, 207, 159, 0.08);
+  border: 1.5px solid #e6cf9f;
+  color: #e6cf9f;
   box-shadow: none;
 }
 
 .toolbar-btn-timestamps:hover {
-  background: rgba(34, 211, 238, 0.22);
-  border-color: #22d3ee;
+  background: rgba(230, 207, 159, 0.22);
+  border-color: #e6cf9f;
   color: #ffffff;
   box-shadow: none;
 }
@@ -492,7 +492,7 @@
 }
 
 .virality-filter-select option {
-  background-color: #151720;
+  background-color: #181416;
   color: var(--text-primary);
 }
 
@@ -556,12 +556,12 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: none;
-  background: linear-gradient(135deg, #ff007a 0%, #7928ca 100%);
+  background: #d8402f;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   padding: 0.22rem 0.55rem;
   border-radius: var(--radius-md);
-  box-shadow: 0 0 14px rgba(255, 0, 122, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 14px rgba(216, 64, 47, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.35);
   line-height: 1;
   user-select: none;
@@ -877,8 +877,8 @@ label[for="manual-subtitle-file"]:hover {
 #loading-progress-section {
   scroll-margin-top: 2.5rem;
   animation: loadingCardEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(216, 64, 47, 0.12);
+  border: 1px solid rgba(216, 64, 47, 0.25);
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 

@@ -224,8 +224,8 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                   gap: '0.5rem',
                   padding: '0.55rem 1.1rem',
                   borderRadius: 'var(--radius-md)',
-                  border: sourceMode === 'youtube' ? '1px solid #ff1e27' : '1px solid #262a38',
-                  background: sourceMode === 'youtube' ? 'rgba(255, 30, 39, 0.15)' : '#10121a',
+                  border: sourceMode === 'youtube' ? '1px solid #ff1e27' : '1px solid #322a2c',
+                  background: sourceMode === 'youtube' ? 'rgba(255, 30, 39, 0.15)' : '#120f10',
                   color: sourceMode === 'youtube' ? '#ffffff' : 'var(--text-secondary)',
                   cursor: 'pointer',
                   fontWeight: 600,
@@ -255,8 +255,8 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                   gap: '0.5rem',
                   padding: '0.55rem 1.1rem',
                   borderRadius: 'var(--radius-md)',
-                  border: sourceMode === 'twitch' ? '1px solid #9146ff' : '1px solid #262a38',
-                  background: sourceMode === 'twitch' ? 'rgba(145, 70, 255, 0.15)' : '#10121a',
+                  border: sourceMode === 'twitch' ? '1px solid #9146ff' : '1px solid #322a2c',
+                  background: sourceMode === 'twitch' ? 'rgba(145, 70, 255, 0.15)' : '#120f10',
                   color: sourceMode === 'twitch' ? '#ffffff' : 'var(--text-secondary)',
                   cursor: 'pointer',
                   fontWeight: 600,
@@ -287,8 +287,8 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                   gap: '0.5rem',
                   padding: '0.55rem 1.1rem',
                   borderRadius: 'var(--radius-md)',
-                  border: sourceMode === 'gdrive' ? '1px solid #00ff66' : '1px solid #262a38',
-                  background: sourceMode === 'gdrive' ? 'rgba(0, 255, 102, 0.15)' : '#10121a',
+                  border: sourceMode === 'gdrive' ? '1px solid #00ff66' : '1px solid #322a2c',
+                  background: sourceMode === 'gdrive' ? 'rgba(0, 255, 102, 0.15)' : '#120f10',
                   color: sourceMode === 'gdrive' ? '#ffffff' : 'var(--text-secondary)',
                   cursor: 'pointer',
                   fontWeight: 600,
@@ -323,8 +323,8 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                   gap: '0.5rem',
                   padding: '0.55rem 1.1rem',
                   borderRadius: 'var(--radius-md)',
-                  border: sourceMode === 'upload' ? '1px solid #00e5ff' : '1px solid #262a38',
-                  background: sourceMode === 'upload' ? 'rgba(0, 229, 255, 0.15)' : '#10121a',
+                  border: sourceMode === 'upload' ? '1px solid #00e5ff' : '1px solid #322a2c',
+                  background: sourceMode === 'upload' ? 'rgba(0, 229, 255, 0.15)' : '#120f10',
                   color: sourceMode === 'upload' ? '#ffffff' : 'var(--text-secondary)',
                   cursor: 'pointer',
                   fontWeight: 600,
@@ -354,9 +354,9 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       position: 'relative',
                       flex: 1,
                       height: '48px',
-                      background: '#0d0e14',
-                      border: '1px solid rgba(139, 92, 246, 0.35)',
-                      boxShadow: '0 0 8px rgba(139, 92, 246, 0.15)',
+                      background: '#0f0d0e',
+                      border: '1px solid rgba(216, 64, 47, 0.35)',
+                      boxShadow: '0 0 8px rgba(216, 64, 47, 0.15)',
                       transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
                     }}
                     className="hacker-api-key-container"
@@ -366,9 +366,9 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         display: 'flex',
                         alignItems: 'center',
                         padding: '0 0.85rem',
-                        background: 'rgba(139, 92, 246, 0.08)',
-                        borderRight: '1px solid rgba(139, 92, 246, 0.25)',
-                        color: '#8b5cf6',
+                        background: 'rgba(216, 64, 47, 0.08)',
+                        borderRight: '1px solid rgba(216, 64, 47, 0.25)',
+                        color: '#d8402f',
                         fontFamily: 'var(--font-sans)',
                         fontSize: '0.78rem',
                         fontWeight: 700,
@@ -400,7 +400,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         fontSize: '0.88rem',
                         fontWeight: 400,
                         color: '#ffffff',
-                        caretColor: '#8b5cf6',
+                        caretColor: '#d8402f',
                       }}
                     />
                     {url && !loading && (
@@ -475,7 +475,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       position: 'relative',
                       flex: 1,
                       height: '48px',
-                      background: '#0d0e14',
+                      background: '#0f0d0e',
                       border: '1px solid rgba(145, 70, 255, 0.45)',
                       boxShadow: '0 0 10px rgba(145, 70, 255, 0.2)',
                       transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
@@ -610,9 +610,9 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       position: 'relative',
                       flex: 1,
                       height: '48px',
-                      background: '#0d0e14',
-                      border: '1px solid rgba(139, 92, 246, 0.35)',
-                      boxShadow: '0 0 8px rgba(139, 92, 246, 0.15)',
+                      background: '#0f0d0e',
+                      border: '1px solid rgba(216, 64, 47, 0.35)',
+                      boxShadow: '0 0 8px rgba(216, 64, 47, 0.15)',
                       transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
                     }}
                     className="hacker-api-key-container"
@@ -622,9 +622,9 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         display: 'flex',
                         alignItems: 'center',
                         padding: '0 0.85rem',
-                        background: 'rgba(139, 92, 246, 0.08)',
-                        borderRight: '1px solid rgba(139, 92, 246, 0.25)',
-                        color: '#8b5cf6',
+                        background: 'rgba(216, 64, 47, 0.08)',
+                        borderRight: '1px solid rgba(216, 64, 47, 0.25)',
+                        color: '#d8402f',
                         fontFamily: 'var(--font-sans)',
                         fontSize: '0.78rem',
                         fontWeight: 700,
@@ -656,7 +656,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         fontSize: '0.88rem',
                         fontWeight: 400,
                         color: '#ffffff',
-                        caretColor: '#8b5cf6',
+                        caretColor: '#d8402f',
                       }}
                     />
                     {gdriveUrl && !loading && (
@@ -934,7 +934,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
               {/* Card 1: AI Engine Configuration */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', padding: '1.25rem', borderRadius: 'var(--radius-md)', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <h3 style={{ fontSize: '0.9rem', color: 'var(--primary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
+                  <h3 style={{ fontSize: '0.9rem', color: 'var(--primary)', fontWeight: 700, textTransform: 'none', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
                     {t.form.aiSettingsTitle}
                   </h3>
                   <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sans)' }}>
@@ -947,7 +947,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                 </div>
 
                 {/* Provider Selection Tabs */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.5rem', background: '#151720', padding: '3px', border: '1px solid rgba(139, 92, 246, 0.2)' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.5rem', background: '#181416', padding: '3px', border: '1px solid rgba(216, 64, 47, 0.2)' }}>
                   <button
                     type="button"
                     onClick={() => {
@@ -957,7 +957,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                     }}
                     style={{
                       padding: '0.55rem 0.75rem',
-                      background: apiProvider === 'gemini' ? '#8b5cf6' : 'transparent',
+                      background: apiProvider === 'gemini' ? '#d8402f' : 'transparent',
                       color: apiProvider === 'gemini' ? '#000000' : 'rgba(255, 255, 255, 0.7)',
                       border: 'none',
                       fontWeight: 700,
@@ -968,7 +968,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       lineHeight: 1.2,
                       whiteSpace: 'normal',
                       transition: 'all 0.15s ease',
-                      boxShadow: apiProvider === 'gemini' ? '0 0 10px rgba(139, 92, 246, 0.4)' : 'none',
+                      boxShadow: apiProvider === 'gemini' ? '0 0 10px rgba(216, 64, 47, 0.4)' : 'none',
                     }}
                   >
                     {t.form.providerGemini}
@@ -982,7 +982,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                     }}
                     style={{
                       padding: '0.55rem 0.75rem',
-                      background: apiProvider === 'openrouter' ? '#8b5cf6' : 'transparent',
+                      background: apiProvider === 'openrouter' ? '#d8402f' : 'transparent',
                       color: apiProvider === 'openrouter' ? '#000000' : 'rgba(255, 255, 255, 0.7)',
                       border: 'none',
                       fontWeight: 700,
@@ -993,7 +993,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       lineHeight: 1.2,
                       whiteSpace: 'normal',
                       transition: 'all 0.15s ease',
-                      boxShadow: apiProvider === 'openrouter' ? '0 0 10px rgba(139, 92, 246, 0.4)' : 'none',
+                      boxShadow: apiProvider === 'openrouter' ? '0 0 10px rgba(216, 64, 47, 0.4)' : 'none',
                     }}
                   >
                     {t.form.providerOpenRouter}
@@ -1007,7 +1007,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                     }}
                     style={{
                       padding: '0.55rem 0.5rem',
-                      background: apiProvider === 'openai_compatible' ? '#8b5cf6' : 'transparent',
+                      background: apiProvider === 'openai_compatible' ? '#d8402f' : 'transparent',
                       color: apiProvider === 'openai_compatible' ? '#000000' : 'rgba(255, 255, 255, 0.7)',
                       border: 'none',
                       fontWeight: 700,
@@ -1018,7 +1018,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       lineHeight: 1.2,
                       whiteSpace: 'normal',
                       transition: 'all 0.15s ease',
-                      boxShadow: apiProvider === 'openai_compatible' ? '0 0 10px rgba(139, 92, 246, 0.4)' : 'none',
+                      boxShadow: apiProvider === 'openai_compatible' ? '0 0 10px rgba(216, 64, 47, 0.4)' : 'none',
                     }}
                   >
                     {t.form.providerOpenAICompatible}
@@ -1091,18 +1091,18 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                       >
                         {availableModels.length > 0 ? (
                           availableModels.map((m) => (
-                            <option key={m} value={m} style={{ background: '#151720', color: '#fff' }}>
+                            <option key={m} value={m} style={{ background: '#181416', color: '#fff' }}>
                               {m}
                             </option>
                           ))
                         ) : (
                           <>
-                            <option value="gemini-2.0-flash" style={{ background: '#151720', color: '#fff' }}>gemini-2.0-flash (Fast & recommended - Free tier friendly)</option>
-                            <option value="gemini-2.0-flash-lite" style={{ background: '#151720', color: '#fff' }}>gemini-2.0-flash-lite (Ultra-fast & lightweight)</option>
-                            <option value="gemini-2.0-flash" style={{ background: '#151720', color: '#fff' }}>gemini-2.0-flash (Fast & responsive)</option>
-                            <option value="gemini-2.0-flash-lite" style={{ background: '#151720', color: '#fff' }}>gemini-2.0-flash-lite (Lightweight flash)</option>
-                            <option value="gemini-1.5-flash" style={{ background: '#151720', color: '#fff' }}>gemini-1.5-flash (Fallback flash)</option>
-                            <option value="gemini-2.5-pro" style={{ background: '#151720', color: '#fff' }}>gemini-2.5-pro (Creative & complex - High quota)</option>
+                            <option value="gemini-2.0-flash" style={{ background: '#181416', color: '#fff' }}>gemini-2.0-flash (Fast & recommended - Free tier friendly)</option>
+                            <option value="gemini-2.0-flash-lite" style={{ background: '#181416', color: '#fff' }}>gemini-2.0-flash-lite (Ultra-fast & lightweight)</option>
+                            <option value="gemini-2.0-flash" style={{ background: '#181416', color: '#fff' }}>gemini-2.0-flash (Fast & responsive)</option>
+                            <option value="gemini-2.0-flash-lite" style={{ background: '#181416', color: '#fff' }}>gemini-2.0-flash-lite (Lightweight flash)</option>
+                            <option value="gemini-1.5-flash" style={{ background: '#181416', color: '#fff' }}>gemini-1.5-flash (Fallback flash)</option>
+                            <option value="gemini-2.5-pro" style={{ background: '#181416', color: '#fff' }}>gemini-2.5-pro (Creative & complex - High quota)</option>
                           </>
                         )}
                       </select>
@@ -1209,23 +1209,23 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         >
                           {openRouterModels.length > 0 ? (
                             openRouterModels.map((m) => (
-                              <option key={m.id} value={m.id} style={{ background: '#151720', color: '#fff' }}>
+                              <option key={m.id} value={m.id} style={{ background: '#181416', color: '#fff' }}>
                                 {m.name || m.id} {m.recommended ? '[RECOMMENDED]' : ''}
                               </option>
                             ))
                           ) : (
                             <>
-                              <option value="google/gemini-2.5-flash" style={{ background: '#151720', color: '#fff' }}>Google: Gemini 2.5 Flash [RECOMMENDED]</option>
-                              <option value="google/gemini-2.0-flash-001" style={{ background: '#151720', color: '#fff' }}>Google: Gemini 2.0 Flash</option>
-                              <option value="anthropic/claude-3.5-sonnet" style={{ background: '#151720', color: '#fff' }}>Anthropic: Claude 3.5 Sonnet [RECOMMENDED]</option>
-                              <option value="anthropic/claude-3.5-haiku" style={{ background: '#151720', color: '#fff' }}>Anthropic: Claude 3.5 Haiku</option>
-                              <option value="deepseek/deepseek-chat" style={{ background: '#151720', color: '#fff' }}>DeepSeek: DeepSeek V3 [RECOMMENDED]</option>
-                              <option value="meta-llama/llama-3.3-70b-instruct" style={{ background: '#151720', color: '#fff' }}>Meta: Llama 3.3 70B Instruct</option>
-                              <option value="openai/gpt-4o-mini" style={{ background: '#151720', color: '#fff' }}>OpenAI: GPT-4o Mini</option>
-                              <option value="openai/gpt-4o" style={{ background: '#151720', color: '#fff' }}>OpenAI: GPT-4o</option>
-                              <option value="qwen/qwen-2.5-72b-instruct" style={{ background: '#151720', color: '#fff' }}>Qwen: Qwen 2.5 72B Instruct</option>
-                              <option value="mistralai/mistral-large-2411" style={{ background: '#151720', color: '#fff' }}>Mistral: Mistral Large 2</option>
-                              <option value="google/gemini-2.5-pro" style={{ background: '#151720', color: '#fff' }}>Google: Gemini 2.5 Pro</option>
+                              <option value="google/gemini-2.5-flash" style={{ background: '#181416', color: '#fff' }}>Google: Gemini 2.5 Flash [RECOMMENDED]</option>
+                              <option value="google/gemini-2.0-flash-001" style={{ background: '#181416', color: '#fff' }}>Google: Gemini 2.0 Flash</option>
+                              <option value="anthropic/claude-3.5-sonnet" style={{ background: '#181416', color: '#fff' }}>Anthropic: Claude 3.5 Sonnet [RECOMMENDED]</option>
+                              <option value="anthropic/claude-3.5-haiku" style={{ background: '#181416', color: '#fff' }}>Anthropic: Claude 3.5 Haiku</option>
+                              <option value="deepseek/deepseek-chat" style={{ background: '#181416', color: '#fff' }}>DeepSeek: DeepSeek V3 [RECOMMENDED]</option>
+                              <option value="meta-llama/llama-3.3-70b-instruct" style={{ background: '#181416', color: '#fff' }}>Meta: Llama 3.3 70B Instruct</option>
+                              <option value="openai/gpt-4o-mini" style={{ background: '#181416', color: '#fff' }}>OpenAI: GPT-4o Mini</option>
+                              <option value="openai/gpt-4o" style={{ background: '#181416', color: '#fff' }}>OpenAI: GPT-4o</option>
+                              <option value="qwen/qwen-2.5-72b-instruct" style={{ background: '#181416', color: '#fff' }}>Qwen: Qwen 2.5 72B Instruct</option>
+                              <option value="mistralai/mistral-large-2411" style={{ background: '#181416', color: '#fff' }}>Mistral: Mistral Large 2</option>
+                              <option value="google/gemini-2.5-pro" style={{ background: '#181416', color: '#fff' }}>Google: Gemini 2.5 Pro</option>
                             </>
                           )}
                         </select>
@@ -1337,17 +1337,17 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                             style={{ flex: '1 1 220px', minWidth: 0, padding: '0.6rem 1rem', fontSize: '0.85rem', height: '42px', cursor: 'pointer', appearance: 'auto', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', fontFamily: 'var(--font-sans)' }}
                           >
                             {!customModel && (
-                              <option value="" style={{ background: '#151720', color: '#fff' }}>
+                              <option value="" style={{ background: '#181416', color: '#fff' }}>
                                 {t.form.customModelSelectPlaceholder}
                               </option>
                             )}
                             {customModel && !customModels.includes(customModel) && (
-                              <option value={customModel} style={{ background: '#151720', color: '#fff' }}>
+                              <option value={customModel} style={{ background: '#181416', color: '#fff' }}>
                                 {customModel} {t.form.customModelCurrentSuffix}
                               </option>
                             )}
                             {customModels.map((model) => (
-                              <option key={model} value={model} style={{ background: '#151720', color: '#fff' }}>
+                              <option key={model} value={model} style={{ background: '#181416', color: '#fff' }}>
                                 {model}
                               </option>
                             ))}
@@ -1414,7 +1414,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         <span style={{ fontSize: '0.75rem', color: '#4ade80', display: 'flex', alignItems: 'center', gap: '0.35rem', fontWeight: 700 }}>
                           ✓ {t.form.customTestSuccess}
                           {customModelTestMessage && (
-                            <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>— {customModelTestMessage}</span>
+                            <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>: {customModelTestMessage}</span>
                           )}
                         </span>
                       )}
@@ -1422,7 +1422,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
                         <span style={{ fontSize: '0.75rem', color: '#f87171', display: 'flex', alignItems: 'flex-start', gap: '0.35rem', fontWeight: 700, lineHeight: 1.4 }}>
                           <span>❌ {t.form.customTestFailed}</span>
                           {customModelTestMessage && (
-                            <span style={{ color: '#fca5a5', fontWeight: 400 }}>— {customModelTestMessage}</span>
+                            <span style={{ color: '#fca5a5', fontWeight: 400 }}>: {customModelTestMessage}</span>
                           )}
                         </span>
                       )}
@@ -1449,7 +1449,7 @@ export const SourceInputTab: React.FC<SourceInputTabProps> = ({
 
               {/* Card 2: Clip Parameters & Focus */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', padding: '1.25rem', borderRadius: 'var(--radius-md)', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
-                <h3 style={{ fontSize: '0.9rem', color: 'var(--secondary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.25rem' }}>
+                <h3 style={{ fontSize: '0.9rem', color: 'var(--secondary)', fontWeight: 700, textTransform: 'none', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.25rem' }}>
                   {t.form.clipCustomizationTitle}
                 </h3>
 

@@ -38,7 +38,7 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
         style={{
           maxWidth: '440px',
           background: '#0a0910',
-          border: '1.5px solid #00f0ff',
+          border: '1.5px solid #e6cf9f',
           boxShadow: '0 0 30px rgba(0, 240, 255, 0.35)',
           textAlign: 'left',
         }}
@@ -48,13 +48,13 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid #353a4d',
+            borderBottom: '1px solid #43373a',
             paddingBottom: '0.75rem',
             marginBottom: '1rem',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Lock size={16} color="#00f0ff" />
+            <Lock size={16} color="#e6cf9f" />
             <span
               style={{
                 fontFamily: 'var(--font-mono)',
@@ -134,7 +134,7 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
               type="submit"
               style={{
                 padding: '0.5rem 1.25rem',
-                background: 'linear-gradient(135deg, #00f0ff, #0077ff)',
+                background: '#e6cf9f',
                 border: 'none',
                 color: '#000',
                 fontWeight: 700,

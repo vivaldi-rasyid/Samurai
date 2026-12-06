@@ -32,3 +32,6 @@
 
 /* Friendly UI layer — rounded shapes, calmer glow, readable header. Loaded last. */
 @import "./styles/friendly.css";
+
+/* Landing screen */
+@import "./styles/landing.css";

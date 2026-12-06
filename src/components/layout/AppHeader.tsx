@@ -62,11 +62,10 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             <div className="header-logo">
               <div>
                 <div className="logo-title-row">
-                  <img className="app-logo" src="/phoenix-logo.png" alt="" width={44} height={44} />
-                  <h1 className="logo-title">Phoenix</h1>
+                  <img className="app-logo" src="/samurai-logo.png" alt="" width={44} height={44} />
+                  <h1 className="logo-title">Samurai</h1>
                   <span className="status-dot" title="Online" />
                 </div>
-                <p className="header-subtitle">{t.header.subtitle}</p>
               </div>
             </div>
             <div className="header-nav">

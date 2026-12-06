@@ -23,15 +23,15 @@
 
 .bgm-dropzone:hover,
 .bgm-upload-dropzone:hover {
-  background: rgba(168, 85, 247, 0.06);
-  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(216, 64, 47, 0.06);
+  border-color: rgba(216, 64, 47, 0.45);
   box-shadow: none;
 }
 
 .bgm-dropzone.drag-over,
 .bgm-upload-dropzone.drag-over {
-  background: rgba(168, 85, 247, 0.14) !important;
-  border-color: #c084fc !important;
+  background: rgba(216, 64, 47, 0.14) !important;
+  border-color: #ec6a52 !important;
   border-style: solid !important;
   box-shadow: none !important;
   transform: scale(1.008);
@@ -64,8 +64,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.7rem 0.9rem;
-  background: rgba(168, 85, 247, 0.08);
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  background: rgba(216, 64, 47, 0.08);
+  border: 1px solid rgba(216, 64, 47, 0.25);
   border-radius: var(--radius-md);
   gap: 0.8rem;
 }
@@ -228,8 +228,8 @@
 }
 
 .hook-banner-preview-box {
-  background: #0d0e14;
-  border: 1px solid #262a38;
+  background: #0f0d0e;
+  border: 1px solid #322a2c;
   border-radius: var(--radius-md);
   padding: 0.6rem 0.8rem;
   display: flex;
@@ -265,7 +265,7 @@
   flex-direction: column;
   gap: 0.25rem;
   padding-top: 0.35rem;
-  border-top: 1px solid #262a38;
+  border-top: 1px solid #322a2c;
 }
 
 .hook-combined-result .combined-label {
@@ -328,8 +328,8 @@
 
 /* Filename Option Styles */
 .filename-preview-box {
-  background: #0d0e14;
-  border: 1px solid #262a38;
+  background: #0f0d0e;
+  border: 1px solid #322a2c;
   border-radius: var(--radius-md);
   padding: 0.7rem 0.85rem;
   margin-top: 0.65rem;
@@ -356,7 +356,7 @@
   font-weight: 700;
   padding: 0.1rem 0.45rem;
   border-radius: var(--radius-md);
-  background: #1b1e29;
+  background: #211b1d;
   color: #38bdf8;
   border: 1px solid #1a364d;
 }
@@ -367,7 +367,7 @@
   gap: 0.45rem;
   padding: 0.45rem 0.65rem;
   background: #000000;
-  border: 1px solid #262a38;
+  border: 1px solid #322a2c;
   border-radius: var(--radius-md);
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
   font-size: 0.82rem;

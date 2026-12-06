@@ -763,7 +763,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
               <div
                 className="trimmer-player-wrapper"
                 style={{
-                  background: '#151720',
+                  background: '#181416',
                   backgroundImage: (!isDirectVideo && videoId) ? `url(https://img.youtube.com/vi/${videoId}/hqdefault.jpg)` : undefined,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
@@ -891,7 +891,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
               <div
                 className="trimmer-video-controls-bar"
                 style={{
-                  background: '#151720',
+                  background: '#181416',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: 'var(--radius-md)',
                   padding: '0.45rem 0.65rem',
@@ -907,9 +907,9 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                     type="button"
                     onClick={togglePlay}
                     style={{
-                      background: isPlaying ? 'rgba(255, 30, 39, 0.2)' : 'rgba(139, 92, 246, 0.15)',
-                      border: `1px solid ${isPlaying ? '#ff1e27' : '#8b5cf6'}`,
-                      color: isPlaying ? '#ff1e27' : '#8b5cf6',
+                      background: isPlaying ? 'rgba(255, 30, 39, 0.2)' : 'rgba(216, 64, 47, 0.15)',
+                      border: `1px solid ${isPlaying ? '#ff1e27' : '#d8402f'}`,
+                      color: isPlaying ? '#ff1e27' : '#d8402f',
                       borderRadius: 'var(--radius-md)',
                       padding: '0.35rem 0.85rem',
                       cursor: 'pointer',
@@ -968,7 +968,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                         }}
                         style={{
                           width: '48px',
-                          accentColor: '#8b5cf6',
+                          accentColor: '#d8402f',
                           cursor: 'pointer',
                           height: '4px',
                           '--slider-progress': `${Math.max(0, Math.min(100, (isMuted ? 0 : volume) * 100))}%`
@@ -1032,7 +1032,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
               {/* Metrics Card */}
               <div style={{
-                background: '#151720',
+                background: '#181416',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
                 borderRadius: 'var(--radius-md)',
                 padding: '0.8rem 1rem',
@@ -1041,10 +1041,10 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                 gap: '0.75rem'
               }}>
                 <div>
-                  <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', textTransform: 'none', letterSpacing: '0.5px', fontFamily: 'var(--font-mono)' }}>
                     {t.trimmer.adjustedDuration}
                   </span>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#8b5cf6', fontFamily: 'var(--font-mono)', marginTop: '0.15rem', textShadow: '0 0 10px rgba(139, 92, 246, 0.35)' }}>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#d8402f', fontFamily: 'var(--font-mono)', marginTop: '0.15rem', textShadow: '0 0 10px rgba(216, 64, 47, 0.35)' }}>
                     {formatSeconds(adjustedDuration)}
                   </div>
                   <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-mono)' }}>
@@ -1052,7 +1052,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   </span>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', textTransform: 'none', letterSpacing: '0.5px', fontFamily: 'var(--font-mono)' }}>
                     {t.trimmer.originalDuration}
                   </span>
                   <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#facc15', fontFamily: 'var(--font-mono)', marginTop: '0.15rem' }}>
@@ -1071,9 +1071,9 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       {frontAdded > 0 ? `+${frontAdded}s (${formatSeconds(frontAdded)})` : '0s'}
                     </div>
                   </div>
-                  <div style={{ flex: 1, background: endAdded > 0 ? 'rgba(139, 92, 246, 0.08)' : '#0e0e14', padding: '0.35rem 0.6rem', borderRadius: 'var(--radius-md)', border: `1px solid ${endAdded > 0 ? '#8b5cf6' : 'rgba(255,255,255,0.08)'}` }}>
+                  <div style={{ flex: 1, background: endAdded > 0 ? 'rgba(216, 64, 47, 0.08)' : '#0e0e14', padding: '0.35rem 0.6rem', borderRadius: 'var(--radius-md)', border: `1px solid ${endAdded > 0 ? '#d8402f' : 'rgba(255,255,255,0.08)'}` }}>
                     <div style={{ fontSize: '0.64rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>{t.trimmer.addedOutro}</div>
-                    <div style={{ fontSize: '0.82rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: endAdded > 0 ? '#8b5cf6' : 'var(--text-secondary)' }}>
+                    <div style={{ fontSize: '0.82rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: endAdded > 0 ? '#d8402f' : 'var(--text-secondary)' }}>
                       {endAdded > 0 ? `+${endAdded}s (${formatSeconds(endAdded)})` : '0s'}
                     </div>
                   </div>
@@ -1081,8 +1081,8 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
               </div>
 
               {/* Quick Presets Bar */}
-              <div style={{ background: '#151720', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 'var(--radius-md)', padding: '0.55rem 0.75rem' }}>
-                <span style={{ fontSize: '0.68rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '0.35rem' }}>
+              <div style={{ background: '#181416', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 'var(--radius-md)', padding: '0.55rem 0.75rem' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', textTransform: 'none', letterSpacing: '0.5px', display: 'block', marginBottom: '0.35rem' }}>
                   {t.trimmer.quickPresets} (MAX ±2M)
                 </span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
@@ -1152,7 +1152,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                       setAdjustedEnd(maxTimelineEnd);
                       seekToTime(minTimelineStart, false);
                     }}
-                    style={{ background: 'rgba(139, 92, 246, 0.12)', border: '1px solid #8b5cf6', color: '#8b5cf6', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontWeight: 700, fontFamily: 'var(--font-mono)' }}
+                    style={{ background: 'rgba(216, 64, 47, 0.12)', border: '1px solid #d8402f', color: '#d8402f', borderRadius: 'var(--radius-md)', padding: '0.25rem 0.55rem', fontSize: '0.72rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontWeight: 700, fontFamily: 'var(--font-mono)' }}
                   >
                     {t.trimmer.presetMax2m}
                   </button>
@@ -1162,7 +1162,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
           </div>
 
           {/* Interactive Video Editor Timeline Container */}
-          <div style={{ background: '#151720', borderRadius: 'var(--radius-md)', border: '1px solid rgba(255,255,255,0.1)', padding: '0.9rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+          <div style={{ background: '#181416', borderRadius: 'var(--radius-md)', border: '1px solid rgba(255,255,255,0.1)', padding: '0.9rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
 
             {/* Timeline Ruler & Zone Legends */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
@@ -1176,12 +1176,12 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   {t.trimmer.originalRecommendation}
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                  <span style={{ width: '8px', height: '8px', borderRadius: 'var(--radius-md)', background: '#8b5cf6', display: 'inline-block' }}></span>
+                  <span style={{ width: '8px', height: '8px', borderRadius: 'var(--radius-md)', background: '#d8402f', display: 'inline-block' }}></span>
                   {t.trimmer.outroContextZone}
                 </span>
               </div>
               <span style={{ fontFamily: 'var(--font-mono)', color: 'rgba(255,255,255,0.5)' }}>
-                {formatSeconds(minTimelineStart)} — {formatSeconds(maxTimelineEnd)}
+                {formatSeconds(minTimelineStart)}, {formatSeconds(maxTimelineEnd)}
               </span>
             </div>
 
@@ -1263,7 +1263,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   bottom: 0,
                   left: `${timeToPct(origEnd)}%`,
                   right: 0,
-                  background: 'rgba(139, 92, 246, 0.05)',
+                  background: 'rgba(216, 64, 47, 0.05)',
                   borderLeft: '1px solid rgba(255, 255, 255, 0.2)',
                   pointerEvents: 'none'
                 }}
@@ -1278,10 +1278,10 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   bottom: '4px',
                   left: `${timeToPct(adjustedStart)}%`,
                   width: `${Math.max(0.5, timeToPct(adjustedEnd) - timeToPct(adjustedStart))}%`,
-                  background: 'rgba(139, 92, 246, 0.15)',
-                  borderTop: '2px solid #8b5cf6',
-                  borderBottom: '2px solid #8b5cf6',
-                  boxShadow: '0 0 15px rgba(139, 92, 246, 0.3)',
+                  background: 'rgba(216, 64, 47, 0.15)',
+                  borderTop: '2px solid #d8402f',
+                  borderBottom: '2px solid #d8402f',
+                  boxShadow: '0 0 15px rgba(216, 64, 47, 0.3)',
                   cursor: isDownloading ? 'not-allowed' : 'grab',
                   zIndex: 3,
                   borderRadius: 'var(--radius-md)',
@@ -1334,7 +1334,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                 </div>
               </div>
 
-              {/* Draggable End Handle - Solid Magenta #8b5cf6 */}
+              {/* Draggable End Handle - Solid Magenta #d8402f */}
               <div
                 onPointerDown={(e) => !isDownloading && handlePointerDown('end', e)}
                 style={{
@@ -1344,12 +1344,12 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   left: `${timeToPct(adjustedEnd)}%`,
                   width: '18px',
                   marginLeft: '-9px',
-                  background: '#8b5cf6',
+                  background: '#d8402f',
                   borderRadius: 'var(--radius-md)',
                   border: '1px solid #ffffff',
                   cursor: isDownloading ? 'not-allowed' : 'ew-resize',
                   zIndex: 10,
-                  boxShadow: '0 0 12px rgba(139, 92, 246, 0.7)',
+                  boxShadow: '0 0 12px rgba(216, 64, 47, 0.7)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1364,12 +1364,12 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                   left: '50%',
                   transform: 'translateX(-50%)',
                   background: '#000000',
-                  color: '#8b5cf6',
+                  color: '#d8402f',
                   fontSize: '0.68rem',
                   fontWeight: 800,
                   padding: '0.1rem 0.4rem',
                   borderRadius: 'var(--radius-md)',
-                  border: '1px solid #8b5cf6',
+                  border: '1px solid #d8402f',
                   whiteSpace: 'nowrap',
                   pointerEvents: 'none',
                   fontFamily: 'var(--font-mono)'
@@ -1424,7 +1424,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
             {/* Stepper Buttons and Manual Inputs Grid */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '0.2rem' }}>
               {/* Left Column: Intro / Opening Steppers & Input */}
-              <div style={{ background: '#151720', border: '1px solid rgba(0, 255, 255, 0.25)', borderRadius: 'var(--radius-md)', padding: '0.65rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+              <div style={{ background: '#181416', border: '1px solid rgba(0, 255, 255, 0.25)', borderRadius: 'var(--radius-md)', padding: '0.65rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: '0.74rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#00ffff' }}>
                     {t.trimmer.introAdjustLabel}
@@ -1479,12 +1479,12 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
               </div>
 
               {/* Right Column: Outro / Closing Steppers & Input */}
-              <div style={{ background: '#151720', border: '1px solid rgba(139, 92, 246, 0.25)', borderRadius: 'var(--radius-md)', padding: '0.65rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+              <div style={{ background: '#181416', border: '1px solid rgba(216, 64, 47, 0.25)', borderRadius: 'var(--radius-md)', padding: '0.65rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.74rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#8b5cf6' }}>
+                  <span style={{ fontSize: '0.74rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: '#d8402f' }}>
                     {t.trimmer.outroAdjustLabel}
                   </span>
-                  <span style={{ fontSize: '0.68rem', fontFamily: 'var(--font-mono)', color: endAdded > 0 ? '#8b5cf6' : 'var(--text-secondary)' }}>
+                  <span style={{ fontSize: '0.68rem', fontFamily: 'var(--font-mono)', color: endAdded > 0 ? '#d8402f' : 'var(--text-secondary)' }}>
                     {endAdded > 0 ? `+${endAdded}s outro` : t.trimmer.noAddedContext}
                   </span>
                 </div>
@@ -1538,7 +1538,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
 
           {/* Transcript Navigator Collapsible Section */}
           {relevantTranscript.length > 0 && (
-            <div style={{ background: '#151720', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 'var(--radius-md)', padding: '0.75rem 0.95rem' }}>
+            <div style={{ background: '#181416', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 'var(--radius-md)', padding: '0.75rem 0.95rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: showTranscript ? '0.5rem' : '0' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <strong style={{ fontSize: '0.8rem', color: '#fff', fontFamily: 'var(--font-mono)' }}>{t.trimmer.transcriptTitle}</strong>
@@ -1549,7 +1549,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowTranscript(prev => !prev)}
-                  style={{ background: 'none', border: 'none', color: '#8b5cf6', cursor: 'pointer', fontSize: '0.72rem', fontFamily: 'var(--font-mono)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
+                  style={{ background: 'none', border: 'none', color: '#d8402f', cursor: 'pointer', fontSize: '0.72rem', fontFamily: 'var(--font-mono)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
                 >
                   {showTranscript ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                   <span>{showTranscript ? 'HIDE' : 'SHOW'}</span>
@@ -1578,15 +1578,15 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                             background: inAiPick
                               ? 'rgba(250, 204, 21, 0.12)'
                               : inAdjusted
-                              ? 'rgba(139, 92, 246, 0.08)'
+                              ? 'rgba(216, 64, 47, 0.08)'
                               : '#0e0e14',
-                            border: `1px solid ${inAiPick ? '#facc15' : inAdjusted ? '#8b5cf6' : 'rgba(255, 255, 255, 0.06)'}`,
+                            border: `1px solid ${inAiPick ? '#facc15' : inAdjusted ? '#d8402f' : 'rgba(255, 255, 255, 0.06)'}`,
                             fontSize: '0.74rem',
                             gap: '0.55rem'
                           }}
                         >
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flex: 1, minWidth: 0 }}>
-                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: inAiPick ? '#facc15' : inAdjusted ? '#8b5cf6' : 'rgba(255,255,255,0.4)', whiteSpace: 'nowrap' }}>
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: inAiPick ? '#facc15' : inAdjusted ? '#d8402f' : 'rgba(255,255,255,0.4)', whiteSpace: 'nowrap' }}>
                               {formatSeconds(line.start)}
                             </span>
                             <span style={{ color: inAdjusted ? '#fff' : 'rgba(255,255,255,0.6)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontFamily: 'var(--font-mono)' }}>
@@ -1600,7 +1600,7 @@ export const ClipTrimmerModal: React.FC<ClipTrimmerModalProps> = ({
                                 {t.trimmer.aiPickBadge}
                               </span>
                             ) : inAdjusted ? (
-                              <span style={{ fontSize: '0.62rem', background: 'rgba(139, 92, 246, 0.2)', color: '#8b5cf6', padding: '0.1rem 0.35rem', borderRadius: 'var(--radius-md)', border: '1px solid #8b5cf6', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
+                              <span style={{ fontSize: '0.62rem', background: 'rgba(216, 64, 47, 0.2)', color: '#d8402f', padding: '0.1rem 0.35rem', borderRadius: 'var(--radius-md)', border: '1px solid #d8402f', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
                                 {t.trimmer.contextBadge}
                               </span>
                             ) : null}

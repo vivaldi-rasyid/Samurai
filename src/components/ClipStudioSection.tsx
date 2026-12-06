@@ -182,7 +182,7 @@ const ClipRenderErrorBox: React.FC<{ errorMessage: string; t: any; onRetry?: () 
                 onRetry();
               }}
               style={{
-                background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+                background: '#f59e0b',
                 border: '1px solid rgba(245, 158, 11, 0.6)',
                 borderRadius: 'var(--radius-md)',
                 color: '#ffffff',
@@ -2065,10 +2065,10 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 fontFamily: 'var(--font-mono)',
-                background: 'rgba(139, 92, 246, 0.12)',
-                border: '1px solid #8b5cf6',
-                color: '#8b5cf6',
-                boxShadow: '0 0 10px rgba(139, 92, 246, 0.25)',
+                background: 'rgba(216, 64, 47, 0.12)',
+                border: '1px solid #d8402f',
+                color: '#d8402f',
+                boxShadow: '0 0 10px rgba(216, 64, 47, 0.25)',
                 cursor: 'pointer',
                 borderRadius: 'var(--radius-md)',
                 display: 'inline-flex',
@@ -2093,8 +2093,8 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               fontSize: '0.78rem',
               fontWeight: 700,
               fontFamily: 'var(--font-mono)',
-              background: '#181b26',
-              border: '1px solid #353a4d',
+              background: '#1c1719',
+              border: '1px solid #43373a',
               color: 'var(--text-secondary)',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
@@ -2106,8 +2106,8 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
             }}
             onMouseLeave={e => {
               e.currentTarget.style.color = 'var(--text-secondary)';
-              e.currentTarget.style.borderColor = '#353a4d';
-              e.currentTarget.style.background = '#181b26';
+              e.currentTarget.style.borderColor = '#43373a';
+              e.currentTarget.style.background = '#1c1719';
             }}
             title={t.studio.resetToDefaultsTooltip || 'Reset all settings to default values'}
           >
@@ -4414,9 +4414,9 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   onClick={handleToggleAllClips}
                   title={selectedClips.length === allClips.length ? t.studio.unmarkAllClips : t.studio.markAllClips}
                   style={{
-                    background: selectedClips.length === allClips.length ? 'rgba(239, 68, 68, 0.12)' : 'rgba(168, 85, 247, 0.15)',
-                    border: selectedClips.length === allClips.length ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(168, 85, 247, 0.4)',
-                    color: selectedClips.length === allClips.length ? '#f87171' : 'var(--primary, #a855f7)',
+                    background: selectedClips.length === allClips.length ? 'rgba(239, 68, 68, 0.12)' : 'rgba(216, 64, 47, 0.15)',
+                    border: selectedClips.length === allClips.length ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(216, 64, 47, 0.4)',
+                    color: selectedClips.length === allClips.length ? '#f87171' : 'var(--primary, #d8402f)',
                     borderRadius: '6px',
                     padding: '0.22rem 0.55rem',
                     fontSize: '0.72rem',
@@ -5167,10 +5167,10 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     style={{
                       width: '30px',
                       height: '30px',
-                      background: isMuted ? 'rgba(139, 92, 246, 0.15)' : '#0d0e14',
-                      border: isMuted ? '1px solid #8b5cf6' : '1px solid #262a38',
-                      color: isMuted ? '#8b5cf6' : '#ffffff',
-                      boxShadow: isMuted ? '0 0 8px rgba(139, 92, 246, 0.35)' : 'none',
+                      background: isMuted ? 'rgba(216, 64, 47, 0.15)' : '#0f0d0e',
+                      border: isMuted ? '1px solid #d8402f' : '1px solid #322a2c',
+                      color: isMuted ? '#d8402f' : '#ffffff',
+                      boxShadow: isMuted ? '0 0 8px rgba(216, 64, 47, 0.35)' : 'none',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -5208,10 +5208,10 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     style={{
                       width: '30px',
                       height: '30px',
-                      background: isLooping ? 'rgba(139, 92, 246, 0.2)' : '#0d0e14',
-                      border: isLooping ? '1px solid #8b5cf6' : '1px solid #262a38',
-                      color: isLooping ? '#8b5cf6' : 'var(--text-muted)',
-                      boxShadow: isLooping ? '0 0 8px rgba(139, 92, 246, 0.45)' : 'none',
+                      background: isLooping ? 'rgba(216, 64, 47, 0.2)' : '#0f0d0e',
+                      border: isLooping ? '1px solid #d8402f' : '1px solid #322a2c',
+                      color: isLooping ? '#d8402f' : 'var(--text-muted)',
+                      boxShadow: isLooping ? '0 0 8px rgba(216, 64, 47, 0.45)' : 'none',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -5448,7 +5448,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               gap: '0.75rem',
               padding: '0.7rem 1.1rem',
               borderRadius: '9px',
-              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(217, 119, 6, 0.06) 100%)',
+              background: 'rgba(245, 158, 11, 0.12)',
               border: '1px solid rgba(245, 158, 11, 0.35)',
               cursor: onOpenCookiesModal ? 'pointer' : 'default',
               margin: '0.65rem 0',
@@ -5514,7 +5514,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               style={{
                 flex: '0 0 auto',
                 minWidth: '150px',
-                background: 'linear-gradient(135deg, #dc2626 0%, #991b1b 100%)',
+                background: '#dc2626',
                 border: '1px solid #ef4444',
                 color: '#ffffff',
                 fontWeight: 800,
@@ -5560,10 +5560,10 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 padding: '0.7rem 0.95rem',
                 borderRadius: '8px',
                 background: sourcePrepProgress.status === 'ready'
-                  ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.05) 100%)'
+                  ? 'rgba(16, 185, 129, 0.1)'
                   : sourcePrepProgress.status === 'error'
                   ? 'rgba(239, 68, 68, 0.1)'
-                  : 'linear-gradient(135deg, rgba(59, 130, 246, 0.14) 0%, rgba(147, 51, 234, 0.08) 100%)',
+                  : 'rgba(59, 130, 246, 0.14)',
                 border: sourcePrepProgress.status === 'ready'
                   ? '1px solid rgba(16, 185, 129, 0.4)'
                   : sourcePrepProgress.status === 'error'
@@ -5684,7 +5684,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                       style={{
                         height: '100%',
                         width: `${Math.max(3, Math.min(100, Math.round(sourcePrepProgress.progress_percent)))}%`,
-                        background: 'linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899)',
+                        background: '#3b82f6',
                         borderRadius: '3px',
                         transition: 'width 0.3s ease'
                       }}
@@ -5770,7 +5770,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.35rem',
-                    background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                    background: '#f59e0b',
                     border: '1px solid rgba(245, 158, 11, 0.7)',
                     color: '#ffffff',
                     fontWeight: 700,
@@ -5798,7 +5798,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.35rem',
-                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                    background: '#10b981',
                     border: '1px solid rgba(16, 185, 129, 0.6)',
                     color: '#ffffff',
                     fontWeight: 700,
@@ -5854,7 +5854,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   type="button"
                   onClick={() => onRetryClip()}
                   style={{
-                    background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+                    background: '#f59e0b',
                     border: '1px solid rgba(245, 158, 11, 0.6)',
                     color: '#fff',
                     fontWeight: 700,
@@ -5885,7 +5885,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   height: '100%',
                   background: batchProgress.overall_status === 'error'
                     ? '#ef4444'
-                    : 'linear-gradient(90deg, #ff5e3a, #ff2a5f)',
+                    : '#ff5e3a',
                   width: `${Math.round((batchProgress.clips.filter(c => c.status === 'completed').length / (batchProgress.total_clips || 1)) * 100)}%`,
                   transition: 'width 0.3s ease'
                 }}
@@ -6152,7 +6152,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                             style={{
                               height: '100%',
                               width: `${overallPercent}%`,
-                              background: 'linear-gradient(90deg, #ff5e3a, #ff2a5f)',
+                              background: '#ff5e3a',
                               borderRadius: '3px',
                               transition: 'width 0.25s ease'
                             }}

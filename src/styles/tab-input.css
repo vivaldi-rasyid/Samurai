@@ -14,12 +14,12 @@
 
 .history-highlight-panel:hover {
   border-color: var(--primary);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.95), 0 0 15px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.95), 0 0 15px rgba(216, 64, 47, 0.15);
 }
 
 .history-search-input {
-  background: #0d0e14;
-  border: 1px solid #262a38;
+  background: #0f0d0e;
+  border: 1px solid #322a2c;
   border-radius: var(--radius-md);
   color: #fff;
   padding: 0.5rem 0.85rem 0.5rem 2.2rem;
@@ -43,8 +43,8 @@
   align-items: center;
   padding: 0.85rem 1rem;
   border-radius: var(--radius-md);
-  background: #0d0e14;
-  border: 1px solid #262a38;
+  background: #0f0d0e;
+  border: 1px solid #322a2c;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -57,7 +57,7 @@
 
 /* Glowing text - Cyber Violet */
 .text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #f5d0fe 30%, #f026ff 100%);
+  background: #ffffff;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -109,7 +109,7 @@
 
 /* Standard Inputs */
 .form-input {
-  background: #10121a !important;
+  background: #120f10 !important;
   border: 1px solid var(--border-color) !important;
   border-radius: var(--radius-md);
   padding: 0.875rem 1.25rem;
@@ -122,7 +122,7 @@
 
 .form-input:focus {
   outline: none;
-  border-color: #8b5cf6 !important;
+  border-color: #d8402f !important;
   box-shadow: none !important;
 }
 
@@ -139,7 +139,7 @@
 /* Custom Segmented Control for duration */
 .duration-selector {
   display: flex;
-  background: #151720;
+  background: #181416;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 4px;
@@ -172,20 +172,15 @@
 }
 
 .duration-btn.active {
-  background: rgba(139, 92, 246, 0.15) !important;
+  background: rgba(216, 64, 47, 0.15) !important;
   color: #ffffff !important;
   box-shadow: none !important;
-  border: 1px solid #8b5cf6 !important;
+  border: 1px solid #d8402f !important;
 }
 
 /* Skeleton Loading Animation */
 .skeleton-pulse {
-  background: linear-gradient(
-    90deg,
-    rgba(22, 32, 59, 0.5) 25%,
-    rgba(30, 41, 73, 0.8) 50%,
-    rgba(22, 32, 59, 0.5) 75%
-  );
+  background: rgba(22, 32, 59, 0.5);
   background-size: 200% 100%;
   animation: loading-pulse 1.5s infinite;
   border-radius: var(--radius-md);
@@ -297,7 +292,7 @@
 
 .step-mini-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  background: var(--primary);
   border-radius: var(--radius-md);
   transition: width 0.4s ease;
 }
@@ -319,12 +314,12 @@
   background: rgba(13, 19, 36, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(216, 64, 47, 0.3);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(168, 85, 247, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(216, 64, 47, 0.1);
   animation: fadeInSubtitle 0.3s ease-out;
 }
 
@@ -340,8 +335,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(168, 85, 247, 0.15);
-  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(216, 64, 47, 0.15);
+  border: 1px solid rgba(216, 64, 47, 0.35);
   color: var(--primary);
   font-size: 0.75rem;
   font-weight: 700;
@@ -426,13 +421,13 @@
 
 @keyframes pulse-border {
   0% {
-    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4);
+    box-shadow: 0 0 0 0 rgba(216, 64, 47, 0.4);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(168, 85, 247, 0);
+    box-shadow: 0 0 0 8px rgba(216, 64, 47, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+    box-shadow: 0 0 0 0 rgba(216, 64, 47, 0);
   }
 }
 
@@ -474,8 +469,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 1.5rem;
-  background: #1b1e29;
-  border: 1px solid #353a4d;
+  background: #211b1d;
+  border: 1px solid #43373a;
   font-family: var(--font-sans);
   margin-top: 1.5rem;
   margin-bottom: 2rem;

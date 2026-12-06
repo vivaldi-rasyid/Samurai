@@ -55,13 +55,13 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <Unlock size={14} color="#10b981" />
-            <span>[MODE TESTER / DEVELOPER AKTIF] — Tab 03 Auto Clipper Terbuka di Deployment</span>
+            <span>[MODE TESTER / DEVELOPER AKTIF], Tab 03 Auto Clipper Terbuka di Deployment</span>
           </div>
           <button
             type="button"
             onClick={onResetAdminStatus}
             style={{
-              background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+              background: '#ef4444',
               border: '1px solid #b91c1c',
               color: '#fff',
               padding: '0.3rem 0.75rem',
@@ -167,13 +167,13 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
         >
           <span className="workflow-step-num">03</span>
           {(!isLocalhost && !isDevUnlocked) ? (
-            <Lock size={14} className="workflow-step-icon" style={{ color: '#d946ef' }} />
+            <Lock size={14} className="workflow-step-icon" style={{ color: '#d8402f' }} />
           ) : (
             <Scissors size={15} className="workflow-step-icon" />
           )}
           <span className="workflow-step-title">AUTO CLIPPER</span>
           {(!isLocalhost && !isDevUnlocked) ? (
-            <span className="workflow-tab-count" style={{ background: 'rgba(217, 70, 239, 0.2)', color: '#d946ef', border: '1px solid rgba(217, 70, 239, 0.5)' }}>
+            <span className="workflow-tab-count" style={{ background: 'rgba(216, 64, 47, 0.2)', color: '#d8402f', border: '1px solid rgba(216, 64, 47, 0.5)' }}>
               [OPTIMASI]
             </span>
           ) : markedClipsCount > 0 ? (
@@ -265,7 +265,7 @@ export const WorkflowTabs: React.FC<WorkflowTabsProps> = ({
                     fontSize: '0.78rem',
                     background: (!isLocalhost && !isDevUnlocked) ? 'transparent' : 'var(--primary)',
                     color: (!isLocalhost && !isDevUnlocked) ? 'var(--text-primary)' : '#000000',
-                    border: (!isLocalhost && !isDevUnlocked) ? '1px solid rgba(217, 70, 239, 0.5)' : undefined,
+                    border: (!isLocalhost && !isDevUnlocked) ? '1px solid rgba(216, 64, 47, 0.5)' : undefined,
                     fontWeight: 700,
                     display: 'inline-flex',
                     alignItems: 'center',
