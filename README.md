@@ -4,6 +4,14 @@
 
 > **About this version:** Samurai is based on [Cheat Clip PRO](https://github.com/galihjuansaputra/cheat-clip-pro) by Johansa Juansaputra (MIT license, see `LICENSE`). This version redesigns the interface and adds an optional outro video that is appended to the end of each rendered clip. The clipping engine and the rest of the features come from the original project.
 
+## Screenshots
+
+![Landing screen](docs/screenshots/landing.png)
+
+![Auto Clipper, Export & render with the outro video option](docs/screenshots/studio-export.png)
+
+![Auto Clipper, Canvas & layout](docs/screenshots/studio-canvas.png)
+
 ---
 
 ## ⚡ Quick Start & Setup
