@@ -10,7 +10,7 @@ export const AppFooter: React.FC = () => {
         alignItems: 'center',
         justifyContent: 'center',
         textAlign: 'center',
-        fontFamily: "var(--font-mono, 'JetBrains Mono', monospace)",
+        fontFamily: 'var(--font-sans)',
         fontSize: '0.84rem',
         letterSpacing: '0.035em',
         color: '#858296',
@@ -40,12 +40,12 @@ export const AppFooter: React.FC = () => {
             textDecoration: 'underline',
             textUnderlineOffset: '4px',
             textDecorationThickness: '1.5px',
-            textDecorationColor: '#ff00ff',
+            textDecorationColor: '#8b5cf6',
             transition: 'all 0.2s ease',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.color = '#ff00ff';
-            e.currentTarget.style.textShadow = '0 0 10px rgba(255, 0, 255, 0.6)';
+            e.currentTarget.style.color = '#8b5cf6';
+            e.currentTarget.style.textShadow = '0 0 10px rgba(139, 92, 246, 0.6)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.color = '#f4f4f5';

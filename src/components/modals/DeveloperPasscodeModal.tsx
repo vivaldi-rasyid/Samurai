@@ -48,7 +48,7 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid #272238',
+            borderBottom: '1px solid #353a4d',
             paddingBottom: '0.75rem',
             marginBottom: '1rem',
           }}
@@ -111,7 +111,7 @@ export const DeveloperPasscodeModal: React.FC<DeveloperPasscodeModalProps> = ({
           />
           {passcodeError && (
             <div style={{ color: '#ef4444', fontSize: '0.75rem', marginBottom: '0.75rem', fontWeight: 600 }}>
-              [!] {passcodeError}
+              {passcodeError}
             </div>
           )}
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.6rem', marginTop: '1rem' }}>

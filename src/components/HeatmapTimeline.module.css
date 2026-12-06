@@ -14,7 +14,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.75rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--text-muted);
   font-weight: 700;
 }
@@ -54,7 +54,7 @@
   border: 1px solid var(--border-color);
   padding: 2px 6px;
   font-size: 0.65rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--text-primary);
   pointer-events: none;
   display: flex;
@@ -77,7 +77,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.65rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--text-muted);
 }
 
@@ -105,5 +105,5 @@
   width: 8px;
   height: 8px;
   border: 1px dashed var(--secondary);
-  background: rgba(255, 0, 255, 0.12);
+  background: rgba(139, 92, 246, 0.12);
 }

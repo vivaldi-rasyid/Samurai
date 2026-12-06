@@ -29,3 +29,6 @@
 
 /* Modals & Precision Tools */
 @import "./styles/trimmer-modal.css";
+
+/* Friendly UI layer — rounded shapes, calmer glow, readable header. Loaded last. */
+@import "./styles/friendly.css";

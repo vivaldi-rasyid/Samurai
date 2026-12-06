@@ -114,7 +114,7 @@ function getFriendlyErrorMessage(rawMsg: string): string {
     return 'Download interrupted by internet lag ("moov atom not found"). The video stream was cut off before finishing. Click "[~] Retry" to re-download.';
   }
   if (lower.includes("bot verification") || lower.includes("sign in") || lower.includes("confirm you're not a bot")) {
-    return 'YouTube requires cookies verification. Click the [*] Cookies Manager button in the top navbar to save your YouTube cookies.';
+    return 'YouTube requires cookies verification. Click the Cookies Manager button in the top navbar to save your YouTube cookies.';
   }
   if (lower.includes("rendering timed out") || (lower.includes("timed out") && lower.includes("rendering"))) {
     return 'Video rendering timed out due to duration/complexity. Click "[~] Retry" or switch to Universal CPU encoder in Studio Settings.';
@@ -126,7 +126,7 @@ function getFriendlyErrorMessage(rawMsg: string): string {
     return 'GPU hardware encoder failed. Please switch Video Encoder to "Universal CPU (libx264)" in Studio Settings.';
   }
   if (lower.includes("no space left") || lower.includes("disk full") || lower.includes("out of disk")) {
-    return 'Disk storage is full. Please click "[x] Clear Temp" to free up storage space.';
+    return 'Disk storage is full. Please click "Clear Temp" to free up storage space.';
   }
   if (lower.includes("whisper") || lower.includes("transcribe")) {
     return 'Word transcription failed. Check your audio track or switch subtitle style to none.';
@@ -156,7 +156,7 @@ const ClipRenderErrorBox: React.FC<{ errorMessage: string; t: any; onRetry?: () 
         padding: '0.55rem 0.75rem',
         background: 'rgba(255, 30, 39, 0.12)',
         border: '1px solid #ff1e27',
-        borderRadius: 0,
+        borderRadius: 'var(--radius-md)',
         fontSize: '0.72rem',
         color: '#fca5a5',
         display: 'flex',
@@ -183,7 +183,7 @@ const ClipRenderErrorBox: React.FC<{ errorMessage: string; t: any; onRetry?: () 
               style={{
                 background: 'linear-gradient(135deg, #f59e0b, #d97706)',
                 border: '1px solid rgba(245, 158, 11, 0.6)',
-                borderRadius: 0,
+                borderRadius: 'var(--radius-md)',
                 color: '#ffffff',
                 fontSize: '0.65rem',
                 padding: '2px 8px',
@@ -207,7 +207,7 @@ const ClipRenderErrorBox: React.FC<{ errorMessage: string; t: any; onRetry?: () 
             style={{
               background: copied ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.08)',
               border: `1px solid ${copied ? 'rgba(16, 185, 129, 0.4)' : 'rgba(255, 255, 255, 0.15)'}`,
-              borderRadius: 0,
+              borderRadius: 'var(--radius-md)',
               color: copied ? '#34d399' : '#e2e8f0',
               fontSize: '0.65rem',
               padding: '2px 7px',
@@ -2024,7 +2024,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
           <div>
             <div className="studio-title-badge-row">
               <h2 className="studio-main-heading" style={{ fontSize: '1.4rem', fontFamily: 'var(--font-mono)', fontWeight: 800 }}>
-                <span style={{ color: '#ff00ff' }}>&gt;_</span> {t.studio.heading}
+                <span style={{ color: '#8b5cf6' }}>&gt;_</span> {t.studio.heading}
               </h2>
             </div>
             <p className="studio-subtext">
@@ -2044,12 +2044,12 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 fontSize: '0.78rem',
                 fontWeight: 700,
                 fontFamily: 'var(--font-mono)',
-                background: 'rgba(255, 0, 255, 0.12)',
-                border: '1px solid #ff00ff',
-                color: '#ff00ff',
-                boxShadow: '0 0 10px rgba(255, 0, 255, 0.25)',
+                background: 'rgba(139, 92, 246, 0.12)',
+                border: '1px solid #8b5cf6',
+                color: '#8b5cf6',
+                boxShadow: '0 0 10px rgba(139, 92, 246, 0.25)',
                 cursor: 'pointer',
-                borderRadius: 0,
+                borderRadius: 'var(--radius-md)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem'
@@ -2068,12 +2068,12 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               alignItems: 'center',
               gap: '0.4rem',
               padding: '0.45rem 0.85rem',
-              borderRadius: 0,
+              borderRadius: 'var(--radius-md)',
               fontSize: '0.78rem',
               fontWeight: 700,
               fontFamily: 'var(--font-mono)',
-              background: '#0d0d14',
-              border: '1px solid #272238',
+              background: '#181b26',
+              border: '1px solid #353a4d',
               color: 'var(--text-secondary)',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
@@ -2085,8 +2085,8 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
             }}
             onMouseLeave={e => {
               e.currentTarget.style.color = 'var(--text-secondary)';
-              e.currentTarget.style.borderColor = '#272238';
-              e.currentTarget.style.background = '#0d0d14';
+              e.currentTarget.style.borderColor = '#353a4d';
+              e.currentTarget.style.background = '#181b26';
             }}
             title={t.studio.resetToDefaultsTooltip || 'Reset all settings to default values'}
           >
@@ -2459,7 +2459,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
 
             {titlePosition === 'none' && (
               <div className="subtitles-disabled-notice-box" style={{ marginBottom: '0.75rem' }}>
-                <span>[!] {t.studio.titleDisabledNotice || "Headline hook & title banner are disabled. Live preview and final export will have no hook banner."}</span>
+                <span>{t.studio.titleDisabledNotice || "Headline hook & title banner are disabled. Live preview and final export will have no hook banner."}</span>
               </div>
             )}
 
@@ -2946,7 +2946,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
 
             {captionStyle === 'none' && (
               <div className="subtitles-disabled-notice-box" style={{ marginBottom: '0.75rem' }}>
-                <span>[!] {t.studio.subtitlesDisabledNotice}</span>
+                <span>{t.studio.subtitlesDisabledNotice}</span>
               </div>
             )}
 
@@ -4349,7 +4349,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               <div className="compilation-config-card">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
                   <label className="compilation-label" style={{ margin: 0, fontWeight: 500, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                    <span>[+] {t.studio.compilationHookLabel}</span>
+                    <span>{t.studio.compilationHookLabel}</span>
                   </label>
                   <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 400 }}>
                     {t.studio.fileNameBadge || 'Optional'}
@@ -4867,7 +4867,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                             </svg>
                             <span className="pip-skeleton-text">CAM</span>
                           </div>
-                          <div className="wireframe-pip-badge">[*] CAM</div>
+                          <div className="wireframe-pip-badge">CAM</div>
                         </div>
                       )}
 
@@ -5144,15 +5144,15 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     style={{
                       width: '30px',
                       height: '30px',
-                      background: isMuted ? 'rgba(255, 0, 255, 0.15)' : '#060608',
-                      border: isMuted ? '1px solid #ff00ff' : '1px solid #201e2c',
-                      color: isMuted ? '#ff00ff' : '#ffffff',
-                      boxShadow: isMuted ? '0 0 8px rgba(255, 0, 255, 0.35)' : 'none',
+                      background: isMuted ? 'rgba(139, 92, 246, 0.15)' : '#0d0e14',
+                      border: isMuted ? '1px solid #8b5cf6' : '1px solid #262a38',
+                      color: isMuted ? '#8b5cf6' : '#ffffff',
+                      boxShadow: isMuted ? '0 0 8px rgba(139, 92, 246, 0.35)' : 'none',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       cursor: 'pointer',
-                      borderRadius: 0,
+                      borderRadius: 'var(--radius-md)',
                     }}
                   >
                     {isMuted ? (
@@ -5185,15 +5185,15 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     style={{
                       width: '30px',
                       height: '30px',
-                      background: isLooping ? 'rgba(255, 0, 255, 0.2)' : '#060608',
-                      border: isLooping ? '1px solid #ff00ff' : '1px solid #201e2c',
-                      color: isLooping ? '#ff00ff' : 'var(--text-muted)',
-                      boxShadow: isLooping ? '0 0 8px rgba(255, 0, 255, 0.45)' : 'none',
+                      background: isLooping ? 'rgba(139, 92, 246, 0.2)' : '#0d0e14',
+                      border: isLooping ? '1px solid #8b5cf6' : '1px solid #262a38',
+                      color: isLooping ? '#8b5cf6' : 'var(--text-muted)',
+                      boxShadow: isLooping ? '0 0 8px rgba(139, 92, 246, 0.45)' : 'none',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      borderRadius: 0,
+                      borderRadius: 'var(--radius-md)',
                     }}
                   >
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -5690,7 +5690,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                 )}
                 {batchProgress.overall_status === 'cancelled' && (
                   <span className="queue-generating-pill" style={{ borderColor: '#ef4444', color: '#fca5a5' }}>
-                    {t.studio.statusCancelledShort || "[x] Dibatalkan"}
+                    {t.studio.statusCancelledShort || "Dibatalkan"}
                   </span>
                 )}
               </div>
@@ -5812,7 +5812,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               padding: '0.55rem 0.75rem',
               background: 'rgba(255, 30, 39, 0.12)',
               border: '1px solid #ff1e27',
-              borderRadius: 0,
+              borderRadius: 'var(--radius-md)',
               color: '#fca5a5',
               fontSize: '0.74rem',
               display: 'flex',
@@ -5837,7 +5837,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     fontWeight: 700,
                     fontSize: '0.7rem',
                     padding: '3px 9px',
-                    borderRadius: 0,
+                    borderRadius: 'var(--radius-md)',
                     cursor: 'pointer',
                     boxShadow: '0 0 8px rgba(245, 158, 11, 0.35)',
                     flexShrink: 0,
@@ -5985,14 +5985,14 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                                 color: '#f87171',
                                 background: 'rgba(239, 68, 68, 0.15)',
                                 padding: '2px 8px',
-                                borderRadius: 0,
+                                borderRadius: 'var(--radius-md)',
                                 border: '1px solid #ef4444',
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '0.25rem'
                               }}
                             >
-                              <X size={11} /> {t.studio.statusCancelledShort || '[x] Dibatalkan'}
+                              <X size={11} /> {t.studio.statusCancelledShort || 'Dibatalkan'}
                             </span>
                             {onRetryClip && batchProgress.overall_status !== 'running' && batchProgress.overall_status !== 'cancelling' && (
                               <button
@@ -6001,7 +6001,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                                 style={{
                                   background: 'rgba(245, 158, 11, 0.18)',
                                   border: '1px solid rgba(245, 158, 11, 0.5)',
-                                  borderRadius: 0,
+                                  borderRadius: 'var(--radius-md)',
                                   color: '#fbbf24',
                                   fontSize: '0.68rem',
                                   fontWeight: 700,
@@ -6029,7 +6029,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                                 color: '#ff1e27',
                                 background: 'rgba(255, 30, 39, 0.15)',
                                 padding: '2px 8px',
-                                borderRadius: 0,
+                                borderRadius: 'var(--radius-md)',
                                 border: '1px solid #ff1e27',
                                 display: 'inline-flex',
                                 alignItems: 'center',
@@ -6045,7 +6045,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                                 style={{
                                   background: 'rgba(245, 158, 11, 0.18)',
                                   border: '1px solid rgba(245, 158, 11, 0.5)',
-                                  borderRadius: 0,
+                                  borderRadius: 'var(--radius-md)',
                                   color: '#fbbf24',
                                   fontSize: '0.68rem',
                                   fontWeight: 700,

@@ -1,7 +1,7 @@
 .clip-card {
-  background: #0a0a0f !important;
+  background: #151720 !important;
   border: 1px solid var(--border-color) !important;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 1.25rem;
   cursor: pointer;
   transition: var(--transition-smooth);
@@ -12,13 +12,13 @@
 
 .clip-card:hover {
   background: #0f0e16 !important;
-  border-color: rgba(255, 0, 255, 0.35) !important;
+  border-color: rgba(139, 92, 246, 0.35) !important;
 }
 
 .clip-card.active {
   background: #130f1c !important;
-  border-color: #ff00ff !important;
-  box-shadow: 0 0 10px rgba(255, 0, 255, 0.2) !important;
+  border-color: #8b5cf6 !important;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.2) !important;
 }
 
 .clip-card.active * {
@@ -48,28 +48,28 @@
   justify-content: center;
   gap: 0.35rem;
   padding: 0.28rem 0.65rem;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-size: 0.82rem;
   font-weight: 600;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 /* 1. Paling Viral (Super Viral / High): Hijau Neon Terang */
 .score-high {
-  background: rgba(0, 255, 102, 0.14) !important;
-  color: #00ff66 !important;
-  border: 1.5px solid #00ff66 !important;
-  box-shadow: 0 0 10px rgba(0, 255, 102, 0.45);
+  background: rgba(52, 211, 153, 0.14) !important;
+  color: #34d399 !important;
+  border: 1.5px solid #34d399 !important;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
 }
 
 /* 2. Yang Sedang (Medium / Average): Biru Neon */
 .score-medium {
-  background: rgba(0, 240, 255, 0.14) !important;
-  color: #00f0ff !important;
-  border: 1.5px solid #00f0ff !important;
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+  background: rgba(34, 211, 238, 0.14) !important;
+  color: #22d3ee !important;
+  border: 1.5px solid #22d3ee !important;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
 }
 
 /* 3. Yang Jelek (Low / Poor): Merah Terang */
@@ -87,14 +87,14 @@
   font-size: 0.82rem;
   color: var(--text-secondary);
   font-weight: 500;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .timestamp-pill {
   background: rgba(255, 255, 255, 0.05);
   padding: 0.15rem 0.5rem;
-  border-radius: 0;
-  font-family: var(--font-mono);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
   color: var(--primary);
   font-weight: 600;
 }
@@ -129,7 +129,7 @@
   flex-direction: column;
   gap: 0.5rem;
   background: rgba(255, 255, 255, 0.015);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 0.6rem 0.8rem;
   border: 1px solid rgba(255, 255, 255, 0.04);
   margin-top: 0.75rem;
@@ -147,7 +147,7 @@
 
 .suggestion-label {
   font-weight: 600;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   color: var(--text-muted);
   white-space: nowrap;
@@ -167,7 +167,7 @@
   cursor: pointer;
   padding: 2px 6px;
   font-size: 0.75rem;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   transition: var(--transition-smooth);
   display: flex;
   align-items: center;
@@ -188,7 +188,7 @@
   gap: 4px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-color);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 0.15rem 0.45rem;
   font-family: monospace;
   font-size: 0.78rem;
@@ -208,11 +208,11 @@
   top: calc(100% + 6px);
   min-width: 290px;
   max-width: 340px;
-  background: #0a0a0f;
-  border: 1px solid #00f0ff;
-  border-radius: 0;
+  background: #151720;
+  border: 1px solid #22d3ee;
+  border-radius: var(--radius-md);
   padding: 0.5rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 240, 255, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 16px rgba(34, 211, 238, 0.25);
   z-index: 9999;
   display: flex;
   flex-direction: column;
@@ -224,9 +224,9 @@
 
 .timestamp-scope-selector {
   display: flex;
-  background: #060608;
-  border: 1px solid #201e2c;
-  border-radius: 0;
+  background: #0d0e14;
+  border: 1px solid #262a38;
+  border-radius: var(--radius-md);
   padding: 3px;
   gap: 4px;
   margin-bottom: 0.25rem;
@@ -241,7 +241,7 @@
   padding: 0.35rem 0.5rem;
   font-size: 0.75rem;
   font-weight: 600;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
@@ -256,10 +256,10 @@
 }
 
 .timestamp-scope-btn.active {
-  background: rgba(0, 240, 255, 0.15);
-  border-color: #00f0ff;
-  color: #00f0ff;
-  box-shadow: 0 2px 8px rgba(0, 240, 255, 0.25);
+  background: rgba(34, 211, 238, 0.15);
+  border-color: #22d3ee;
+  color: #22d3ee;
+  box-shadow: 0 2px 8px rgba(34, 211, 238, 0.25);
 }
 
 .timestamp-scope-btn.active.scope-marked {
@@ -273,13 +273,13 @@
   font-size: 0.68rem;
   font-weight: 700;
   padding: 1px 6px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.08);
   color: inherit;
 }
 
 .timestamp-scope-btn.active .timestamp-scope-count {
-  background: rgba(0, 240, 255, 0.3);
+  background: rgba(34, 211, 238, 0.3);
   color: #fff;
 }
 
@@ -293,7 +293,7 @@
   color: #fbbf24;
   background: rgba(245, 158, 11, 0.1);
   border: 1px dashed rgba(245, 158, 11, 0.3);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 0.4rem 0.6rem;
   margin-bottom: 0.25rem;
   line-height: 1.35;
@@ -305,7 +305,7 @@
   align-items: flex-start;
   gap: 0.15rem;
   padding: 0.5rem 0.65rem;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   border: none;
   background: transparent;
   color: var(--text-primary);
@@ -325,10 +325,10 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.28rem 0.65rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 700;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   letter-spacing: 0.02em;
@@ -346,17 +346,17 @@
 
 /* 1. Copy Timestamps: Bright Neon Cyan / Electric Blue */
 .toolbar-btn-timestamps {
-  background: rgba(0, 240, 255, 0.08);
-  border: 1.5px solid #00f0ff;
-  color: #00f0ff;
-  box-shadow: 0 0 6px rgba(0, 240, 255, 0.18);
+  background: rgba(34, 211, 238, 0.08);
+  border: 1.5px solid #22d3ee;
+  color: #22d3ee;
+  box-shadow: 0 0 6px rgba(34, 211, 238, 0.18);
 }
 
 .toolbar-btn-timestamps:hover {
-  background: rgba(0, 240, 255, 0.22);
-  border-color: #00f0ff;
+  background: rgba(34, 211, 238, 0.22);
+  border-color: #22d3ee;
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
 }
 
 /* 2. Copy All Markdown: Bright Neon Magenta / Fuchsia */
@@ -376,17 +376,17 @@
 
 /* 3. Download JSON: Bright Neon Lime / Emerald */
 .toolbar-btn-json {
-  background: rgba(0, 255, 102, 0.08);
-  border: 1.5px solid #00ff66;
-  color: #00ff66;
-  box-shadow: 0 0 6px rgba(0, 255, 102, 0.18);
+  background: rgba(52, 211, 153, 0.08);
+  border: 1.5px solid #34d399;
+  color: #34d399;
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.18);
 }
 
 .toolbar-btn-json:hover {
-  background: rgba(0, 255, 102, 0.22);
-  border-color: #00ff66;
+  background: rgba(52, 211, 153, 0.22);
+  border-color: #34d399;
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(0, 255, 102, 0.55);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.55);
 }
 
 /* 4. Download SRT: Bright Neon Yellow / Electric Amber */
@@ -406,7 +406,7 @@
 
 .transcript-box {
   background: rgba(0, 0, 0, 0.3);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 1rem;
   font-size: 0.875rem;
   line-height: 1.6;
@@ -426,7 +426,7 @@
   border: 1px solid var(--accent);
   color: var(--text-primary);
   padding: 0.85rem 1.15rem 0.85rem 1.25rem;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-weight: 600;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 10px rgba(16, 185, 129, 0.2);
   display: flex;
@@ -450,7 +450,7 @@
   padding: 0.25rem 0.45rem;
   margin-left: 0.5rem;
   cursor: pointer;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -492,7 +492,7 @@
 }
 
 .virality-filter-select option {
-  background-color: #0a0a0f;
+  background-color: #151720;
   color: var(--text-primary);
 }
 
@@ -538,9 +538,9 @@
 
 .logo-title {
   font-size: 2.25rem;
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-sans) !important;
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: -0.03em;
   margin: 0;
   line-height: 1.1;
@@ -552,15 +552,15 @@
   align-items: center;
   gap: 0.3rem;
   font-size: 0.72rem;
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-sans) !important;
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: none;
   background: linear-gradient(135deg, #ff007a 0%, #7928ca 100%);
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   padding: 0.22rem 0.55rem;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   box-shadow: 0 0 14px rgba(255, 0, 122, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.35);
   line-height: 1;
@@ -845,7 +845,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #ffffff;
   padding: 8px 20px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-size: 1rem;
   font-weight: 500;
   text-align: center;

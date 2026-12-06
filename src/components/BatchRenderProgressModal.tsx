@@ -114,14 +114,14 @@ export const BatchRenderProgressModal: React.FC<BatchRenderProgressModalProps> =
                         className={styles.btnDownloadClip}
                         title={t.batchProgress.downloadMp4Tooltip}
                       >
-                        [v] MP4
+                        MP4
                       </a>
                     )}
                   </div>
                 )}
                 {clip.status === 'cancelled' && (
                   <span className={`${styles.statusBadge} ${styles.badgeError}`} style={{ borderColor: '#ef4444', color: '#f87171' }}>
-                    {t.batchProgress.statusCancelled || '[x] Dibatalkan'}
+                    {t.batchProgress.statusCancelled || 'Dibatalkan'}
                   </span>
                 )}
                 {clip.status === 'error' && (

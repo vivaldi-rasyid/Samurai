@@ -31,7 +31,7 @@ export const ClipperMaintenanceModal: React.FC<ClipperMaintenanceModalProps> = (
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid #272238',
+            borderBottom: '1px solid #353a4d',
             paddingBottom: '0.75rem',
             marginBottom: '1rem',
           }}

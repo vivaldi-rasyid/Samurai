@@ -228,7 +228,7 @@ export function useRawDownload({
           ...prev,
           [clipKey]: { status: 'ready' }
         }));
-        setToastMessage(`[OK] ${clip.title} (raw)`);
+        setToastMessage(`${clip.title} (raw)`);
         setTimeout(() => {
           setClipDownloadStates(prev => ({
             ...prev,

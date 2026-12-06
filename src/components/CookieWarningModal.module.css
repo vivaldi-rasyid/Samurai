@@ -41,7 +41,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--status-warning);
   margin-bottom: 1.1rem;
 }
@@ -51,7 +51,7 @@
   font-weight: 800;
   color: var(--text-primary);
   margin: 0 0 0.65rem 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -94,7 +94,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.78rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--text-secondary);
   cursor: pointer;
   margin-bottom: 1.4rem;
@@ -123,7 +123,7 @@
   color: #000;
   font-weight: 800;
   font-size: 0.88rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   cursor: pointer;
   box-shadow: 0 0 16px var(--status-success-glow);
   transition: var(--transition-fast);
@@ -152,7 +152,7 @@
   color: var(--text-secondary);
   font-weight: 600;
   font-size: 0.82rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   cursor: pointer;
   transition: var(--transition-fast);
 }
@@ -170,7 +170,7 @@
   color: var(--status-warning);
   font-weight: 700;
   font-size: 0.82rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   cursor: pointer;
   transition: var(--transition-fast);
 }

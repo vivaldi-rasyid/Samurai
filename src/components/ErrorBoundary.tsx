@@ -44,7 +44,7 @@ export class ErrorBoundary extends Component<Props, State> {
             justifyContent: 'center',
             padding: '2.5rem 1.5rem',
             color: '#f4f4f5',
-            fontFamily: "var(--font-mono, 'JetBrains Mono', monospace)",
+            fontFamily: 'var(--font-sans)',
             textAlign: 'center',
             boxSizing: 'border-box',
           }}
@@ -121,9 +121,9 @@ export class ErrorBoundary extends Component<Props, State> {
                 type="button"
                 onClick={this.handleReset}
                 style={{
-                  background: 'rgba(255, 0, 255, 0.15)',
-                  border: '1px solid #ff00ff',
-                  color: '#ff00ff',
+                  background: 'rgba(139, 92, 246, 0.15)',
+                  border: '1px solid #8b5cf6',
+                  color: '#8b5cf6',
                   padding: '0.65rem 1.4rem',
                   cursor: 'pointer',
                   fontWeight: 700,
@@ -132,7 +132,7 @@ export class ErrorBoundary extends Component<Props, State> {
                   alignItems: 'center',
                   gap: '0.5rem',
                   transition: 'all 0.2s ease',
-                  boxShadow: '0 0 10px rgba(255, 0, 255, 0.3)',
+                  boxShadow: '0 0 10px rgba(139, 92, 246, 0.3)',
                 }}
               >
                 <RefreshCw size={14} /> Pulihkan Tampilan

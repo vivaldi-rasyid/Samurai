@@ -11,7 +11,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   user-select: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .btn {
@@ -23,7 +23,7 @@
   height: 100%;
   font-size: 0.78rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   border: none;
   border-right: 1px solid var(--border-color);
   cursor: pointer;

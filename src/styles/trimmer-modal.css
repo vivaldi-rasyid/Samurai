@@ -53,7 +53,7 @@
 .trimmer-title {
   font-size: 1.2rem;
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 800;
   color: var(--text-primary);
 }
@@ -61,10 +61,10 @@
 .trimmer-limit-pill {
   font-size: 0.68rem;
   padding: 0.15rem 0.55rem;
-  background: rgba(255, 0, 255, 0.12);
+  background: rgba(139, 92, 246, 0.12);
   border: 1px solid var(--primary);
   color: var(--primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 700;
 }
 
@@ -73,7 +73,7 @@
   border: 1px solid var(--border-color);
   background: var(--bg-main);
   color: var(--text-secondary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   padding: 0.3rem 0.6rem;
   transition: var(--transition-fast);
 }
@@ -105,7 +105,7 @@
 .trimmer-name-label {
   font-size: 0.78rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -117,7 +117,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .trimmer-name-input:focus {
@@ -180,7 +180,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   font-size: 0.78rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--text-secondary);
 }
 
@@ -203,7 +203,7 @@
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 600;
   padding: 0.35rem 0.65rem;
@@ -250,7 +250,7 @@
   padding: 0.25rem 0.55rem;
   background: var(--bg-main);
   border: 1px solid var(--border-color);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   color: var(--text-secondary);
   display: inline-flex;
@@ -272,7 +272,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.75rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--text-muted);
 }
 
@@ -316,13 +316,13 @@
 }
 
 .trimmer-transcript-line.active {
-  background: rgba(255, 0, 255, 0.08);
+  background: rgba(139, 92, 246, 0.08);
   border-left: 2px solid var(--primary);
   color: var(--text-primary);
 }
 
 .trimmer-transcript-time {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--neon-cyan);
   font-size: 0.75rem;
   flex-shrink: 0;
@@ -344,11 +344,11 @@
   background: var(--bg-main);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 0.5rem 0.95rem;
   font-size: 0.78rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -370,11 +370,11 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 0.5rem 0.95rem;
   font-size: 0.8rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   cursor: pointer;
   transition: var(--transition-fast);
 }
@@ -387,9 +387,9 @@
 .trimmer-download-btn {
   padding: 0.55rem 1.4rem;
   font-size: 0.84rem;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-weight: 800;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;

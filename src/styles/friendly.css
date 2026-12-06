@@ -1,0 +1,82 @@
+/* ==========================================================================
+   FRIENDLY UI LAYER
+   Presentation-only overrides loaded last. Remove the @import in index.css
+   to revert to the original look of the shapes defined here.
+   ========================================================================== */
+
+/* Rounded shapes */
+button, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea,
+[class*="btn"], [class*="Btn"], [class*="button"], [class*="Button"],
+[class*="input"], [class*="Input"] {
+  border-radius: var(--radius-md);
+}
+
+[class*="panel"], [class*="Panel"], [class*="card"], [class*="Card"],
+[class*="modal"], [class*="Modal"], [class*="banner"], [class*="Banner"],
+.dashboard-grid > *, .workflow-tab-bar, .stepper-container {
+  border-radius: var(--radius-lg);
+}
+
+[class*="badge"], [class*="Badge"], [class*="pill"], [class*="Pill"], [class*="chip"],
+.workflow-tab-count, .status-dot {
+  border-radius: 999px;
+}
+
+img, video, canvas { border-radius: var(--radius-md); }
+
+/* Calmer glow: drop the neon halos on common surfaces */
+[class*="btn"], [class*="Btn"], [class*="card"], [class*="Card"], [class*="panel"],
+.glowing-btn, .glass-panel, .workflow-tab-btn, .header-nav-btn {
+  text-shadow: none !important;
+}
+.glass-panel, .workflow-tab-btn.active, .header-nav-btn.cookies-active,
+.header-nav-btn.support-btn:hover, .glowing-btn:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+}
+.workflow-tab-btn.active { box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18) !important; }
+.glowing-btn:not(:disabled) { box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35) !important; }
+.glowing-btn { color: #fff !important; }
+.glowing-btn:disabled { opacity: 0.55; box-shadow: none !important; }
+
+/* Focus rings that are easy to see */
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+input:focus, select:focus, textarea:focus, .form-input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2) !important;
+  outline: none;
+}
+
+/* Header: compact, single line, tidy */
+.app-header-inner { padding: 0.75rem 2rem; }
+.app-header { gap: 1rem; flex-wrap: wrap; }
+.logo-title { font-size: 1.15rem !important; white-space: nowrap; }
+.prompt-marker { display: none; }
+.logo-title-row { gap: 0.5rem; }
+.status-dot {
+  width: 8px; height: 8px;
+  background: var(--status-success) !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2) !important;
+}
+.header-subtitle { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.1rem; }
+.header-nav { gap: 0.5rem; flex-wrap: wrap; }
+.header-nav-btn { font-size: 0.8rem; background: var(--bg-surface); border-color: var(--border-color); white-space: nowrap; }
+.header-nav-btn:hover { background: var(--bg-surface-elevated); border-color: var(--border-active); color: var(--text-primary); }
+.header-nav-btn.cookies-active { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.35); }
+
+/* Workflow steps: pill stepper */
+.workflow-tab-bar { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; gap: 0.5rem; }
+.workflow-tab-btn {
+  flex: 0 1 auto; padding: 0.6rem 1.1rem; border-radius: 999px; background: var(--bg-surface);
+  border: 1px solid var(--border-color); font-size: 0.85rem; letter-spacing: 0;
+}
+.workflow-tab-btn.active { background: rgba(139, 92, 246, 0.14); border: 1px solid var(--primary); color: var(--text-primary); }
+.workflow-step-num { border-radius: 999px; min-width: 24px; height: 24px; }
+.workflow-tab-btn.active .workflow-step-num { background: var(--primary); color: #fff; box-shadow: none; }
+.workflow-tab-btn.active .workflow-step-icon { filter: none; }
+.workflow-process-connector .connector-arrow-box { display: none; }
+.workflow-process-connector .connector-line { width: 24px; }
+
+/* Scrollbar: soft */
+::-webkit-scrollbar-thumb { border: 2px solid var(--bg-main); border-radius: 999px; background: #353a4d; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+::-webkit-scrollbar-track { border-left: 0; }
