@@ -691,6 +691,7 @@ export const en = {
     outroToggleLabel: "Add outro at the end",
     outroShowWatermark: "Show watermark on the outro",
     outroShowWatermarkHint: "Off by default. Most campaigns want the template untouched.",
+    outroNeedsWatermark: "Turn on the watermark in the Watermark menu first.",
     outroHint: "Hard cut at the end of the video. It is resized to the chosen canvas and no effect or transition is added. In merge mode the outro is added once, after the last segment.",
     outroPerClipNote: (s: number) => `+${s}s on every clip`,
     outroMergedNote: (s: number) => `+${s}s once, at the end`,

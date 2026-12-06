@@ -4574,7 +4574,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   />
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                     {t.studio.outroShowWatermark}
-                    <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: '0.74rem' }}>{t.studio.outroShowWatermarkHint}</span>
+                    <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: '0.74rem' }}>{watermarkEnabled ? t.studio.outroShowWatermarkHint : t.studio.outroNeedsWatermark}</span>
                   </span>
                 </label>
               )}

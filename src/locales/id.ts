@@ -694,6 +694,7 @@ export const id: Translations = {
     outroToggleLabel: "Tambahkan outro di akhir",
     outroShowWatermark: "Tampilkan watermark di outro",
     outroShowWatermarkHint: "Nonaktif secara bawaan. Kebanyakan campaign ingin template apa adanya.",
+    outroNeedsWatermark: "Aktifkan dulu watermark di menu Watermark.",
     outroHint: "Potongan keras di akhir video. Ukurannya disesuaikan dengan canvas yang dipilih dan tanpa efek atau transisi. Di mode gabung, outro ditambahkan sekali setelah bagian terakhir.",
     outroPerClipNote: (s: number) => `+${s} dtk di setiap klip`,
     outroMergedNote: (s: number) => `+${s} dtk sekali, di akhir`,
