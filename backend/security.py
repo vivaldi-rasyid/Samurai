@@ -18,6 +18,9 @@ _PATTERNS = [
     (re.compile(r"(https?|socks5)://([^:]+):([^@\s]+)@", re.IGNORECASE), lambda m: f"{m.group(1)}://{m.group(2)}:*****@"),
     # Sensitive URL query parameters: api_key=..., openrouter_key=..., token=..., key=..., password=...
     (re.compile(r"(?i)(api_key|openrouter_key|token|key|password|secret)=([^&\s]+)"), lambda m: f"{m.group(1)}=[MASKED]"),
+    # Cookies sent in a URL query string (also in their URL-encoded Netscape form)
+    (re.compile(r"(?i)([?&]cookies?)=([^&\s\"]+)"), lambda m: f"{m.group(1)}=[MASKED]"),
+    (re.compile(r"(?i)(?:%0A)?\.?[a-z0-9.-]*(?:youtube|google)\.com%09(?:TRUE|FALSE)%09[^\s&\"]+"), lambda m: "[MASKED COOKIE]"),
     # Sensitive JSON payload fields: "api_key": "...", "cookies": "..."
     (re.compile(r'(?i)"(api_key|openrouter_key|token|password|cookies|cookie)"\s*:\s*"([^"]{6,})"'), lambda m: f'"{m.group(1)}": "[MASKED]"'),
     # YouTube sensitive cookie identifiers
