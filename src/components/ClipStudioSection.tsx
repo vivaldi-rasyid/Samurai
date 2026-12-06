@@ -552,6 +552,10 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     return getDefaultHardwareAccel(null);
   });
   const [hardwareInfo, setHardwareInfo] = useState<HardwareAccelInfo | null>(null);
+  // What Auto really uses: the GPU name only when NVENC works, otherwise the encoder that was picked (QSV, AMF, CPU).
+  const autoEncoderLabel = hardwareInfo?.recommended === 'nvenc' && hardwareInfo.gpu_name
+    ? hardwareInfo.gpu_name
+    : (hardwareInfo?.recommended ? hardwareInfo.recommended.toUpperCase() : '');
   const [hwDropdownOpen, setHwDropdownOpen] = useState<boolean>(false);
 
   useEffect(() => {
@@ -4678,7 +4682,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                   <div className="hw-trigger-info">
                     <span className="hw-trigger-name">
                       {hardwareAccel === 'auto'
-                        ? (hardwareInfo?.gpu_name ? `${t.studio.hwAuto} (${hardwareInfo.gpu_name})` : (hardwareInfo?.recommended ? `${t.studio.hwAuto} (${hardwareInfo.recommended.toUpperCase()})` : t.studio.hwAuto))
+                        ? (autoEncoderLabel ? `${t.studio.hwAuto} (${autoEncoderLabel})` : t.studio.hwAuto)
                         : hardwareAccel === 'nvenc'
                         ? (hardwareInfo?.gpu_name ? `NVIDIA NVENC (${hardwareInfo.gpu_name})` : t.studio.hwNvenc)
                         : hardwareAccel === 'client_gpu'
@@ -4693,7 +4697,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     </span>
                     <span className="hw-trigger-status-pill">
                       {hardwareAccel === 'auto'
-                        ? (hardwareInfo?.recommended ? `[${t.studio.hwDetectedPill}: ${(hardwareInfo.gpu_name || hardwareInfo.recommended).toUpperCase()}]` : `[${t.studio.hwDetectedPill}]`)
+                        ? (hardwareInfo?.recommended ? `[${t.studio.hwDetectedPill}: ${autoEncoderLabel.toUpperCase()}]` : `[${t.studio.hwDetectedPill}]`)
                         : hardwareAccel === 'client_gpu'
                         ? (isLocalEnvironment() ? 'Client GPU Accel' : 'Default: Client GPU')
                         : hardwareAccel === 'browser_wasm'
@@ -4746,9 +4750,9 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                       {
                         value: 'auto' as HardwareAccelOption,
                         badge: 'AUTO',
-                        title: hardwareInfo?.gpu_name ? `${t.studio.hwAuto} (${hardwareInfo.gpu_name})` : t.studio.hwAuto,
-                        desc: hardwareInfo?.recommended ? `${t.studio.hwAutoDesc} · Server Encoder: ${(hardwareInfo.gpu_name || hardwareInfo.recommended).toUpperCase()}` : t.studio.hwAutoDesc,
-                        status: isLocalEnvironment() && (!hardwareInfo?.recommended || hardwareInfo.recommended === 'cpu') ? `Default (${t.studio.hwAuto})` : (hardwareInfo?.recommended ? `Server ${(hardwareInfo.gpu_name || hardwareInfo.recommended).toUpperCase()}` : t.studio.hwDetectedPill),
+                        title: autoEncoderLabel ? `${t.studio.hwAuto} (${autoEncoderLabel})` : t.studio.hwAuto,
+                        desc: hardwareInfo?.recommended ? `${t.studio.hwAutoDesc} · Server Encoder: ${autoEncoderLabel.toUpperCase()}` : t.studio.hwAutoDesc,
+                        status: isLocalEnvironment() && (!hardwareInfo?.recommended || hardwareInfo.recommended === 'cpu') ? `Default (${t.studio.hwAuto})` : (hardwareInfo?.recommended ? `Server ${autoEncoderLabel.toUpperCase()}` : t.studio.hwDetectedPill),
                         isReady: true,
                         disabled: false,
                       },
@@ -4837,7 +4841,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     : hardwareAccel === 'client_gpu'
                     ? 'Client GPU Hardware Acceleration · Native WebCodecs VideoEncoder (0% Server CPU)'
                     : hardwareAccel === 'auto'
-                    ? (hardwareInfo?.gpu_name ? `${t.studio.hwAutoDesc} · Detected GPU: ${hardwareInfo.gpu_name}` : (hardwareInfo?.recommended ? `${t.studio.hwAutoDesc} · Recommended: ${hardwareInfo.recommended.toUpperCase()}` : t.studio.hwAutoDesc))
+                    ? (autoEncoderLabel ? `${t.studio.hwAutoDesc} · ${hardwareInfo?.recommended === 'nvenc' ? 'Detected GPU' : 'Encoder'}: ${autoEncoderLabel}` : t.studio.hwAutoDesc)
                     : hardwareAccel === 'nvenc'
                     ? (hardwareInfo?.gpu_name ? `Dedicated GPU Hardware Encoding using ${hardwareInfo.gpu_name}` : t.studio.hwNvencDesc)
                     : hardwareAccel === 'amf'
@@ -5466,7 +5470,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                         [WASM] {t.studio.hwWasm || 'Browser WASM Engine'}
                       </option>
                       <option value="auto">
-                        {t.studio.hwAuto} {hardwareInfo?.gpu_name ? `(${hardwareInfo.gpu_name})` : (hardwareInfo?.recommended ? `(${hardwareInfo.recommended.toUpperCase()})` : '')}
+                        {t.studio.hwAuto} {autoEncoderLabel ? `(${autoEncoderLabel})` : ''}
                       </option>
                       <option value="nvenc" disabled={hardwareInfo?.support && !hardwareInfo.support.nvenc}>
                         {hardwareInfo?.gpu_name ? `NVIDIA NVENC (${hardwareInfo.gpu_name})` : t.studio.hwNvenc} {hardwareInfo?.support?.nvenc ? `(${t.studio.hwSupportedPill})` : `(${t.studio.hwUnavailablePill})`}
