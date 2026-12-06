@@ -26,7 +26,7 @@ from backend.schemas.render import RenderBatchRequest, RenderSettingsModel
 from backend.utils.text import is_twitch_url, extract_twitch_info, get_twitch_canonical_url, canonical_video_url
 
 
-def apply_voiceover_if_enabled(out_path: str, settings: RenderSettingsModel, voice_path: Optional[str]) -> Optional[str]:
+def apply_voiceover_if_enabled(out_path: str, settings: RenderSettingsModel, voice_path: Optional[str], title_text: Optional[str] = None) -> Optional[str]:
     """Mix the title voice into the start of a finished render. A failure here never fails the
     render: the clip stays as it is and a short note is returned for the progress card."""
     if not getattr(settings, "tts_enabled", False) or not voice_path:
@@ -39,6 +39,10 @@ def apply_voiceover_if_enabled(out_path: str, settings: RenderSettingsModel, voi
             volume=float((settings.tts_volume if settings.tts_volume is not None else 100.0) / 100.0),
             duck=bool(settings.tts_duck),
             duck_level=float((settings.tts_duck_level if settings.tts_duck_level is not None else 30.0) / 100.0),
+            freeze=bool(getattr(settings, "tts_freeze", False)),
+            center_text=(title_text if getattr(settings, "tts_center_text", False) else None),
+            text_case=(getattr(settings, "title_text_case", None) or "uppercase"),
+            temp_dir=TEMP_DIR,
         )
         return None
     except Exception as e:
@@ -459,7 +463,7 @@ async def render_single_batch_clip(
 
         if getattr(settings, "tts_enabled", False) and clip.get("tts_audio_path"):
             clip_status["step_detail"] = "Mencampur suara judul..."
-            voice_note = await asyncio.to_thread(apply_voiceover_if_enabled, out_path, settings, clip.get("tts_audio_path"))
+            voice_note = await asyncio.to_thread(apply_voiceover_if_enabled, out_path, settings, clip.get("tts_audio_path"), clip.get("tts_text"))
             if voice_note:
                 clip_status["warning"] = voice_note
 
@@ -860,7 +864,7 @@ async def render_merged_batch_clips(
 
         if getattr(settings, "tts_enabled", False) and clips and clips[0].get("tts_audio_path"):
             clip_status["step_detail"] = "Mencampur suara judul..."
-            voice_note = await asyncio.to_thread(apply_voiceover_if_enabled, out_path, settings, clips[0].get("tts_audio_path"))
+            voice_note = await asyncio.to_thread(apply_voiceover_if_enabled, out_path, settings, clips[0].get("tts_audio_path"), clips[0].get("tts_text"))
             if voice_note:
                 clip_status["warning"] = voice_note
 

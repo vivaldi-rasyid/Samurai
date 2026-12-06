@@ -34,6 +34,16 @@ FALLBACK_MODELS: List[str] = [
 ]
 
 
+# Speaking styles. "auto" sends no instruction: the model reads the tone from the text itself.
+TTS_STYLES = {
+    "auto": "",
+    "neutral": "in a clear, neutral voice",
+    "excited": "energetic, excited and fast-paced",
+    "dramatic": "dramatic, tense and slow, with weight on key words",
+    "calm": "calm, soft and soothing",
+}
+
+
 class TTSError(Exception):
     """A user-facing TTS failure. `code` is stable so the UI can pick a friendly message."""
 
@@ -52,8 +62,8 @@ def is_safe_cache_path(path: str) -> bool:
         return False
 
 
-def _cache_path(model: str, voice: str, text: str) -> Path:
-    digest = hashlib.sha256(f"{model}\n{voice}\n{text}".encode("utf-8")).hexdigest()[:32]
+def _cache_path(model: str, voice: str, text: str, style: str = "auto") -> Path:
+    digest = hashlib.sha256(f"{model}\n{voice}\n{style}\n{text}".encode("utf-8")).hexdigest()[:32]
     return TTS_CACHE_DIR / f"tts_{digest}.wav"
 
 
@@ -97,7 +107,7 @@ def _extract_audio(data: dict) -> Optional[bytes]:
     return None
 
 
-def synthesize(text: str, voice: str, model: str, api_key: Optional[str]) -> Tuple[Path, bool]:
+def synthesize(text: str, voice: str, model: str, api_key: Optional[str], style: str = "auto") -> Tuple[Path, bool]:
     """Return (wav_path, from_cache). Raises TTSError. The key is never logged."""
     text = (text or "").strip()
     if not text:
@@ -112,7 +122,8 @@ def synthesize(text: str, voice: str, model: str, api_key: Optional[str]) -> Tup
         model = DEFAULT_TTS_MODEL
 
     TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    out = _cache_path(model, voice, text)
+    style = style if style in TTS_STYLES else "auto"
+    out = _cache_path(model, voice, text, style)
     if out.exists() and out.stat().st_size > 100:
         return out, True
 
@@ -126,9 +137,12 @@ def synthesize(text: str, voice: str, model: str, api_key: Optional[str]) -> Tup
 
     import httpx
 
+    text_item = {"type": "text", "text": text}
+    if TTS_STYLES[style]:
+        text_item["annotations"] = [{"type": "speech_metadata", "style": TTS_STYLES[style]}]
     body = {
         "model": model,
-        "input": [{"type": "user_input", "content": [{"type": "text", "text": text}]}],
+        "input": [{"type": "user_input", "content": [text_item]}],
         "response_format": {"type": "audio"},
         "generation_config": {"speech_config": [{"voice": voice}]},
     }

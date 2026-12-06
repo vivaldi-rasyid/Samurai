@@ -56,6 +56,8 @@ class RenderSettingsModel(BaseModel):
     tts_volume: Optional[float] = 100.0
     tts_duck: Optional[bool] = True
     tts_duck_level: Optional[float] = 30.0
+    tts_freeze: Optional[bool] = False
+    tts_center_text: Optional[bool] = False
     # Outro template video (appended at the very end, hard cut)
     outro_enabled: Optional[bool] = False
     outro_file_path: Optional[str] = None
