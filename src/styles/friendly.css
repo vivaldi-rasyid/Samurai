@@ -328,31 +328,31 @@ input[type="range"] { margin: 10px 0; }
 .scene-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block; }
 .scene-backdrop-shade { position: absolute; inset: 0; background: rgba(11, 11, 12, 0.34); }
 .scene-backdrop-off { opacity: 0; }
-.scene-backdrop-wipe { transition: opacity 0.4s ease 0.45s; }
+.scene-backdrop-wipe { transition: opacity 0.2s ease 0.2s; }
 .glass-panel { background-color: rgba(20, 20, 21, 0.9); }
 .app-container[data-tab="source"] .app-container-inner, .app-container { background: transparent; }
 
-.scene-smoke { position: fixed; inset: 0; z-index: 900; pointer-events: none; overflow: hidden; animation: smoke-hold 1.5s ease forwards; }
+.scene-smoke { position: fixed; inset: 0; z-index: 900; pointer-events: none; overflow: hidden; animation: smoke-hold 0.8s ease forwards; }
 .scene-smoke span {
   position: absolute; left: 50%; top: 50%; width: 46vmax; height: 46vmax; margin: -23vmax 0 0 -23vmax; border-radius: 50%;
   background: radial-gradient(circle, rgba(34, 33, 35, 0.96) 0 40%, rgba(34, 33, 35, 0) 72%);
   filter: blur(22px); transform: scale(0); opacity: 0;
-  animation: smoke-puff 1.3s cubic-bezier(0.22, 0.7, 0.2, 1) forwards;
+  animation: smoke-puff 0.55s cubic-bezier(0.22, 0.7, 0.2, 1) forwards;
 }
 .scene-smoke span:nth-child(1) { animation-delay: 0s; }
-.scene-smoke span:nth-child(2) { animation-delay: 0.05s; margin-left: -34vmax; margin-top: -30vmax; }
-.scene-smoke span:nth-child(3) { animation-delay: 0.1s; margin-left: -10vmax; margin-top: -12vmax; }
-.scene-smoke span:nth-child(4) { animation-delay: 0.12s; margin-left: -28vmax; margin-top: -8vmax; }
-.scene-smoke span:nth-child(5) { animation-delay: 0.16s; margin-left: -6vmax; margin-top: -36vmax; }
-.scene-smoke span:nth-child(6) { animation-delay: 0.2s; margin-left: -40vmax; margin-top: -20vmax; }
-.scene-smoke span:nth-child(7) { animation-delay: 0.24s; margin-left: -18vmax; margin-top: -2vmax; }
+.scene-smoke span:nth-child(2) { animation-delay: 0.02s; margin-left: -34vmax; margin-top: -30vmax; }
+.scene-smoke span:nth-child(3) { animation-delay: 0.04s; margin-left: -10vmax; margin-top: -12vmax; }
+.scene-smoke span:nth-child(4) { animation-delay: 0.05s; margin-left: -28vmax; margin-top: -8vmax; }
+.scene-smoke span:nth-child(5) { animation-delay: 0.07s; margin-left: -6vmax; margin-top: -36vmax; }
+.scene-smoke span:nth-child(6) { animation-delay: 0.08s; margin-left: -40vmax; margin-top: -20vmax; }
+.scene-smoke span:nth-child(7) { animation-delay: 0.1s; margin-left: -18vmax; margin-top: -2vmax; }
 @keyframes smoke-puff {
   0% { transform: scale(0); opacity: 0; }
   35% { opacity: 1; }
   100% { transform: scale(3.2); opacity: 1; }
 }
 @keyframes smoke-hold {
-  0%, 62% { opacity: 1; }
+  0%, 55% { opacity: 1; }
   100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
