@@ -157,6 +157,9 @@ export interface RenderSettings {
   ttsVolume?: number; // 0 to 200%
   ttsDuck?: boolean;
   ttsDuckLevel?: number; // 0 to 100% (original audio level while the voice plays)
+  ttsStyle?: string; // auto | neutral | excited | dramatic | calm
+  ttsFreeze?: boolean; // hold the first frame while the title is read
+  ttsCenterText?: boolean; // show the title in the middle while it is read
   // Outro template (appended at the end of every rendered clip)
   outroEnabled?: boolean;
   outroFilePath?: string;

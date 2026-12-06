@@ -28,13 +28,16 @@ export async function appendOutroViaBackend(blob: Blob, settings: RenderSettings
 }
 
 /** Mixes the title voice-over into a browser-rendered clip through the local backend. */
-export async function mixVoiceViaBackend(blob: Blob, settings: RenderSettings, ttsAudioPath: string): Promise<Blob> {
+export async function mixVoiceViaBackend(blob: Blob, settings: RenderSettings, ttsAudioPath: string, titleText?: string): Promise<Blob> {
   const form = new FormData();
   form.append('file', blob, 'clip.mp4');
   form.append('tts_audio_path', ttsAudioPath);
   form.append('volume', String((settings.ttsVolume ?? 100) / 100));
   form.append('duck', String(settings.ttsDuck !== false));
   form.append('duck_level', String((settings.ttsDuckLevel ?? 30) / 100));
+  form.append('freeze', String(Boolean(settings.ttsFreeze)));
+  if (settings.ttsCenterText && titleText) form.append('center_text', titleText);
+  form.append('text_case', settings.titleTextCase || 'uppercase');
   const res = await fetch('/api/mix-voice', { method: 'POST', body: form });
   if (!res.ok) throw new Error('Could not add the title voice');
   return await res.blob();

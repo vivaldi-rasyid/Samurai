@@ -509,6 +509,12 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
   const [ttsVolume, setTtsVolume] = useState<number>(() => readTtsPref('volume', 100));
   const [ttsDuck, setTtsDuck] = useState<boolean>(() => readTtsPref('duck', true));
   const [ttsDuckLevel, setTtsDuckLevel] = useState<number>(() => readTtsPref('duckLevel', 30));
+  const [ttsStyle, setTtsStyle] = useState<string>(() => readTtsPref('style', 'auto'));
+  const [ttsFreeze, setTtsFreeze] = useState<boolean>(() => readTtsPref('freeze', false));
+  const [ttsCenterText, setTtsCenterText] = useState<boolean>(() => readTtsPref('centerText', false));
+  const [ttsLastDuration, setTtsLastDuration] = useState<number>(0);
+  const [presets, setPresets] = useState<Record<string, any>>(() => { try { return JSON.parse(localStorage.getItem('cheat_clip_presets') || '{}'); } catch { return {}; } });
+  const [presetName, setPresetName] = useState<string>('');
   const [ttsOverrides, setTtsOverrides] = useState<Record<string, string>>({});
   const [ttsOptions, setTtsOptions] = useState<{ voices: string[]; models: string[] }>({ voices: ['Kore'], models: ['gemini-3.8-flash-tts'] });
   const [ttsBusy, setTtsBusy] = useState<boolean>(false);
@@ -1385,14 +1391,64 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     }
   };
 
+  // Campaign presets: audio, title voice, outro and watermark settings saved under a name
+  const persistPresets = (next: Record<string, any>) => {
+    setPresets(next);
+    try { localStorage.setItem('cheat_clip_presets', JSON.stringify(next)); } catch { /* storage unavailable */ }
+  };
+  const handleSavePreset = () => {
+    const name = (window.prompt(t.studio.presetNamePrompt, presetName || '') || '').trim();
+    if (!name) return;
+    persistPresets({
+      ...presets,
+      [name]: {
+        bgmVolume, hookSfxVolume, originalAudioVolume,
+        tts: { enabled: ttsEnabled, voice: ttsVoice, model: ttsModel, volume: ttsVolume, duck: ttsDuck, duckLevel: ttsDuckLevel, style: ttsStyle, freeze: ttsFreeze, centerText: ttsCenterText },
+        outro: { enabled: outroEnabled, filePath: outroFilePath, fileName: outroFileName, duration: outroDuration, showWatermark: outroShowWatermark },
+        watermark: { enabled: watermarkEnabled, type: watermarkType, imageFileName: watermarkImageFileName, imageFilePath: watermarkImageFilePath, imageUrl: watermarkImageUrl, text: watermarkText, size: watermarkSize, opacity: watermarkOpacity, x: watermarkX, y: watermarkY },
+      },
+    });
+    setPresetName(name);
+  };
+  const handleApplyPreset = (name: string) => {
+    setPresetName(name);
+    const p = presets[name];
+    if (!p) return;
+    if (p.bgmVolume !== undefined) setBgmVolume(p.bgmVolume);
+    if (p.hookSfxVolume !== undefined) setHookSfxVolume(p.hookSfxVolume);
+    if (p.originalAudioVolume !== undefined) setOriginalAudioVolume(p.originalAudioVolume);
+    if (p.tts) {
+      setTtsEnabled(!!p.tts.enabled); setTtsVoice(p.tts.voice || 'Kore'); setTtsModel(p.tts.model || 'gemini-3.8-flash-tts');
+      setTtsVolume(p.tts.volume ?? 100); setTtsDuck(p.tts.duck !== false); setTtsDuckLevel(p.tts.duckLevel ?? 30);
+      setTtsStyle(p.tts.style || 'auto'); setTtsFreeze(!!p.tts.freeze); setTtsCenterText(!!p.tts.centerText);
+    }
+    if (p.outro) {
+      setOutroEnabled(!!p.outro.enabled && !!p.outro.filePath); setOutroFilePath(p.outro.filePath || ''); setOutroFileName(p.outro.fileName || '');
+      setOutroDuration(p.outro.duration || 0); setOutroShowWatermark(!!p.outro.showWatermark);
+    }
+    if (p.watermark) {
+      const w = p.watermark;
+      setWatermarkEnabled(!!w.enabled); setWatermarkType(w.type === 'text' ? 'text' : 'image'); setWatermarkImageFileName(w.imageFileName || '');
+      setWatermarkImageFilePath(w.imageFilePath || ''); setWatermarkImageUrl(w.imageUrl || ''); setWatermarkText(w.text || '');
+      setWatermarkSize(w.size ?? 20); setWatermarkOpacity(w.opacity ?? 80); setWatermarkX(w.x ?? 88); setWatermarkY(w.y ?? 8);
+    }
+  };
+  const handleDeletePreset = () => {
+    if (!presetName || !presets[presetName]) return;
+    if (!window.confirm(t.studio.presetDeleteConfirm(presetName))) return;
+    const next = { ...presets }; delete next[presetName];
+    persistPresets(next); setPresetName('');
+  };
+
   // Title voice-over handlers
   useEffect(() => {
     try {
       localStorage.setItem('cheat_clip_tts', JSON.stringify({
         enabled: ttsEnabled, voice: ttsVoice, model: ttsModel, volume: ttsVolume, duck: ttsDuck, duckLevel: ttsDuckLevel,
+        style: ttsStyle, freeze: ttsFreeze, centerText: ttsCenterText,
       }));
     } catch { /* storage unavailable */ }
-  }, [ttsEnabled, ttsVoice, ttsModel, ttsVolume, ttsDuck, ttsDuckLevel]);
+  }, [ttsEnabled, ttsVoice, ttsModel, ttsVolume, ttsDuck, ttsDuckLevel, ttsStyle, ttsFreeze, ttsCenterText]);
 
   useEffect(() => {
     if (!ttsEnabled || !geminiApiKey) return;
@@ -1416,6 +1472,14 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     return m[code] || t.studio.ttsErrUnknown;
   };
 
+  // Extra seconds when the first frame is held while the title is read (an estimate until a real voice exists)
+  const ttsHoldEstimate = (): number => {
+    if (!(ttsEnabled && geminiApiKey && ttsFreeze)) return 0;
+    const c = (renderMode === 'merged' ? selectedClips.slice(0, 1) : selectedClips)[0];
+    const chars = c ? ttsTextForClip(c).length : 0;
+    return Math.round((ttsLastDuration > 0 ? ttsLastDuration : chars / 14) + 0.25);
+  };
+
   const ttsTextForClip = (c: ViralClip): string => {
     const key = `${c.start_time}_${c.end_time}`;
     const override = ttsOverrides[key];
@@ -1424,13 +1488,13 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     return ((custom !== undefined && custom.trim()) ? custom.trim() : (c.title_suggestion || c.title) || '').trim();
   };
 
-  const requestSpeech = async (text: string): Promise<{ file_path: string; cached: boolean; chars: number }> => {
+  const requestSpeech = async (text: string): Promise<{ file_path: string; cached: boolean; chars: number; duration: number }> => {
     let res: Response;
     try {
       res = await fetch('/api/tts/speech', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Gemini-API-Key': geminiApiKey },
-        body: JSON.stringify({ text, voice: ttsVoice, model: ttsModel }),
+        body: JSON.stringify({ text, voice: ttsVoice, model: ttsModel, style: ttsStyle }),
       });
     } catch {
       throw new Error(ttsErrorText('network'));
@@ -1446,6 +1510,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     setTtsPreviewBusy(true);
     try {
       const data = await requestSpeech(ttsTextForClip(currentPreviewClip));
+      if (data.duration) setTtsLastDuration(data.duration);
       if (data.cached) setTtsMessage(t.studio.ttsFromCache);
       ttsAudioRef.current?.pause();
       const audio = new Audio(`/api/tts/audio?file_path=${encodeURIComponent(data.file_path)}`);
@@ -2158,6 +2223,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
         custom_title: effectiveTitle,
         formatted_title: formatted,
         tts_audio_path: ttsPaths[key],
+        tts_text: ttsPaths[key] ? ttsTextForClip(c) : undefined,
       };
     });
 
@@ -2206,6 +2272,9 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
       ttsVolume,
       ttsDuck,
       ttsDuckLevel,
+      ttsStyle,
+      ttsFreeze,
+      ttsCenterText,
       // Outro template
       outroEnabled: outroEnabled && !!outroFilePath,
       outroFilePath,
@@ -2316,6 +2385,22 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
             <RotateCcw size={13} />
             <span>{t.studio.resetToDefaults || 'RESET TO DEFAULTS'}</span>
           </button>
+
+          {/* Campaign presets */}
+          <div className="preview-clip-picker-bar" style={{ marginTop: '0.6rem' }}>
+            <span className="preview-picker-label">{t.studio.presetLabel}</span>
+            <select className="preview-clip-select" value={presets[presetName] ? presetName : ''} onChange={e => handleApplyPreset(e.target.value)}>
+              <option value="">{t.studio.presetChoose}</option>
+              {Object.keys(presets).map(n => <option key={n} value={n}>{n}</option>)}
+            </select>
+            <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.4rem' }}>
+              <button type="button" className="export-mode-btn" onClick={handleSavePreset} style={{ padding: '0.3rem 0.5rem', fontSize: '0.72rem', width: 'auto' }}>{t.studio.presetSave}</button>
+              {presets[presetName] && (
+                <button type="button" className="export-mode-btn" onClick={handleDeletePreset} style={{ padding: '0.3rem 0.5rem', fontSize: '0.72rem', width: 'auto' }}>{t.studio.presetDelete}</button>
+              )}
+            </div>
+            <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>{t.studio.presetHint}</span>
+          </div>
 
           {/* Clip preview switcher */}
           {allClips.length > 1 && (
@@ -4076,6 +4161,18 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     </label>
                   </div>
 
+                  <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--text-secondary)', marginBottom: '0.8rem' }}>
+                    {t.studio.ttsStyleLabel}
+                    <select className="studio-select" value={ttsStyle} onChange={e => setTtsStyle(e.target.value)} style={{ width: '100%', marginTop: '0.25rem' }}>
+                      <option value="auto">{t.studio.ttsStyleAuto}</option>
+                      <option value="neutral">{t.studio.ttsStyleNeutral}</option>
+                      <option value="excited">{t.studio.ttsStyleExcited}</option>
+                      <option value="dramatic">{t.studio.ttsStyleDramatic}</option>
+                      <option value="calm">{t.studio.ttsStyleCalm}</option>
+                    </select>
+                    {ttsStyle === 'auto' && <span style={{ display: 'block', fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>{t.studio.ttsStyleAutoHint}</span>}
+                  </label>
+
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '0.9rem', flexWrap: 'wrap' }}>
                     <button type="button" className="export-mode-btn active" onClick={handleTtsPreview} disabled={ttsPreviewBusy || !currentPreviewClip} style={{ padding: '0.4rem 0.8rem', width: 'auto' }}>
                       {ttsPreviewBusy ? t.studio.ttsPreviewBusy : `▶ ${t.studio.ttsPreview}`}
@@ -4101,7 +4198,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     <input type="checkbox" checked={ttsDuck} onChange={e => setTtsDuck(e.target.checked)} style={{ accentColor: 'var(--primary)', width: '15px', height: '15px' }} />
                     {t.studio.ttsDuckLabel}
                   </label>
-                  {ttsDuck && (
+                  {ttsDuck && !ttsFreeze && (
                     <div className="slider-control-item">
                       <div className="slider-label-row">
                         <span className="slider-label">{t.studio.ttsDuckLevelLabel}</span>
@@ -4117,6 +4214,23 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     </div>
                   )}
                 </>
+              )}
+              {geminiApiKey && ttsEnabled && (
+                <div style={{ borderTop: '0.5px solid var(--border)', marginTop: '0.9rem', paddingTop: '0.8rem' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0 0 0.5rem', cursor: 'pointer', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                    <input type="checkbox" checked={ttsFreeze} onChange={e => setTtsFreeze(e.target.checked)} style={{ accentColor: 'var(--primary)', width: '15px', height: '15px' }} />
+                    {t.studio.ttsFreezeLabel}
+                  </label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', margin: '0 0 0.4rem', cursor: 'pointer', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                    <input type="checkbox" checked={ttsCenterText} onChange={e => setTtsCenterText(e.target.checked)} style={{ accentColor: 'var(--primary)', width: '15px', height: '15px' }} />
+                    {t.studio.ttsCenterLabel}
+                  </label>
+                  {(ttsFreeze || ttsCenterText) && (
+                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                      {ttsFreeze ? `${t.studio.ttsHoldExtra(ttsHoldEstimate())}. ` : ''}{t.studio.ttsEditNote}
+                    </div>
+                  )}
+                </div>
               )}
               <div style={{ marginTop: '0.8rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                 {ttsBusy ? t.studio.ttsPreparing : t.studio.ttsRightsNote}
@@ -4653,7 +4767,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
               <span className="group-title">{t.studio.renderModeTitle}</span>
               {renderMode === 'merged' && (
                 <span className="group-badge" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                  {t.studio.compilationSegmentsSummary(selectedClips.length, totalSelectedDuration + (outroEnabled && outroFilePath ? Math.round(outroDuration) : 0))}
+                  {t.studio.compilationSegmentsSummary(selectedClips.length, totalSelectedDuration + (outroEnabled && outroFilePath ? Math.round(outroDuration) : 0) + ttsHoldEstimate())}
                 </span>
               )}
             </div>
@@ -5925,7 +6039,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
             ) : selectedClips.length === 0 ? (
               <>{t.studio.selectClipWarning}</>
             ) : renderMode === 'merged' ? (
-              <>{t.studio.mergedRenderCta(selectedClips.length, totalSelectedDuration + (outroEnabled && outroFilePath ? Math.round(outroDuration) : 0))}</>
+              <>{t.studio.mergedRenderCta(selectedClips.length, totalSelectedDuration + (outroEnabled && outroFilePath ? Math.round(outroDuration) : 0) + ttsHoldEstimate())}</>
             ) : (
               <>
                 {t.studio.batchRenderCta(selectedClips.length)}

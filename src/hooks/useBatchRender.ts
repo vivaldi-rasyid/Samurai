@@ -685,7 +685,7 @@ export function useBatchRender({
 
           if (settings.ttsEnabled && (clip as any).tts_audio_path) {
             try {
-              blob = await mixVoiceViaBackend(blob, settings, (clip as any).tts_audio_path);
+              blob = await mixVoiceViaBackend(blob, settings, (clip as any).tts_audio_path, (clip as any).tts_text);
             } catch (voiceErr) {
               // The title voice never blocks a render: keep the clip as it is.
               console.warn('[Title voice] skipped:', voiceErr);
@@ -830,6 +830,8 @@ export function useBatchRender({
             tts_volume: settings.ttsVolume !== undefined ? settings.ttsVolume : 100.0,
             tts_duck: settings.ttsDuck !== false,
             tts_duck_level: settings.ttsDuckLevel !== undefined ? settings.ttsDuckLevel : 30.0,
+            tts_freeze: Boolean(settings.ttsFreeze),
+            tts_center_text: Boolean(settings.ttsCenterText),
             // Outro template
             outro_enabled: Boolean(settings.outroEnabled && settings.outroFilePath),
             outro_file_path: settings.outroFilePath || null,
