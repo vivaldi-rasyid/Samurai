@@ -298,7 +298,7 @@ def health_check(refresh: bool = False):
     }
     return {
         "status": "ok",
-        "message": "CHEAT CLIP PRO API is active",
+        "message": "SAMURAI API is active",
         "is_vercel": is_vercel,
         "is_server": is_server_environment(),
         "allow_app_updates": is_update_allowed(),
@@ -607,7 +607,7 @@ async def analyze_video(request: AnalyzeRequest):
                     check_man = validate_transcript_language(transcript_lines, title=title)
                     if not check_man['is_supported']:
                         yield _sse({
-                            "error": f"Bahasa subtitle tidak didukung: terdeteksi {check_man['name']}. Cheat Clip Pro hanya memproses bahasa Indonesia dan Inggris.",
+                            "error": f"Bahasa subtitle tidak didukung: terdeteksi {check_man['name']}. Samurai hanya memproses bahasa Indonesia dan Inggris.",
                             "status": 400
                         })
                         return
@@ -689,7 +689,7 @@ async def analyze_video(request: AnalyzeRequest):
                         yield _sse({
                             "error": (
                                 f"Video ini terdeteksi menggunakan percakapan dalam bahasa {check_up['name']}. "
-                                "Cheat Clip Pro difokuskan khusus untuk video dalam Bahasa Indonesia dan Bahasa Inggris saja."
+                                "Samurai difokuskan khusus untuk video dalam Bahasa Indonesia dan Bahasa Inggris saja."
                             ),
                             "status": 400
                         })
@@ -785,7 +785,7 @@ async def analyze_video(request: AnalyzeRequest):
                     check_man = validate_transcript_language(transcript_lines, expected_video_lang=None, title=title)
                     if not check_man['is_supported']:
                         yield _sse({
-                            "error": f"Bahasa subtitle tidak didukung: terdeteksi {check_man['name']}. Cheat Clip Pro hanya memproses bahasa Indonesia dan Inggris.",
+                            "error": f"Bahasa subtitle tidak didukung: terdeteksi {check_man['name']}. Samurai hanya memproses bahasa Indonesia dan Inggris.",
                             "status": 400
                         })
                         return
@@ -966,7 +966,7 @@ async def analyze_video(request: AnalyzeRequest):
             except Exception as e:
                 if is_mock:
                     title = "Mock YouTube Video"
-                    channel = "Cheat Clip Pro"
+                    channel = "Samurai"
                     duration = 212.0
                     heatmap = []
                     is_live = False
@@ -1031,7 +1031,7 @@ async def analyze_video(request: AnalyzeRequest):
                     check_man = validate_transcript_language(transcript_lines, expected_video_lang=None, title=title)
                     if not check_man['is_supported']:
                         yield _sse({
-                            "error": f"Bahasa subtitle tidak didukung: terdeteksi {check_man['name']}. Cheat Clip Pro hanya memproses bahasa Indonesia dan Inggris.",
+                            "error": f"Bahasa subtitle tidak didukung: terdeteksi {check_man['name']}. Samurai hanya memproses bahasa Indonesia dan Inggris.",
                             "status": 400
                         })
                         return
@@ -1235,7 +1235,7 @@ async def analyze_video(request: AnalyzeRequest):
                                     yield _sse({
                                         "error": (
                                             f"Audio video ini terdeteksi menggunakan percakapan dalam bahasa {w_check['name']}. "
-                                            "Cheat Clip Pro difokuskan khusus untuk video dalam Bahasa Indonesia dan Bahasa Inggris saja."
+                                            "Samurai difokuskan khusus untuk video dalam Bahasa Indonesia dan Bahasa Inggris saja."
                                         ),
                                         "status": 400
                                     })
@@ -1401,7 +1401,7 @@ async def analyze_video(request: AnalyzeRequest):
                 ViralClip(title="Introductory overview of the tool", start_time=0.0,  end_time=11.0, hook_time=3.0, virality_score=72,
                           key_quotes=["Hello and welcome.", "Finds viral hotspots."],
                           transcript="Hello and welcome. It finds viral hotspots and highlights them.",
-                          title_suggestion="Meet Cheat Clip Pro AI",
+                          title_suggestion="Meet Samurai AI",
                           caption_suggestion="Say hello to your new AI co-editor. Find the absolute best parts of any video instantly.",
                           hashtag_suggestion="#cheatclippro #aiediting #growthmindset"),
             ]
@@ -1418,7 +1418,7 @@ async def analyze_video(request: AnalyzeRequest):
             result = AnalyzeResponse(
                 video_id=video_id, title=title, channel=channel, duration=duration or 200.0,
                 heatmap=mock_heatmap,
-                summary="Mock analysis: this video explains how CHEAT CLIP PRO works. #aitools #videoediting #productivity",
+                summary="Mock analysis: this video explains how SAMURAI works. #aitools #videoediting #productivity",
                 clips=mock_clips,
                 model="Mock Gemini"
             )
@@ -1441,7 +1441,7 @@ async def analyze_video(request: AnalyzeRequest):
             yield _sse({
                 "error": (
                     f"Transkrip video terdeteksi dalam bahasa {detected_lang.get('name')}. "
-                    "Cheat Clip Pro difokuskan khusus untuk video dalam Bahasa Indonesia dan Bahasa Inggris saja."
+                    "Samurai difokuskan khusus untuk video dalam Bahasa Indonesia dan Bahasa Inggris saja."
                 ),
                 "status": 400
             })
@@ -1450,7 +1450,7 @@ async def analyze_video(request: AnalyzeRequest):
         lang_code = detected_lang.get('code', 'en')
         if lang_code not in ('id', 'en'):
             yield _sse({
-                "error": f"Bahasa transkrip ({lang_code}) tidak valid. Cheat Clip Pro hanya memproses bahasa Indonesia dan Inggris.",
+                "error": f"Bahasa transkrip ({lang_code}) tidak valid. Samurai hanya memproses bahasa Indonesia dan Inggris.",
                 "status": 400
             })
             return

@@ -91,8 +91,8 @@ async def lifespan(app: FastAPI):
 
 # Initialize FastAPI Application
 app = FastAPI(
-    title="CHEAT CLIP PRO API",
-    description="High-performance backend API for Cheat Clip Pro auto-clipper and video studio",
+    title="SAMURAI API",
+    description="High-performance backend API for Samurai auto-clipper and video studio",
     version="2.0.0",
     lifespan=lifespan
 )
@@ -186,9 +186,9 @@ if dist_dir.exists() and (dist_dir / "index.html").exists():
             return FileResponse(file_candidate)
         return FileResponse(dist_root / "index.html")
     
-    logger.info("Cheat Clip PRO production frontend mounted from dist/.")
+    logger.info("Samurai production frontend mounted from dist/.")
 else:
-    logger.info("Cheat Clip PRO backend routers mounted successfully.")
+    logger.info("Samurai backend routers mounted successfully.")
 
 if __name__ == "__main__":
     import uvicorn

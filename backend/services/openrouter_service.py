@@ -236,7 +236,7 @@ async def analyze_with_openrouter(
     headers = {
         "Authorization": f"Bearer {api_key.strip()}",
         "HTTP-Referer": "https://cheatclip.pro",
-        "X-Title": "Cheat Clip Pro",
+        "X-Title": "Samurai",
         "Content-Type": "application/json"
     }
 
