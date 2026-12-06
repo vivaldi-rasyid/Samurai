@@ -2,6 +2,8 @@
 
 > **AI Powered Auto Clipper — Turn long YouTube, Google Drive, and uploaded videos into viral TikToks, Shorts, and Reels with animated subtitles, face centering, and music in minutes.**
 
+> **About this version:** Samurai is based on [Cheat Clip PRO](https://github.com/galihjuansaputra/cheat-clip-pro) by Johansa Juansaputra (MIT license, see `LICENSE`). This version redesigns the interface and adds an optional outro video that is appended to the end of each rendered clip. The clipping engine and the rest of the features come from the original project.
+
 ---
 
 ## ⚡ Quick Start & Setup
