@@ -122,7 +122,7 @@ pip install -r backend/requirements.txt
 Samurai uses Google's AI to find the best viral moments for free:
 1. Go to **[Google AI Studio](https://aistudio.google.com/)** and sign in with any Google account.
 2. Click **"Get API key"** (or **"Create API key"**).
-3. Copy your key (starts with `AIzaSy...`).
+3. Copy your key.
 4. Paste it into the **Gemini API Key** field in the app.
 
 > 💡 **Tip:** You can also type `mock` in the API Key box to test out the app with sample data without an API key!
