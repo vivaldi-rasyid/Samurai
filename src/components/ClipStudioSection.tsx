@@ -45,6 +45,7 @@ import type {
   TranscriptLine,
 } from '../types';
 import { StudioSectionNav, type StudioSectionKey } from './StudioSectionNav';
+import { GEMINI_VOICES, AUTO_VOICE, resolveVoice, voiceSampleUrl, detectTextLanguage } from '../constants/ttsVoices';
 import { getFontWeightForFamily, getFontFamilyWithFallback, wrapTitleSmart } from '../services/captionUtils';
 
 interface CaptionWord {
@@ -504,7 +505,7 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     try { const v = JSON.parse(localStorage.getItem('cheat_clip_tts') || '{}')[key]; return v === undefined ? fallback : v; } catch { return fallback; }
   };
   const [ttsEnabled, setTtsEnabled] = useState<boolean>(() => readTtsPref('enabled', false));
-  const [ttsVoice, setTtsVoice] = useState<string>(() => readTtsPref('voice', 'Kore'));
+  const [ttsVoice, setTtsVoice] = useState<string>(() => readTtsPref('voice', AUTO_VOICE));
   const [ttsModel, setTtsModel] = useState<string>(() => readTtsPref('model', 'gemini-3.8-flash-tts'));
   const [ttsVolume, setTtsVolume] = useState<number>(() => readTtsPref('volume', 100));
   const [ttsDuck, setTtsDuck] = useState<boolean>(() => readTtsPref('duck', true));
@@ -516,9 +517,11 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
   const [presets, setPresets] = useState<Record<string, any>>(() => { try { return JSON.parse(localStorage.getItem('cheat_clip_presets') || '{}'); } catch { return {}; } });
   const [presetName, setPresetName] = useState<string>('');
   const [ttsOverrides, setTtsOverrides] = useState<Record<string, string>>({});
-  const [ttsOptions, setTtsOptions] = useState<{ voices: string[]; models: string[] }>({ voices: ['Kore'], models: ['gemini-3.8-flash-tts'] });
+  const [ttsOptions, setTtsOptions] = useState<{ voices: string[]; models: string[] }>({ voices: GEMINI_VOICES, models: ['gemini-3.8-flash-tts'] });
   const [ttsBusy, setTtsBusy] = useState<boolean>(false);
   const [ttsPreviewBusy, setTtsPreviewBusy] = useState<boolean>(false);
+  const [voiceSamplePlaying, setVoiceSamplePlaying] = useState<boolean>(false);
+  const voiceSampleRef = useRef<HTMLAudioElement | null>(null);
   const [ttsMessage, setTtsMessage] = useState<string>('');
   const ttsAudioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -1502,6 +1505,23 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(ttsErrorText(data?.detail?.code || 'unknown'));
     return data;
+  };
+
+  // Free voice sample published by Google: no API key, no quota. "Auto" plays the voice it would pick for the current style.
+  const handleVoiceSample = async () => {
+    if (voiceSampleRef.current) {
+      voiceSampleRef.current.pause();
+      voiceSampleRef.current = null;
+      if (voiceSamplePlaying) { setVoiceSamplePlaying(false); return; }
+    }
+    const audio = new Audio(voiceSampleUrl(resolveVoice(ttsVoice, ttsStyle)));
+    audio.volume = Math.max(0, Math.min(1, ttsVolume / 100));
+    audio.onended = () => setVoiceSamplePlaying(false);
+    audio.onerror = () => { setVoiceSamplePlaying(false); setTtsMessage(t.studio.ttsVoiceSampleError); };
+    voiceSampleRef.current = audio;
+    setTtsMessage('');
+    setVoiceSamplePlaying(true);
+    try { await audio.play(); } catch { setVoiceSamplePlaying(false); setTtsMessage(t.studio.ttsVoiceSampleError); }
   };
 
   const handleTtsPreview = async () => {
@@ -4155,9 +4175,24 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                     </label>
                     <label style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                       {t.studio.ttsVoiceLabel}
-                      <select className="studio-select" value={ttsVoice} onChange={e => setTtsVoice(e.target.value)} style={{ width: '100%', marginTop: '0.25rem' }}>
-                        {ttsOptions.voices.map(v => <option key={v} value={v}>{v}</option>)}
-                      </select>
+                      <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.25rem' }}>
+                        <select className="studio-select" value={ttsVoice} onChange={e => setTtsVoice(e.target.value)} style={{ flex: 1, minWidth: 0 }}>
+                          <option value={AUTO_VOICE}>{t.studio.ttsVoiceAuto}</option>
+                          {ttsOptions.voices.map(v => <option key={v} value={v}>{v}</option>)}
+                        </select>
+                        <button type="button" className="export-mode-btn" onClick={handleVoiceSample}
+                          title={t.studio.ttsVoiceSampleTitle} aria-label={t.studio.ttsVoiceSampleTitle}
+                          style={{ width: 'auto', padding: '0 0.7rem', flexShrink: 0 }}>
+                          {voiceSamplePlaying ? '■' : '▶'}
+                        </button>
+                      </div>
+                      <span style={{ display: 'block', fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+                        {ttsVoice === AUTO_VOICE ? t.studio.ttsVoiceAutoHint(resolveVoice(ttsVoice, ttsStyle)) : t.studio.ttsVoiceSampleNote}
+                        {(() => {
+                          const lang = currentPreviewClip ? detectTextLanguage(ttsTextForClip(currentPreviewClip)) : null;
+                          return lang ? ` ${t.studio.ttsLangDetected(lang === 'id' ? t.studio.ttsLangId : t.studio.ttsLangEn)}` : '';
+                        })()}
+                      </span>
                     </label>
                   </div>
 

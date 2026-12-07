@@ -8,6 +8,7 @@ import hashlib
 import io
 import math
 import os
+import re
 import struct
 import wave
 from pathlib import Path
@@ -42,6 +43,39 @@ TTS_STYLES = {
     "dramatic": "dramatic, tense and slow, with weight on key words",
     "calm": "calm, soft and soothing",
 }
+
+
+# "auto" voice: picked from the speaking style. Keep in step with src/constants/ttsVoices.ts.
+AUTO_VOICE = "auto"
+AUTO_VOICE_BY_STYLE = {
+    "auto": "Kore",
+    "neutral": "Kore",
+    "excited": "Puck",
+    "dramatic": "Charon",
+    "calm": "Sulafat",
+}
+
+
+# Language of the text, so the voice reads it the way a native speaker would. Keep in step with src/constants/ttsVoices.ts.
+_ID_WORDS = set("yang dan di ke dari ini itu untuk dengan tidak tak pada adalah akan saya aku kamu kita mereka ada bisa karena jadi juga sudah belum apa kenapa mengapa bagaimana gimana banget nggak gak ga orang cara rahasia kalau jika atau saat ketika lebih sangat semua hanya bukan lagi sama dia kami anda".split())
+_EN_WORDS = set("the and of to is are was you your this that these why how what with for from not they we it be have has will can in on at as but or if when who which just more all about".split())
+LANGUAGE_NAMES = {"id": "Indonesian", "en": "English"}
+
+
+def detect_language(text: str) -> Optional[str]:
+    """'id' or 'en' when the words give a clear signal, otherwise None (no hint is sent)."""
+    words = re.findall(r"[a-zA-Z']+", (text or "").lower())
+    idn = sum(1 for w in words if w in _ID_WORDS)
+    eng = sum(1 for w in words if w in _EN_WORDS)
+    if idn == eng:
+        return None
+    return "id" if idn > eng else "en"
+
+
+def resolve_voice(voice: str, style: str) -> str:
+    if voice == AUTO_VOICE:
+        return AUTO_VOICE_BY_STYLE.get(style, "Kore")
+    return voice if voice in GEMINI_VOICES else "Kore"
 
 
 class TTSError(Exception):
@@ -114,7 +148,8 @@ def synthesize(text: str, voice: str, model: str, api_key: Optional[str], style:
         raise TTSError("empty", "There is no text to read.", 400)
     if len(text) > MAX_TTS_CHARS:
         raise TTSError("too_long", f"The text is longer than {MAX_TTS_CHARS} characters.", 400)
-    voice = voice if voice in GEMINI_VOICES else "Kore"
+    style = style if style in TTS_STYLES else "auto"
+    voice = resolve_voice(voice, style)
     model = (model or DEFAULT_TTS_MODEL).strip()
     if "/" in model:
         model = model.split("/")[-1]
@@ -123,7 +158,8 @@ def synthesize(text: str, voice: str, model: str, api_key: Optional[str], style:
 
     TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     style = style if style in TTS_STYLES else "auto"
-    out = _cache_path(model, voice, text, style)
+    lang = detect_language(text)
+    out = _cache_path(model, voice, text, f"{style}|{lang or ''}")
     if out.exists() and out.stat().st_size > 100:
         return out, True
 
@@ -138,8 +174,9 @@ def synthesize(text: str, voice: str, model: str, api_key: Optional[str], style:
     import httpx
 
     text_item = {"type": "text", "text": text}
-    if TTS_STYLES[style]:
-        text_item["annotations"] = [{"type": "speech_metadata", "style": TTS_STYLES[style]}]
+    instruction = ", ".join(p for p in (TTS_STYLES[style], f"speaking natural {LANGUAGE_NAMES[lang]}" if lang else "") if p)
+    if instruction:
+        text_item["annotations"] = [{"type": "speech_metadata", "style": instruction}]
     body = {
         "model": model,
         "input": [{"type": "user_input", "content": [text_item]}],

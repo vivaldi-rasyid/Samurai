@@ -27,7 +27,7 @@ router = APIRouter(tags=["TTS"])
 
 class SpeechRequest(BaseModel):
     text: str
-    voice: str = "Kore"
+    voice: str = "auto"
     model: str = DEFAULT_TTS_MODEL
     style: str = "auto"
 
