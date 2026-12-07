@@ -340,6 +340,13 @@ input[type="range"] { margin: 10px 0; }
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .scene-toggle:hover { color: var(--text-primary); border-color: var(--border-active); }
+.scene-toggle-focus { right: 4.0rem; }
+.scene-toggle[aria-pressed="true"] { color: var(--text-primary); border-color: var(--border-active); }
+
+/* Focus mode: no artwork, plain dark background. */
+html[data-focus] .scene-backdrop { background: #0b0b0c; }
+html[data-focus] .scene-backdrop img { opacity: 0 !important; }
+html[data-focus] .scene-backdrop-shade { background: transparent; }
 .app-header-wrapper, .app-container > *:not(.app-footer) { transition: opacity 0.3s ease, visibility 0.3s ease; }
 html[data-hide-content] { overflow: hidden; }
 html[data-hide-content] .app-header-wrapper,
