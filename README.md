@@ -8,6 +8,8 @@
 
 ![Landing screen](docs/screenshots/landing.png)
 
+![Source, paste a link and pick the AI engine](docs/screenshots/source.png)
+
 ![Auto Clipper, Export & render with the outro video option](docs/screenshots/studio-export.png)
 
 ![Auto Clipper, Canvas & layout](docs/screenshots/studio-canvas.png)
