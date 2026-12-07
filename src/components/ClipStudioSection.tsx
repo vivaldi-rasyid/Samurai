@@ -4182,8 +4182,10 @@ export const ClipStudioSection: React.FC<ClipStudioSectionProps> = ({
                         </select>
                         <button type="button" className="export-mode-btn" onClick={handleVoiceSample}
                           title={t.studio.ttsVoiceSampleTitle} aria-label={t.studio.ttsVoiceSampleTitle}
-                          style={{ width: 'auto', padding: '0 0.7rem', flexShrink: 0 }}>
-                          {voiceSamplePlaying ? '■' : '▶'}
+                          style={{ width: '2.4rem', padding: 0, flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            {voiceSamplePlaying ? <rect x="5" y="5" width="14" height="14" rx="2" /> : <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" />}
+                          </svg>
                         </button>
                       </div>
                       <span style={{ display: 'block', fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
