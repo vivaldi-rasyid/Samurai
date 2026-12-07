@@ -1,38 +1,50 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 type Tab = 'source' | 'clips' | 'clipper';
 
+const SCENES: Record<Tab, string> = {
+  source: '/scene-source.jpg',
+  clips: '/scene-clips.jpg',
+  clipper: '/scene-clipper.jpg',
+};
+
 /**
- * Samurai artwork behind the Source and Recommended clips screens.
- * Entering Auto Clipper plays a short smoke wipe from the center, and the
- * artwork is removed while the smoke covers the screen. Presentation only.
+ * Each workflow screen has its own artwork, cross-faded when the tab changes.
+ * A small button hides the content so only the artwork and the credit line stay.
+ * Presentation only.
  */
 export const SceneBackdrop: React.FC<{ tab: Tab }> = ({ tab }) => {
-  const showArt = tab !== 'clipper';
-  const [smoke, setSmoke] = useState(false);
-  const prevTab = useRef<Tab>(tab);
+  const [hidden, setHidden] = useState(false);
 
+  // Hide-content mode is a flag on <html> so the header, tabs and panels can all react to it in CSS.
   useEffect(() => {
-    const prev = prevTab.current;
-    prevTab.current = tab;
-    if (tab === 'clipper' && prev !== 'clipper') {
-      setSmoke(true);
-      const id = window.setTimeout(() => setSmoke(false), 550);
-      return () => window.clearTimeout(id);
-    }
-  }, [tab]);
+    document.documentElement.toggleAttribute('data-hide-content', hidden);
+    return () => document.documentElement.removeAttribute('data-hide-content');
+  }, [hidden]);
+  useEffect(() => { setHidden(false); }, [tab]);
 
   return (
     <>
-      <div className={`scene-backdrop${showArt ? '' : ' scene-backdrop-off'}${smoke ? ' scene-backdrop-wipe' : ''}`} aria-hidden="true">
-        <img src="/samurai-bg.jpg" alt="" />
+      <div className="scene-backdrop" data-scene={tab} aria-hidden="true">
+        {(Object.keys(SCENES) as Tab[]).map(k => (
+          <img key={k} className={k === tab ? 'scene-img-on' : ''} src={SCENES[k]} alt="" />
+        ))}
         <div className="scene-backdrop-shade" />
       </div>
-      {smoke && (
-        <div className="scene-smoke" aria-hidden="true">
-          <span /><span /><span /><span /><span /><span /><span />
-        </div>
-      )}
+      <button
+        type="button"
+        className="scene-toggle"
+        onClick={() => setHidden(h => !h)}
+        aria-pressed={hidden}
+        aria-label={hidden ? 'Show content' : 'Hide content'}
+        title={hidden ? 'Show content' : 'Hide content'}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+          <circle cx="12" cy="12" r="3" />
+          {!hidden && <path d="M3 3l18 18" />}
+        </svg>
+      </button>
     </>
   );
 };

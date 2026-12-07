@@ -8,11 +8,11 @@ import React from 'react';
 export const SlashTransition: React.FC = () => (
   <div className="slash-fx" aria-hidden="true">
     <div className="slash-half slash-half-a">
-      <img className="landing-bg" src="/samurai-bg.jpg" alt="" />
+      <img className="landing-bg" src="/scene-home.jpg" alt="" />
       <div className="landing-shade" />
     </div>
     <div className="slash-half slash-half-b">
-      <img className="landing-bg" src="/samurai-bg.jpg" alt="" />
+      <img className="landing-bg" src="/scene-home.jpg" alt="" />
       <div className="landing-shade" />
     </div>
     <svg className="slash-line" viewBox="0 0 100 100" preserveAspectRatio="none">

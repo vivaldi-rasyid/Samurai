@@ -13,7 +13,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onStart }) => {
 
   return (
     <main className="landing">
-      <img className="landing-bg" src="/samurai-bg.jpg" alt="" width={735} height={413} fetchPriority="high" />
+      <img className="landing-bg" src="/scene-home.jpg" alt="" width={735} height={413} fetchPriority="high" />
       <div className="landing-shade" aria-hidden="true" />
 
       <header className="landing-top">

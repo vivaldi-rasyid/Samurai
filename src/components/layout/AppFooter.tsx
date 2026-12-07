@@ -3,6 +3,7 @@ import React from 'react';
 export const AppFooter: React.FC = () => {
   return (
     <footer
+      className="app-footer"
       style={{
         width: '100%',
         padding: '2.5rem 1rem 3rem 1rem',
