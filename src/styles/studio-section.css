@@ -1359,6 +1359,13 @@
 }
 
 /* Number Input Badge for Slider Controls */
+.slider-label-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
 .slider-input-badge-wrap {
   display: inline-flex;
   align-items: center;
